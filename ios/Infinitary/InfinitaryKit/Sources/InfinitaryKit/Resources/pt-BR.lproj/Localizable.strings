@@ -4127,6 +4127,7 @@
 "settingsDevicesShowProgress" = "Ver andamento";
 "settingsDevicesShownAsPart" = "exibido como %1$@";
 "settingsDevicesSignInsAddressFor" = "O endereço para %1$@";
+"settingsDevicesSignInsAnotherUpdate" = "Atualize o Infinitary em %1$@ para fazer login lá com outra conta do Google.";
 "settingsDevicesSignInsAsOf" = "às %1$@";
 "settingsDevicesSignInsClaudeCode" = "O Claude Code faz o próprio login %1$@. Faça login nele lá uma vez, e o Infinitary usa esse login.";
 "settingsDevicesSignInsCodeFor" = "O código para %1$@";
@@ -5087,6 +5088,7 @@
 "settingsSubscriptionsMenuResetSlots" = "Redefinir níveis dos modelos";
 "settingsSubscriptionsMenuSignInAnother" = "Fazer login com outra conta do Google";
 "settingsSubscriptionsMenuSignInAnotherDetail" = "Entra na pasta própria desta linha; o Antigravity do seu terminal continua como está";
+"settingsSubscriptionsMenuSignInAnotherDetailThere" = "Entra na pasta própria desta linha em %1$@; o Antigravity do terminal de lá continua como está";
 "settingsSubscriptionsMenuStopUsingResets" = "Parar de usar redefinições salvas por conta própria";
 "settingsSubscriptionsMenuUseOn" = "Usar em";
 "settingsSubscriptionsMenuUseReset" = "Usar uma redefinição salva";
@@ -5908,6 +5910,7 @@
 "viewReturnPasteRefused" = "Esse endereço não é deste login. Cole o endereço em que o navegador terminou depois deste login.";
 "viewReturnPasteSend" = "Enviar para %1$@";
 "viewSecretsUpdateThere" = "Atualize o Infinitary em %1$@ para gerenciar Segredos daqui.";
+"viewSignInAnotherUpdateThere" = "Atualize o Infinitary em %1$@ para trocar daqui a conta do Google de outro computador.";
 "viewWorkAppPlace" = "Este computador não pode fazer trabalho para %1$@: o Infinitary abre de uma imagem de disco ou da pasta de downloads. Mova-o para Aplicativos, abra-o de lá e tente de novo.";
 "viewWorkBackgroundOff" = "Este computador não pode fazer trabalho para %1$@: o Infinitary não tem permissão para rodar em segundo plano. Em um Mac, ative em Ajustes do Sistema › Geral › Itens de Início e tente de novo.";
 "viewWorkFolded" = "Trabalho deste computador: ver por quê";

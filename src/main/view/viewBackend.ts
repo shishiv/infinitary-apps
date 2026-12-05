@@ -87,6 +87,8 @@ const FILE_REFERENCES = contractChange("message-file-references");
 const PAIRED_PROJECT_EDITS = contractChange("paired-project-edits");
 /** A home that keeps a custom connection's allowance reader (`custom-allowance-reader.md`). */
 const CUSTOM_ALLOWANCE_READER = contractChange("custom-allowance-reader");
+/** A home that carries a work computer's sign-in with another account there (`computer-sign-in-another.md`). */
+const COMPUTER_SIGN_IN_ANOTHER = contractChange("computer-sign-in-another");
 /** Settings -> Secrets from a view (`secrets-from-a-view.md`). */
 const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
 const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
@@ -805,6 +807,14 @@ export class ViewBackend {
     // An older home has no such request, and would refuse it unnamed.
     if (channel === "inf:models:check" && !listsChange(this.link.state().homeChanges, MODEL_CHECK))
       throw new Error(m.viewModelCheckUpdateThere({ mac: this.homeName() }));
+    // An older home drops `another` for a work computer's account, which would use the sign-in already there.
+    if (
+      channel === "inf:accounts:sign-in" &&
+      (rawArgs[1] as { another?: unknown; deviceId?: unknown } | undefined)?.another === true &&
+      typeof (rawArgs[1] as { deviceId?: unknown }).deviceId === "string" &&
+      !listsChange(this.link.state().homeChanges, COMPUTER_SIGN_IN_ANOTHER)
+    )
+      throw new Error(m.viewSignInAnotherUpdateThere({ mac: this.homeName() }));
     if (noteWordsUnheard(channel, rawArgs, this.link.state().homeChanges))
       throw new Error(
         `Update Infinitary on ${HOME.the} before words go with this button. Send them with Chat first.`,

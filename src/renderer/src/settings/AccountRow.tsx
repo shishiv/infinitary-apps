@@ -385,7 +385,11 @@ export function AccountRow({
         ? {
             id: "sign-in-another",
             label: m.settingsSubscriptionsMenuSignInAnother(),
-            detail: m.settingsSubscriptionsMenuSignInAnotherDetail(),
+            // A row on another computer names the computer whose folder it signs into.
+            detail:
+              place === undefined
+                ? m.settingsSubscriptionsMenuSignInAnotherDetail()
+                : m.settingsSubscriptionsMenuSignInAnotherDetailThere({ here: place }),
             onSelect: onSignInAnother,
           }
         : null,

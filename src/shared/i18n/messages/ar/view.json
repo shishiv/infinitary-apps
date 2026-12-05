@@ -41,6 +41,7 @@
   "viewReturnPasteRefused": "هذا العنوان ليس لتسجيل الدخول هذا. الصق العنوان الذي انتهى عنده متصفحك بعد تسجيل الدخول هذا.",
   "viewReturnPasteSend": "إرسال إلى {mac}",
   "viewSecretsUpdateThere": "حدّث Infinitary على {mac} لإدارة الأسرار من هنا.",
+  "viewSignInAnotherUpdateThere": "حدّث Infinitary على {mac} لتبديل حساب Google على حاسوب آخر من هنا.",
   "viewWorkAppPlace": "لا يستطيع هذا الحاسوب تشغيل العمل لـ{home}: يُفتح Infinitary من صورة قرص أو من مجلد التنزيلات. انقله إلى التطبيقات وافتحه من هناك، ثم حاول مجددًا.",
   "viewWorkBackgroundOff": "لا يستطيع هذا الحاسوب تشغيل العمل لـ{home}: غير مسموح لـInfinitary بالعمل في الخلفية. على حاسوب Mac، فعّله من إعدادات النظام › عام › عناصر تسجيل الدخول، ثم حاول مجددًا.",
   "viewWorkFolded": "عمل هذا الحاسوب: اعرف السبب",

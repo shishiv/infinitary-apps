@@ -9,7 +9,7 @@ source:
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
-    "929b90bc58499424"
+    "7c0f39da96a7b39a"
   "#read-your-plans-allowance":
     "768b25fe184bdda6"
   "#claude-code-access-through-a-hub":
@@ -109,6 +109,7 @@ Anthropic 약관은 로그인 공유를 허용하지 않고, 요금제 한도는
 페어링한 작업 컴퓨터도 자체 Antigravity 설치와 Google 로그인을 사용할 수 있습니다.
 두 컴퓨터를 업데이트한 뒤 해당 컴퓨터의 계정 추가 항목에서 **Antigravity**를 선택하세요.
 홈 컴퓨터에서 Google 링크를 열고 설정에 코드를 붙여 넣으면 작업 컴퓨터의 자체 폴더에 그 계정이 로그인돼요.
+작업 컴퓨터의 Google 계정을 바꾸려면 해당 계정 메뉴에서 **다른 Google 계정으로 로그인**을 고르세요. 그 계정의 자체 폴더로 로그인하고, 그 컴퓨터 터미널의 Antigravity는 그대로 둬요.
 일등항해사도 이것으로 일할 수 있어요. **일등항해사 모델**에서 Gemini 모델을 고르세요.
 Antigravity로 일하는 동안 일등항해사는 Gmail, 캘린더 같은 Google 내용을 직접 읽지 않아요. Antigravity가 대화의 자체 사본을 보관하는데, **Google 내용 삭제**가 거기까지 닿지 않기 때문이에요. 선원은 계속 읽을 수 있어요.
 로그인하기 전에 Infinitary가 Google 약관의 내용을 보여 줘요: 약관은 다른 앱이 Antigravity를 바꾸지 않고 실행하는 것을 허용하고, Google이 어떤 사용이 약관을 어긴다고 판단하면 Antigravity 접근을 정지할 수 있으며, 이에 이의를 제기할 수 있어요.

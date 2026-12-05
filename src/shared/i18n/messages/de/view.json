@@ -41,6 +41,7 @@
   "viewReturnPasteRefused": "Diese Adresse gehört nicht zu dieser Anmeldung. Füge die Adresse ein, auf der dein Browser nach dieser Anmeldung gelandet ist.",
   "viewReturnPasteSend": "An {mac} senden",
   "viewSecretsUpdateThere": "Aktualisiere Infinitary auf {mac}, um Geheimnisse von hier aus zu verwalten.",
+  "viewSignInAnotherUpdateThere": "Aktualisiere Infinitary auf {mac}, um von hier aus das Google-Konto eines anderen Computers zu wechseln.",
   "viewWorkAppPlace": "Dieser Computer kann keine Arbeit für {home} ausführen: Infinitary startet von einem Disk-Image oder aus seinem Download-Ordner. Bewege es in den Ordner „Programme“, öffne es dort und versuche es dann erneut.",
   "viewWorkBackgroundOff": "Dieser Computer kann keine Arbeit für {home} ausführen: Infinitary darf nicht im Hintergrund laufen. Schalte es auf einem Mac in Systemeinstellungen › Allgemein › Anmeldeobjekte ein und versuche es dann erneut.",
   "viewWorkFolded": "Arbeit dieses Computers: Grund ansehen",

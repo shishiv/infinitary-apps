@@ -501,6 +501,98 @@ describe("unified sign-in channels", () => {
     });
   });
 
+  // Approved work-computer plan, part 2: a work computer's row signs in with
+  // another Google account there, refused in words by a computer without the change.
+  it("carries Sign in with another account to that computer's inf:sign-ins:start only when it lists the change", async () => {
+    const stoppable = {
+      stoppable: <T>(run: (bridge: never) => Promise<T>) => run({} as never),
+      reapplyCustomFile: () => {},
+    };
+    const older = makeDeviceSignIns(["computer-sign-in-enterprise-host"]);
+    const newer = makeDeviceSignIns(["computer-sign-in-another"]);
+    try {
+      await older.signIns.refresh("mini");
+      await newer.signIns.refresh("mini");
+      older.asked.length = 0;
+      newer.asked.length = 0;
+      const olderHandlers = signInActionHandlers(makeServices(older.signIns).services, stoppable);
+      const newerHandlers = signInActionHandlers(makeServices(newer.signIns).services, stoppable);
+
+      await expect(
+        olderHandlers["inf:accounts:sign-in"]("acct-mini-1", { another: true, deviceId: "mini" }),
+      ).rejects.toThrow(
+        "Update Infinitary on Mac mini to sign in with another Google account there.",
+      );
+      expect(older.asked).toHaveLength(0);
+
+      const again = await newerHandlers["inf:accounts:sign-in"]("acct-mini-1", {
+        deviceId: "mini",
+      });
+      expect("signInId" in again).toBe(true);
+      expect(newer.asked[0]?.args[0]).not.toHaveProperty("another");
+      const another = await newerHandlers["inf:accounts:sign-in"]("acct-mini-1", {
+        another: true,
+        deviceId: "mini",
+      });
+      expect("signInId" in another).toBe(true);
+      const starts = newer.asked.filter((call) => call.channel === "inf:sign-ins:start");
+      expect(starts).toHaveLength(2);
+      expect(starts[1]?.args[0]).toMatchObject({
+        providerId: "openai-codex",
+        accountId: "acct-mini-1",
+        another: true,
+      });
+    } finally {
+      older.signIns.dispose();
+      newer.signIns.dispose();
+    }
+  });
+
+  it("signs a work computer's own Antigravity account in with another account when inf:sign-ins:start says so", async () => {
+    const signIn = vi.fn(async (_accountId: string, _bridge: unknown, _another?: boolean) => {});
+    const host = new SignInHost({
+      accounts: {
+        vault: {
+          get: () => ({ id: "acct-agy", providerId: "google-antigravity" }),
+          signIn,
+        } as never,
+        providers: () => [],
+        allowance: () => null,
+        readAllowance: async () => null,
+        setKeepGoingOnCredits: () => {},
+        noteCutOff: () => {},
+        close: async () => {},
+      } as never,
+      forges: { view: () => HOME_FORGES } as never,
+      homeChanges: () => ["antigravity-on-computers", "computer-sign-in-another"],
+      tell: vi.fn(async () => {}),
+      log: () => {},
+    });
+
+    await host.answer("inf:sign-ins:start", [
+      {
+        signInId: "si-agy-1",
+        providerId: "google-antigravity",
+        type: "oauth",
+        accountId: "acct-agy",
+      },
+    ]);
+    await host.answer("inf:sign-ins:start", [
+      {
+        signInId: "si-agy-2",
+        providerId: "google-antigravity",
+        type: "oauth",
+        accountId: "acct-agy",
+        another: true,
+      },
+    ]);
+    await vi.waitFor(() => expect(signIn).toHaveBeenCalledTimes(2));
+    expect(signIn.mock.calls.map((call) => [call[0], call[2]])).toEqual([
+      ["acct-agy", false],
+      ["acct-agy", true],
+    ]);
+  });
+
   it("routes all 18 inf:devices:* aliases through CoreDispatcher to the unified handlers", async () => {
     const { signIns, asked } = makeDeviceSignIns(["computer-forge-servers"]);
     await signIns.refresh("mini");

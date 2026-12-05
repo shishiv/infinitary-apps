@@ -4127,6 +4127,7 @@
 "settingsDevicesShowProgress" = "عرض التقدم";
 "settingsDevicesShownAsPart" = "يظهر باسم %1$@";
 "settingsDevicesSignInsAddressFor" = "العنوان لـ%1$@";
+"settingsDevicesSignInsAnotherUpdate" = "حدّث Infinitary على %1$@ لتسجيل الدخول هناك بحساب Google آخر.";
 "settingsDevicesSignInsAsOf" = "حتى الساعة %1$@";
 "settingsDevicesSignInsClaudeCode" = "يسجّل Claude Code الدخول %1$@ بنفسه. سجّل الدخول إليه هناك مرة واحدة، وسيستخدم Infinitary تسجيل الدخول ذلك.";
 "settingsDevicesSignInsCodeFor" = "الرمز لـ%1$@";
@@ -5087,6 +5088,7 @@
 "settingsSubscriptionsMenuResetSlots" = "إعادة تعيين مستويات النماذج";
 "settingsSubscriptionsMenuSignInAnother" = "تسجيل الدخول بحساب Google آخر";
 "settingsSubscriptionsMenuSignInAnotherDetail" = "يسجّل الدخول في مجلد هذا الصف الخاص؛ يبقى Antigravity في الطرفية كما هو";
+"settingsSubscriptionsMenuSignInAnotherDetailThere" = "يسجّل الدخول في مجلد هذا الصف الخاص على %1$@؛ يبقى Antigravity في الطرفية هناك كما هو";
 "settingsSubscriptionsMenuStopUsingResets" = "إيقاف استخدام إعادات التعيين المحفوظة تلقائيًا";
 "settingsSubscriptionsMenuUseOn" = "الاستخدام في";
 "settingsSubscriptionsMenuUseReset" = "استخدم إعادة تعيين محفوظة";
@@ -5908,6 +5910,7 @@
 "viewReturnPasteRefused" = "هذا العنوان ليس لتسجيل الدخول هذا. الصق العنوان الذي انتهى عنده متصفحك بعد تسجيل الدخول هذا.";
 "viewReturnPasteSend" = "إرسال إلى %1$@";
 "viewSecretsUpdateThere" = "حدّث Infinitary على %1$@ لإدارة الأسرار من هنا.";
+"viewSignInAnotherUpdateThere" = "حدّث Infinitary على %1$@ لتبديل حساب Google على حاسوب آخر من هنا.";
 "viewWorkAppPlace" = "لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$@: يُفتح Infinitary من صورة قرص أو من مجلد التنزيلات. انقله إلى التطبيقات وافتحه من هناك، ثم حاول مجددًا.";
 "viewWorkBackgroundOff" = "لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$@: غير مسموح لـInfinitary بالعمل في الخلفية. على حاسوب Mac، فعّله من إعدادات النظام › عام › عناصر تسجيل الدخول، ثم حاول مجددًا.";
 "viewWorkFolded" = "عمل هذا الحاسوب: اعرف السبب";

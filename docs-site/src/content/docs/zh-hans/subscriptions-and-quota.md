@@ -9,7 +9,7 @@ source:
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
-    "929b90bc58499424"
+    "7c0f39da96a7b39a"
   "#read-your-plans-allowance":
     "768b25fe184bdda6"
   "#claude-code-access-through-a-hub":
@@ -109,6 +109,7 @@ Anthropic 的条款不允许共享登录，其套餐限额也以普通的个人�
 配对的工作电脑也可以使用自己安装的 Antigravity 和自己的 Google 登录。
 更新两台电脑后，在该电脑的添加账户选项中选择 **Antigravity**。
 在主电脑上打开 Google 链接并将代码粘贴回设置，即可在工作电脑上将该账户登录到它自己的文件夹。
+要切换工作电脑的 Google 账户，请在它的账户菜单中选择 **使用其他 Google 账户登录**；这会登录到该账户自己的文件夹，该电脑终端中的 Antigravity 保持不变。
 你的大副也可以用它工作：在 **大副模型** 里选一个 Gemini 模型。
 大副在 Antigravity 上运行时，不会自己读取 Gmail、日历或其他 Google 内容，因为 Antigravity 会保留自己的一份对话副本，**删除 Google 内容** 无法触及；你的船员仍然可以读取。
 登录之前，Infinitary 会显示 Google 条款的内容：条款允许其他应用不加修改地运行 Antigravity；如果 Google 认定某种用法违反条款，可以暂停你的 Antigravity 访问权限，你可以提出申诉。

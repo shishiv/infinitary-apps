@@ -41,6 +41,7 @@
   "viewReturnPasteRefused": "このアドレスは今回のサインインのものではありません。このサインインのあとブラウザが止まったページのアドレスを貼り付けてください。",
   "viewReturnPasteSend": "{mac} に送信",
   "viewSecretsUpdateThere": "ここからシークレットを管理するには、{mac} の Infinitary をアップデートしてください。",
+  "viewSignInAnotherUpdateThere": "ここから別のコンピューターの Google アカウントを切り替えるには、{mac} の Infinitary をアップデートしてください。",
   "viewWorkAppPlace": "このコンピューターは {home} の作業を実行できません。Infinitary がディスクイメージまたはダウンロードフォルダーから開かれています。アプリケーションフォルダーに移動し、そこから開いてから再試行してください。",
   "viewWorkBackgroundOff": "このコンピューターは {home} の作業を実行できません。Infinitary はバックグラウンドでの実行を許可されていません。Mac では システム設定 › 一般 › ログイン項目 でオンにしてから再試行してください。",
   "viewWorkFolded": "このコンピューターの作業: 理由を見る",

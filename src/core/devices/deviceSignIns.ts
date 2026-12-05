@@ -85,6 +85,9 @@ const COMPUTER_FORGE_SERVERS = contractChange("computer-forge-servers");
 /** A computer that accepts a GitHub Copilot Enterprise host on `inf:sign-ins:start` (`computer-sign-in-enterprise-host.md`). */
 const SIGN_IN_ENTERPRISE_HOST = contractChange("computer-sign-in-enterprise-host");
 
+/** A computer that signs an account in with another of its provider's on `inf:sign-ins:start` (`computer-sign-in-another.md`). */
+const SIGN_IN_ANOTHER = contractChange("computer-sign-in-another");
+
 type Running = DeviceSignInFlow & {
   /** The person's word for a project host ("GitHub"). */
   readonly name?: string;
@@ -268,6 +271,7 @@ export class DeviceSignIns {
     accountId?: string,
     enterpriseHost?: string,
     connectedAtHome = false,
+    another?: true,
   ): Promise<{ signInId: string }> {
     const device = this.computer(deviceId);
     const words = signInPlace({ ...device, onThisMac: device.onThisMac === true });
@@ -296,6 +300,8 @@ export class DeviceSignIns {
         throw new Error(
           `Update Infinitary on ${words.who} to sign in with GitHub Enterprise there.`,
         );
+      if (another && !listsChange(this.options.work.version(deviceId)?.changes, SIGN_IN_ANOTHER))
+        throw new Error(m.settingsDevicesSignInsAnotherUpdate({ here: words.who }));
       if (!this.options.work.inReach(deviceId))
         throw new Error(`${words.who} is out of reach, so no sign-in started.`);
       await this.options.work.ask(deviceId, "inf:sign-ins:start", [
@@ -305,6 +311,7 @@ export class DeviceSignIns {
           type,
           ...(accountId ? { accountId } : {}),
           ...(enterpriseHost ? { enterpriseHost } : {}),
+          ...(another ? { another } : {}),
         },
       ]);
     } catch (error) {
@@ -318,8 +325,16 @@ export class DeviceSignIns {
     return { signInId };
   }
 
-  /** Signs an existing account on that computer in again, reading its provider and auth kind from its last report. */
-  async signInAccount(deviceId: string, accountId: string): Promise<{ signInId: string }> {
+  /**
+   * Signs an existing account on that computer in again, reading its provider
+   * and auth kind from its last report; `another` with another account of its
+   * provider's.
+   */
+  async signInAccount(
+    deviceId: string,
+    accountId: string,
+    another?: true,
+  ): Promise<{ signInId: string }> {
     this.computer(deviceId);
     const account = this.said
       .get(deviceId)
@@ -333,6 +348,9 @@ export class DeviceSignIns {
       account.providerId,
       account.kind === "api_key" ? "api_key" : "oauth",
       accountId,
+      undefined,
+      false,
+      another,
     );
   }
 

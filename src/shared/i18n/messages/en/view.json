@@ -41,6 +41,7 @@
   "viewReturnPasteRefused": "That address is not this sign-in's. Paste the address your browser ended on after this sign-in.",
   "viewReturnPasteSend": "Send to {mac}",
   "viewSecretsUpdateThere": "Update Infinitary on {mac} to manage Secrets from here.",
+  "viewSignInAnotherUpdateThere": "Update Infinitary on {mac} to switch another computer's Google account from here.",
   "viewWorkAppPlace": "This computer cannot run work for {home}: Infinitary opens from a disk image or its download folder. Move it to Applications, open it from there, then try again.",
   "viewWorkBackgroundOff": "This computer cannot run work for {home}: Infinitary is not allowed to run in the background. On a Mac, turn it on in System Settings › General › Login Items, then try again.",
   "viewWorkFolded": "This computer's work: see why",

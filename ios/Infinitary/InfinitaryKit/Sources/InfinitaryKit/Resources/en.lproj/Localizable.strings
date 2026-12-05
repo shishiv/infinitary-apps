@@ -4127,6 +4127,7 @@
 "settingsDevicesShowProgress" = "View progress";
 "settingsDevicesShownAsPart" = "shown as %1$@";
 "settingsDevicesSignInsAddressFor" = "The address for %1$@";
+"settingsDevicesSignInsAnotherUpdate" = "Update Infinitary on %1$@ to sign in with another Google account there.";
 "settingsDevicesSignInsAsOf" = "as of %1$@";
 "settingsDevicesSignInsClaudeCode" = "Claude Code signs in %1$@ itself. Log in to it there once, and Infinitary uses that login.";
 "settingsDevicesSignInsCodeFor" = "The code for %1$@";
@@ -5087,6 +5088,7 @@
 "settingsSubscriptionsMenuResetSlots" = "Reset model slots";
 "settingsSubscriptionsMenuSignInAnother" = "Sign in with another Google account";
 "settingsSubscriptionsMenuSignInAnotherDetail" = "Signs into this row's own folder; your terminal's Antigravity stays as it is";
+"settingsSubscriptionsMenuSignInAnotherDetailThere" = "Signs into this row's own folder on %1$@; Antigravity in the terminal there stays as it is";
 "settingsSubscriptionsMenuStopUsingResets" = "Stop using saved resets on their own";
 "settingsSubscriptionsMenuUseOn" = "Use on";
 "settingsSubscriptionsMenuUseReset" = "Use a saved reset";
@@ -5908,6 +5910,7 @@
 "viewReturnPasteRefused" = "That address is not this sign-in's. Paste the address your browser ended on after this sign-in.";
 "viewReturnPasteSend" = "Send to %1$@";
 "viewSecretsUpdateThere" = "Update Infinitary on %1$@ to manage Secrets from here.";
+"viewSignInAnotherUpdateThere" = "Update Infinitary on %1$@ to switch another computer's Google account from here.";
 "viewWorkAppPlace" = "This computer cannot run work for %1$@: Infinitary opens from a disk image or its download folder. Move it to Applications, open it from there, then try again.";
 "viewWorkBackgroundOff" = "This computer cannot run work for %1$@: Infinitary is not allowed to run in the background. On a Mac, turn it on in System Settings › General › Login Items, then try again.";
 "viewWorkFolded" = "This computer's work: see why";

@@ -451,7 +451,8 @@ export class SignInHost {
           throw new Error(m.commandHomeUpdate());
         if (accountId) {
           if (!vault.get(accountId)) throw new Error("This computer has no account with that id.");
-          await vault.signIn(accountId, bridge);
+          // With `another`, the provider's own sign-in runs at once (`computer-sign-in-another.md`).
+          await vault.signIn(accountId, bridge, start.another === true);
         } else
           accountId = (
             await vault.add(

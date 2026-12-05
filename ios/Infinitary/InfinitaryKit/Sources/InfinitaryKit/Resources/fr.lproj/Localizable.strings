@@ -4127,6 +4127,7 @@
 "settingsDevicesShowProgress" = "Voir la progression";
 "settingsDevicesShownAsPart" = "affiché comme %1$@";
 "settingsDevicesSignInsAddressFor" = "L’adresse pour %1$@";
+"settingsDevicesSignInsAnotherUpdate" = "Mettez Infinitary à jour sur %1$@ pour vous y connecter avec un autre compte Google.";
 "settingsDevicesSignInsAsOf" = "à %1$@";
 "settingsDevicesSignInsClaudeCode" = "Claude Code se connecte lui-même %1$@. Connectez-vous-y une fois là-bas, et Infinitary utilise cette connexion.";
 "settingsDevicesSignInsCodeFor" = "Le code pour %1$@";
@@ -5087,6 +5088,7 @@
 "settingsSubscriptionsMenuResetSlots" = "Réinitialiser les niveaux des modèles";
 "settingsSubscriptionsMenuSignInAnother" = "Se connecter avec un autre compte Google";
 "settingsSubscriptionsMenuSignInAnotherDetail" = "Se connecte dans le dossier propre à cette ligne ; l'Antigravity de votre terminal reste inchangé";
+"settingsSubscriptionsMenuSignInAnotherDetailThere" = "Se connecte dans le dossier propre à cette ligne sur %1$@ ; l'Antigravity du terminal de cet ordinateur reste inchangé";
 "settingsSubscriptionsMenuStopUsingResets" = "Ne plus utiliser les réinitialisations enregistrées d’office";
 "settingsSubscriptionsMenuUseOn" = "Utiliser pour";
 "settingsSubscriptionsMenuUseReset" = "Utiliser une réinitialisation enregistrée";
@@ -5908,6 +5910,7 @@
 "viewReturnPasteRefused" = "Cette adresse n’est pas celle de cette connexion. Collez l’adresse où votre navigateur s’est arrêté après cette connexion.";
 "viewReturnPasteSend" = "Envoyer à %1$@";
 "viewSecretsUpdateThere" = "Mettez Infinitary à jour sur %1$@ pour gérer Secrets d’ici.";
+"viewSignInAnotherUpdateThere" = "Mettez Infinitary à jour sur %1$@ pour changer d’ici le compte Google d’un autre ordinateur.";
 "viewWorkAppPlace" = "Cet ordinateur ne peut pas faire de travail pour %1$@ : Infinitary s’ouvre depuis une image disque ou son dossier de téléchargement. Placez-le dans Applications, ouvrez-le depuis là, puis réessayez.";
 "viewWorkBackgroundOff" = "Cet ordinateur ne peut pas faire de travail pour %1$@ : Infinitary n’est pas autorisé à fonctionner en arrière-plan. Sur un Mac, activez-le dans Réglages Système › Général › Ouverture, puis réessayez.";
 "viewWorkFolded" = "Travail de cet ordinateur : voir pourquoi";

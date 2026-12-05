@@ -9,7 +9,7 @@ source:
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
-    "929b90bc58499424"
+    "7c0f39da96a7b39a"
   "#read-your-plans-allowance":
     "768b25fe184bdda6"
   "#claude-code-access-through-a-hub":
@@ -109,6 +109,7 @@ Anthropic の規約はサインインの共有を認めておらず、プラン�
 ペアリングした作業用コンピュータも、自分の Antigravity と Google ログインを使用できます。
 両方のコンピュータを更新し、そのコンピュータのアカウント追加欄で **Antigravity** を選びます。
 ホームのコンピュータで Google のリンクを開き、設定にコードを貼り付けると、作業用コンピュータ上の専用フォルダにそのアカウントがサインインされます。
+作業用コンピューターの Google アカウントを切り替えるには、そのアカウントのメニューで **別の Google アカウントでサインイン** を選びます。そのアカウントの専用フォルダにサインインし、そのコンピューターのターミナルの Antigravity はそのまま残ります。
 一等航海士もこれで動かせます。**一等航海士のモデル** で Gemini モデルを選んでください。
 Antigravity で動いている間、一等航海士は Gmail、カレンダー、その他の Google の内容を自分では読みません。Antigravity は会話の独自のコピーを保持しており、**Google の内容を削除** がそこまで届かないためです。乗組員は引き続き読めます。
 サインインの前に、Infinitary は Google の規約の内容を表示します。規約では、ほかのアプリが Antigravity を改変せずに動かすことが認められています。Google がある使い方を規約違反と判断した場合、Antigravity へのアクセスが停止されることがあり、異議を申し立てることができます。

@@ -41,6 +41,7 @@
   "viewReturnPasteRefused": "Esa dirección no es la de este inicio de sesión. Pega la dirección en la que terminó tu navegador después de este inicio de sesión.",
   "viewReturnPasteSend": "Enviar a {mac}",
   "viewSecretsUpdateThere": "Actualiza Infinitary en {mac} para gestionar Secretos desde aquí.",
+  "viewSignInAnotherUpdateThere": "Actualiza Infinitary en {mac} para cambiar desde aquí la cuenta de Google de otra computadora.",
   "viewWorkAppPlace": "Esta computadora no puede hacer trabajo para {home}: Infinitary se abre desde una imagen de disco o desde su carpeta de descargas. Muévelo a Aplicaciones, ábrelo desde allí y vuelve a intentarlo.",
   "viewWorkBackgroundOff": "Esta computadora no puede hacer trabajo para {home}: Infinitary no tiene permiso para funcionar en segundo plano. En una Mac, actívalo en Configuración del Sistema › General › Ítems de inicio y vuelve a intentarlo.",
   "viewWorkFolded": "Trabajo de esta computadora: ver por qué",

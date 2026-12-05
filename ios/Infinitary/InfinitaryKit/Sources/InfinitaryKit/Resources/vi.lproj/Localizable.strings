@@ -3824,7 +3824,7 @@
 "settingsAutomationTurnOnLabel" = "Bật tự động hóa này";
 "settingsAutomationTurnOnQuestion" = "Bật tự động hóa này?";
 "settingsAutomationUpdateForTimes" = "Tự động hóa này chạy nhiều lần trong ngày, điều mà phiên bản ứng dụng này chưa hiển thị được. Hãy cập nhật ứng dụng để thay đổi.";
-"settingsAutomationUpdateHomeForTimes" = "Hãy cập nhật Infinitary trên máy tính nơi thuyền phó của bạn đang chạy trước khi đặt nhiều giờ chạy trong ngày cho một tự động hóa.";
+"settingsAutomationUpdateHomeForTimes" = "Cập nhật Infinitary trên máy tính nơi thuyền phó của bạn đang chạy trước khi đặt nhiều giờ chạy trong ngày cho một tự động hóa.";
 "settingsAutomationVersion" = "phiên bản %1$@";
 "settingsAutomationWed" = "Th 4";
 "settingsAutomationWednesday" = "Thứ Tư";
@@ -4127,6 +4127,7 @@
 "settingsDevicesShowProgress" = "Xem tiến trình";
 "settingsDevicesShownAsPart" = "hiển thị là %1$@";
 "settingsDevicesSignInsAddressFor" = "Địa chỉ cho %1$@";
+"settingsDevicesSignInsAnotherUpdate" = "Cập nhật Infinitary trên %1$@ để đăng nhập bằng tài khoản Google khác ở đó.";
 "settingsDevicesSignInsAsOf" = "tính đến %1$@";
 "settingsDevicesSignInsClaudeCode" = "Claude Code tự đăng nhập %1$@. Hãy đăng nhập một lần ở đó, và Infinitary sẽ dùng đăng nhập đó.";
 "settingsDevicesSignInsCodeFor" = "Mã cho %1$@";
@@ -5087,6 +5088,7 @@
 "settingsSubscriptionsMenuResetSlots" = "Đặt lại mức mô hình";
 "settingsSubscriptionsMenuSignInAnother" = "Đăng nhập bằng tài khoản Google khác";
 "settingsSubscriptionsMenuSignInAnotherDetail" = "Cũng đổi tài khoản mà Antigravity trong terminal của bạn đang dùng";
+"settingsSubscriptionsMenuSignInAnotherDetailThere" = "Đăng nhập vào thư mục riêng của hàng này trên %1$@; Antigravity trong terminal ở đó vẫn giữ nguyên";
 "settingsSubscriptionsMenuStopUsingResets" = "Ngừng tự động dùng lượt đặt lại đã lưu";
 "settingsSubscriptionsMenuUseOn" = "Dùng cho";
 "settingsSubscriptionsMenuUseReset" = "Dùng một lượt đặt lại đã lưu";
@@ -5908,6 +5910,7 @@
 "viewReturnPasteRefused" = "Địa chỉ đó không phải của lần đăng nhập này. Hãy dán địa chỉ mà trình duyệt của bạn dừng lại sau lần đăng nhập này.";
 "viewReturnPasteSend" = "Gửi tới %1$@";
 "viewSecretsUpdateThere" = "Cập nhật Infinitary trên %1$@ để quản lý Bí mật từ đây.";
+"viewSignInAnotherUpdateThere" = "Cập nhật Infinitary trên %1$@ để đổi tài khoản Google của máy tính khác từ đây.";
 "viewWorkAppPlace" = "Máy tính này không thể chạy công việc cho %1$@: Infinitary đang mở từ tệp ảnh đĩa hoặc thư mục tải về. Hãy chuyển ứng dụng vào Ứng dụng (Applications), mở từ đó rồi thử lại.";
 "viewWorkBackgroundOff" = "Máy tính này không thể chạy công việc cho %1$@: Infinitary chưa được phép chạy nền. Trên máy Mac, hãy bật trong Cài đặt hệ thống › Cài đặt chung › Mục đăng nhập, rồi thử lại.";
 "viewWorkFolded" = "Công việc của máy tính này: xem lý do";

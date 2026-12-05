@@ -4127,6 +4127,7 @@
 "settingsDevicesShowProgress" = "查看進度";
 "settingsDevicesShownAsPart" = "顯示為 %1$@";
 "settingsDevicesSignInsAddressFor" = "%1$@ 的網址";
+"settingsDevicesSignInsAnotherUpdate" = "請先更新 %1$@ 上的 Infinitary，才能在那裡使用其他 Google 帳號登入。";
 "settingsDevicesSignInsAsOf" = "截至 %1$@";
 "settingsDevicesSignInsClaudeCode" = "Claude Code 會%1$@自行登入。在那裡登入一次，Infinitary 就會使用那個登入。";
 "settingsDevicesSignInsCodeFor" = "%1$@ 的代碼";
@@ -5087,6 +5088,7 @@
 "settingsSubscriptionsMenuResetSlots" = "重設模型等級";
 "settingsSubscriptionsMenuSignInAnother" = "使用其他 Google 帳號登入";
 "settingsSubscriptionsMenuSignInAnotherDetail" = "登入到此列自己的資料夾；終端機的 Antigravity 維持不變";
+"settingsSubscriptionsMenuSignInAnotherDetailThere" = "登入到此列在 %1$@ 上自己的資料夾；那裡終端機的 Antigravity 維持不變";
 "settingsSubscriptionsMenuStopUsingResets" = "停止自動使用已儲存的重設";
 "settingsSubscriptionsMenuUseOn" = "用於";
 "settingsSubscriptionsMenuUseReset" = "使用已儲存的重設";
@@ -5908,6 +5910,7 @@
 "viewReturnPasteRefused" = "這個網址不屬於這次登入。請貼上這次登入之後你的瀏覽器停留的網址。";
 "viewReturnPasteSend" = "傳送到 %1$@";
 "viewSecretsUpdateThere" = "請先更新 %1$@ 上的 Infinitary，才能從這裡管理機密。";
+"viewSignInAnotherUpdateThere" = "請先更新 %1$@ 上的 Infinitary，才能從這裡切換其他電腦的 Google 帳號。";
 "viewWorkAppPlace" = "這台電腦無法為 %1$@ 執行工作：Infinitary 是從磁碟映像檔或下載檔案夾開啟的。請把它移到「應用程式」，從那裡開啟，然後再試一次。";
 "viewWorkBackgroundOff" = "這台電腦無法為 %1$@ 執行工作：Infinitary 不允許在背景執行。在 Mac 上，請在「系統設定」›「一般」›「登入項目」中開啟它，然後再試一次。";
 "viewWorkFolded" = "這台電腦的工作：查看原因";

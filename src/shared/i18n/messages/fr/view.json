@@ -41,6 +41,7 @@
   "viewReturnPasteRefused": "Cette adresse n’est pas celle de cette connexion. Collez l’adresse où votre navigateur s’est arrêté après cette connexion.",
   "viewReturnPasteSend": "Envoyer à {mac}",
   "viewSecretsUpdateThere": "Mettez Infinitary à jour sur {mac} pour gérer Secrets d’ici.",
+  "viewSignInAnotherUpdateThere": "Mettez Infinitary à jour sur {mac} pour changer d’ici le compte Google d’un autre ordinateur.",
   "viewWorkAppPlace": "Cet ordinateur ne peut pas faire de travail pour {home} : Infinitary s’ouvre depuis une image disque ou son dossier de téléchargement. Placez-le dans Applications, ouvrez-le depuis là, puis réessayez.",
   "viewWorkBackgroundOff": "Cet ordinateur ne peut pas faire de travail pour {home} : Infinitary n’est pas autorisé à fonctionner en arrière-plan. Sur un Mac, activez-le dans Réglages Système › Général › Ouverture, puis réessayez.",
   "viewWorkFolded": "Travail de cet ordinateur : voir pourquoi",

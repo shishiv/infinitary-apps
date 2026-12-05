@@ -79,7 +79,8 @@ export function deviceComputer(options: DeviceComputerOptions, deviceId: string)
           addOptions.enterpriseHost,
           addOptions.connectedAtHome,
         ),
-      signIn: (accountId) => signIns.signInAccount(deviceId, accountId),
+      signIn: (accountId, signInOptions) =>
+        signIns.signInAccount(deviceId, accountId, signInOptions.another),
       answer: (promptId, value, _bridge, signInId) => {
         if (!signInId) throw new Error("That sign-in is no longer running.");
         return signIns.answer(signInId, promptId, value);

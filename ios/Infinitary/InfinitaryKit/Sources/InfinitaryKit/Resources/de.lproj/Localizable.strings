@@ -4127,6 +4127,7 @@
 "settingsDevicesShowProgress" = "Fortschritt anzeigen";
 "settingsDevicesShownAsPart" = "angezeigt als %1$@";
 "settingsDevicesSignInsAddressFor" = "Die Adresse für %1$@";
+"settingsDevicesSignInsAnotherUpdate" = "Aktualisiere Infinitary auf %1$@, um dich dort mit einem anderen Google-Konto anzumelden.";
 "settingsDevicesSignInsAsOf" = "Stand %1$@";
 "settingsDevicesSignInsClaudeCode" = "Claude Code meldet sich %1$@ selbst an. Melde dich dort einmal darin an, dann nutzt Infinitary diese Anmeldung.";
 "settingsDevicesSignInsCodeFor" = "Der Code für %1$@";
@@ -5087,6 +5088,7 @@
 "settingsSubscriptionsMenuResetSlots" = "Modellstufen zurücksetzen";
 "settingsSubscriptionsMenuSignInAnother" = "Mit einem anderen Google-Konto anmelden";
 "settingsSubscriptionsMenuSignInAnotherDetail" = "Meldet sich im eigenen Ordner dieser Zeile an; dein Antigravity im Terminal bleibt unverändert";
+"settingsSubscriptionsMenuSignInAnotherDetailThere" = "Meldet sich im eigenen Ordner dieser Zeile auf %1$@ an; Antigravity im Terminal dort bleibt unverändert";
 "settingsSubscriptionsMenuStopUsingResets" = "Gespeicherte Resets nicht mehr selbst einlösen";
 "settingsSubscriptionsMenuUseOn" = "Verwenden für";
 "settingsSubscriptionsMenuUseReset" = "Gespeicherten Reset einlösen";
@@ -5908,6 +5910,7 @@
 "viewReturnPasteRefused" = "Diese Adresse gehört nicht zu dieser Anmeldung. Füge die Adresse ein, auf der dein Browser nach dieser Anmeldung gelandet ist.";
 "viewReturnPasteSend" = "An %1$@ senden";
 "viewSecretsUpdateThere" = "Aktualisiere Infinitary auf %1$@, um Geheimnisse von hier aus zu verwalten.";
+"viewSignInAnotherUpdateThere" = "Aktualisiere Infinitary auf %1$@, um von hier aus das Google-Konto eines anderen Computers zu wechseln.";
 "viewWorkAppPlace" = "Dieser Computer kann keine Arbeit für %1$@ ausführen: Infinitary startet von einem Disk-Image oder aus seinem Download-Ordner. Bewege es in den Ordner „Programme“, öffne es dort und versuche es dann erneut.";
 "viewWorkBackgroundOff" = "Dieser Computer kann keine Arbeit für %1$@ ausführen: Infinitary darf nicht im Hintergrund laufen. Schalte es auf einem Mac in Systemeinstellungen › Allgemein › Anmeldeobjekte ein und versuche es dann erneut.";
 "viewWorkFolded" = "Arbeit dieses Computers: Grund ansehen";

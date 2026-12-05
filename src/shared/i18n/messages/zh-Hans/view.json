@@ -41,6 +41,7 @@
   "viewReturnPasteRefused": "这个地址不属于此次登录。请粘贴此次登录之后你的浏览器停留的地址。",
   "viewReturnPasteSend": "发送到 {mac}",
   "viewSecretsUpdateThere": "请更新 {mac} 上的 Infinitary，才能从这里管理机密。",
+  "viewSignInAnotherUpdateThere": "请更新 {mac} 上的 Infinitary，才能从这里切换其他电脑的 Google 账户。",
   "viewWorkAppPlace": "这台电脑无法为 {home} 运行工作：Infinitary 是从磁盘映像或下载文件夹打开的。请把它移到“应用程序”，从那里打开，然后重试。",
   "viewWorkBackgroundOff": "这台电脑无法为 {home} 运行工作：Infinitary 不允许在后台运行。在 Mac 上，请在“系统设置” › “通用” › “登录项”中打开它，然后重试。",
   "viewWorkFolded": "这台电脑的工作：查看原因",

@@ -250,7 +250,9 @@ export const signInOrders = {
     response: computerSignInsSchema,
   },
   /**
-   * Starts a sign-in there: a new account, or `accountId` again. It answers
+   * Starts a sign-in there: a new account, or `accountId` again, with
+   * `another` with another account of its provider's
+   * (`computer-sign-in-another.md`). It answers
    * once it has started; its steps and its end come as `inf:work:sign-in`.
    */
   "inf:sign-ins:start": {
@@ -262,6 +264,7 @@ export const signInOrders = {
         type: z.enum(["oauth", "api_key"]),
         accountId: z.string().min(1).max(256).optional(),
         enterpriseHost: z.string().min(1).max(253).optional(),
+        another: z.literal(true).optional(),
       }),
     ]),
     response: okSchema,

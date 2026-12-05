@@ -1558,3 +1558,33 @@ it("tells the window any file may go as a chip only while the home's welcome lis
   changes = ["message-picture-sets"];
   expect(view.thisMac()).not.toHaveProperty("anyFiles");
 });
+
+// Approved Antigravity work-computer plan, part 2 (`computer-sign-in-another`): a home without
+// the change would drop `another` for a work computer's account and use the sign-in already
+// there, so a window controlling it says to update the home and sends nothing.
+it("says to update an older home before a work computer signs in with another account, and sends it to a home that has the change", async () => {
+  let changes: HomeLinkState["homeChanges"] = ["computer-sign-in-channels"];
+  const invoke = vi.fn(async () => ({ signInId: "si-1" }));
+  const view = viewOf(
+    () => ({
+      contact: "in-reach",
+      access: "full",
+      homeVersion: PROTOCOL_VERSION,
+      homeChanges: changes,
+      name: null,
+      takesWork: null,
+      onHomeMac: null,
+      heardAt: null,
+      removed: false,
+    }),
+    invoke,
+  );
+  const another = ["acct-agy", { another: true, deviceId: "mini" }] as const;
+  await expect(view.dispatch("inf:accounts:sign-in", [...another] as never)).rejects.toThrow(
+    /^Update Infinitary on .+ to switch another computer's Google account from here\.$/,
+  );
+  expect(invoke).not.toHaveBeenCalled();
+  changes = ["computer-sign-in-channels", "computer-sign-in-another"];
+  await view.dispatch("inf:accounts:sign-in", [...another] as never);
+  expect(invoke).toHaveBeenCalledExactlyOnceWith("inf:accounts:sign-in", [...another]);
+});

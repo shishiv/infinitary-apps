@@ -291,7 +291,7 @@ export function AccountGroup({
               }
               onDisconnect={() => void edit(account, () => actions.remove(account))}
               onSignIn={() => signIn(account)}
-              {...(account.providerId === ANTIGRAVITY_PROVIDER_ID && !place
+              {...(account.providerId === ANTIGRAVITY_PROVIDER_ID
                 ? { onSignInAnother: () => signIn(account, { another: true }) }
                 : {})}
               {...(more.onRetry ? { onRetry: more.onRetry } : {})}

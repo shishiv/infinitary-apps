@@ -19747,7 +19747,9 @@ ${events}` : prompt;
       request: tuple([])
     },
     /**
-     * Starts a sign-in there: a new account, or `accountId` again. It answers
+     * Starts a sign-in there: a new account, or `accountId` again, with
+     * `another` with another account of its provider's
+     * (`computer-sign-in-another.md`). It answers
      * once it has started; its steps and its end come as `inf:work:sign-in`.
      */
     "inf:sign-ins:start": {
@@ -19757,7 +19759,8 @@ ${events}` : prompt;
           providerId: string().min(1).max(256),
           type: _enum(["oauth", "api_key"]),
           accountId: string().min(1).max(256).optional(),
-          enterpriseHost: string().min(1).max(253).optional()
+          enterpriseHost: string().min(1).max(253).optional(),
+          another: literal(true).optional()
         })
       ])
     },
