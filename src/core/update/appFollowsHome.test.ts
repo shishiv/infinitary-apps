@@ -293,6 +293,28 @@ describe("an app following the version of the computer it controls", () => {
     expect(a.install).not.toHaveBeenCalled();
   });
 
+  // The plan's piece 2 (docs/view.md, "Several first mates"): only the shown first mate's link
+  // follows its version, so one stepping aside lets the updater go, and ending one in the
+  // background leaves alone the version the shown one's follower is getting.
+  it("lets the version go when its first mate steps aside, and leaves the updater alone when ended in the background", async () => {
+    const a = app();
+    a.follows.connected();
+    await a.settle();
+    expect(a.follow).toHaveBeenCalledWith("0.8.4-alpha.649");
+    a.follows.stepAside();
+    expect(a.unfollow).toHaveBeenCalledTimes(1);
+    // Its download ends after it stepped aside: nothing installs and the home hears nothing more.
+    const told = a.told.length;
+    await a.ready({ ok: true });
+    a.leave();
+    a.follows.noticed();
+    await a.settle();
+    expect(a.install).not.toHaveBeenCalled();
+    expect(a.told).toHaveLength(told);
+    a.follows.dispose(false);
+    expect(a.unfollow).toHaveBeenCalledTimes(1);
+  });
+
   it("does nothing while it runs the home's version or a newer one", async () => {
     const a = app({ own: "0.8.4-alpha.649" });
     a.follows.connected();

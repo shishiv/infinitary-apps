@@ -2,7 +2,7 @@ import type { BrowserViewer } from "@core/browser/browserViews";
 import type { HomeConnection } from "@core/connection/connection";
 import type { AddressSignIn } from "@core/devices/addressSignIn";
 import { thisDeviceUser } from "@core/devices/deviceUser";
-import { claimLink, dialHome, HomeKeyMismatchError, PairRefusedError } from "@core/devices/dial";
+import { claimLink, dialHome, PairRefusedError } from "@core/devices/dial";
 import { FirstMates, OWN, PRIMARY, runsWorkFor } from "@core/devices/firstMates";
 import { type Joined, JoinedHome } from "@core/devices/joinedHome";
 import { foldProof, windowFromWork, workFromWindow } from "@core/helper/fromWindow";
@@ -38,6 +38,7 @@ import type { WorkSetupReport } from "@shared/workSetup";
 import { Attendance, type AttendanceOptions } from "./attendance";
 import { type BesideOptions, BesideWindow } from "./besideWindow";
 import type { PictureSource } from "./frames/frameProtocol";
+import { heard, type JoinRefusal, joinRefusal } from "./joinRefusals";
 import { InstalledKeymap, type SizeCommandHandlers } from "./keyboard";
 import { PresenceWatch } from "./presenceWatch";
 import { type OwnedRun, sameRun } from "./runCommand";
@@ -373,9 +374,7 @@ export class Shell {
       this.options.notifications.show({
         ...notification,
         ...this.subtitleOf(OWN),
-        ...(this.showsAnother()
-          ? { opening: () => (this.showsAnother() ? this.show(OWN) : Promise.resolve(false)) }
-          : {}),
+        opening: this.openerOf(OWN),
       }),
   };
 
@@ -392,16 +391,23 @@ export class Shell {
       supported: () => host.supported(),
       focused: () => shown() && host.focused(),
       show: (notification) =>
-        host.show({
-          ...notification,
-          ...this.subtitleOf(id),
-          ...(shown()
-            ? {}
-            : {
-                opening: async () =>
-                  this.links.get(id) === link() && !shown() ? this.show(id) : false,
-              }),
-        }),
+        host.show({ ...notification, ...this.subtitleOf(id), opening: this.openerOf(id, link) }),
+    };
+  }
+
+  /**
+   * What a notification's click does first: shows its first mate, when the
+   * window shows another then. It is read at the click, not when the card
+   * posted, since the window may have switched between the two; it answers
+   * whether the windows started over, false when nothing changed.
+   */
+  private openerOf(id: string, link?: () => ViewBackend): () => Promise<boolean> {
+    return async () => {
+      if (id === OWN) return this.showsAnother() ? this.show(OWN) : false;
+      const open = this.links.get(id);
+      return open !== undefined && open === link?.() && this.shownView()?.view !== open
+        ? this.show(id)
+        : false;
     };
   }
 
@@ -894,7 +900,11 @@ export class Shell {
     const open = this.links.get(id);
     if (open) {
       open.showing(shown);
-      if (shown) open.front(this.inFront);
+      if (shown) {
+        open.front(this.inFront);
+        // Shown, its reach is no row's mark; the next time it is in the background, any is news.
+        this.reachTold.delete(id);
+      }
       return open;
     }
     const link = this.makeView(id, { background: !shown });
@@ -1734,39 +1744,6 @@ export class Shell {
     })();
     return this.switching;
   }
-}
-
-type JoinRefusal = Exclude<JoinOutcome, { ok: true }>["refused"];
-
-/** A claim's refusal as the window hears it: a malformed request is one it cannot mend. */
-function heard<T>(claimed: T | { ok: false; refused: JoinRefusal | "malformed" }):
-  | T
-  | {
-      ok: false;
-      refused: JoinRefusal;
-    } {
-  if (typeof claimed === "object" && claimed !== null && "refused" in claimed)
-    return {
-      ok: false,
-      refused: claimed.refused === "malformed" ? "other" : claimed.refused,
-    };
-  return claimed;
-}
-
-function joinRefusal(error: unknown): JoinRefusal {
-  if (error instanceof HomeKeyMismatchError) return "not-that-mac";
-  if (error instanceof PairRefusedError) {
-    switch (error.refused) {
-      case "used":
-      case "expired":
-      case "unknown":
-      case "kind":
-        return error.refused;
-      default:
-        return "other";
-    }
-  }
-  return "unreachable";
 }
 
 /**

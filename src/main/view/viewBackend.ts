@@ -328,8 +328,9 @@ export type ViewBackendOptions = {
   /**
    * A link kept to a first mate the window does not show (docs/view.md,
    * "Several first mates"): until `showing(true)` it opens no page, catches
-   * no sign-in's return, follows no version and answers no ask about the
-   * window, since the window is another first mate's. Its cards still notify.
+   * no sign-in's return, follows no version, takes no Update app press,
+   * writes no look and answers no ask about the window, since the window is
+   * another first mate's. Its cards still notify.
    */
   background?: boolean;
 };
@@ -548,7 +549,11 @@ export class ViewBackend {
         // Update app on this app's row there: catch up now, and start again once no words are left unsent.
         if (channel === APP_UPDATE_LIVE) {
           const ask = appUpdateAskSchema.safeParse(payload);
-          if (ask.success && ask.data.deviceId === options.record.grant.deviceId)
+          if (
+            ask.success &&
+            ask.data.deviceId === options.record.grant.deviceId &&
+            !this.background
+          )
             this.follows.askedNow();
         }
         // Fix it on this Mac's row there.
@@ -597,8 +602,7 @@ export class ViewBackend {
         // The first mate there forgot it with the last connection.
         if (this.inFront) this.sayFront(true);
         if (this.someoneHere !== null) this.sayHere(this.someoneHere);
-        if (!this.look.seeded()) void this.seedLook();
-        void this.followOwnList();
+        this.followLook();
         void this.readPanels();
         void this.approver.refresh();
         // A new connection: the other Mac forgot every watch with the last one.
@@ -975,7 +979,8 @@ export class ViewBackend {
     if (this.disposed) return;
     this.disposed = true;
     this.taking?.dispose();
-    this.follows.dispose();
+    // Only the shown link's follow is the updater's; one in the background stepped aside already.
+    this.follows.dispose(!this.background);
     this.notices.stop();
     this.browsers.clear();
     this.signInReturn?.server?.close();
@@ -1013,8 +1018,30 @@ export class ViewBackend {
   showing(shown: boolean): void {
     if (this.background !== shown || this.disposed) return;
     this.background = !shown;
-    if (!shown) this.follows.lost();
-    else if (this.link.state().contact === "in-reach") this.follows.connected();
+    if (!shown) {
+      this.follows.stepAside();
+      // Only the shown first mate's pictures are drawn; the next showing asks again.
+      this.pictures.clear();
+      this.pictureBytes = 0;
+      return;
+    }
+    // Every first mate shares this computer's one look, which another may have changed meanwhile.
+    this.look.reread();
+    if (this.link.state().contact !== "in-reach") return;
+    this.follows.connected();
+    this.followLook();
+  }
+
+  /**
+   * The look's two reads after a welcome, or on being shown while in reach:
+   * the other Mac's look once, when this Mac has none, and the list there.
+   * A link in the background writes no look, since the look it would write
+   * is the one the shown first mate draws with.
+   */
+  private followLook(): void {
+    if (this.background) return;
+    if (!this.look.seeded()) void this.seedLook();
+    void this.followOwnList();
   }
 
   /**
@@ -1276,7 +1303,8 @@ export class ViewBackend {
     const heard = shellPreferencesSchema.safeParse(payload);
     if (!heard.success) return;
     const { panels } = heard.data;
-    if (this.look.seeded()) this.look.heardPanels(panels);
+    // In the background it seeds no look: being shown seeds it first.
+    if (this.look.seeded() || this.background) this.look.heardPanels(panels);
     else
       void this.seedLook().then(() => {
         if (!this.disposed) this.look.heardPanels(panels);
@@ -1299,7 +1327,7 @@ export class ViewBackend {
    * this Mac's copy follows it, once its own has joined.
    */
   private heardOwnList(payload: unknown): void {
-    if (!this.listShared()) return;
+    if (this.background || !this.listShared()) return;
     const heard = shellPreferencesSchema.safeParse(payload);
     if (!heard.success) return;
     const { ambientOwnStyles, ownColorThemes } = heard.data.appearance;
@@ -1313,7 +1341,12 @@ export class ViewBackend {
    * welcome asks again.
    */
   private followOwnList(): Promise<void> {
-    if (this.disposed || this.homeLacksList() || this.link.state().homeChanges === null)
+    if (
+      this.disposed ||
+      this.background ||
+      this.homeLacksList() ||
+      this.link.state().homeChanges === null
+    )
       return Promise.resolve();
     this.following ??= (async () => {
       if (!this.look.seeded()) await this.seedLook();

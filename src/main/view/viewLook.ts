@@ -67,6 +67,16 @@ export class ViewLook implements PreferenceSource {
     this.look = store.look();
   }
 
+  /**
+   * Reads the saved look again and tells it: every kept first mate's link
+   * holds a copy of this computer's one look, and the link shown last may
+   * have changed it since this one read it (docs/view.md, "Several first mates").
+   */
+  reread(): void {
+    this.look = this.store.look();
+    this.tell();
+  }
+
   /** Whether this Mac has a look of its own yet; until then it takes the other Mac's once. */
   seeded(): boolean {
     return this.look !== null;

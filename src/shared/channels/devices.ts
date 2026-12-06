@@ -667,8 +667,8 @@ export const deviceChannels = {
     response: thisMacSchema,
   },
   // The first mates this computer keeps and which one its window shows
-  // (docs/view.md, "Several first mates"); a read also checks again
-  // whether each kept one answers from here, as the list opens.
+  // (docs/view.md, "Several first mates"), each with whether it answers
+  // from here as its live link says, and whether a join keeps the others.
   "inf:devices:first-mates": {
     effect: "read",
     surface: "host",

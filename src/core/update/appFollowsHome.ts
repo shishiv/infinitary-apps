@@ -100,11 +100,26 @@ export class AppFollowsHome {
     if (this.waiting && this.free(this.now)) this.resume();
   }
 
-  /** This app no longer controls that home: its own channel's newest is its offer again. */
-  dispose(): void {
-    this.disposed = true;
+  /**
+   * The window shows another first mate now: what this one started ends,
+   * and this app's own channel's newest is its offer again until the next
+   * `connected`.
+   */
+  stepAside(): void {
     this.lost();
     this.options.updates.unfollow?.();
+  }
+
+  /**
+   * This app no longer controls that home: its own channel's newest is its
+   * offer again. `unfollow` false ends this follower alone, for one that
+   * stepped aside already while another first mate's follower may be
+   * getting a version.
+   */
+  dispose(unfollow = true): void {
+    this.disposed = true;
+    this.lost();
+    if (unfollow) this.options.updates.unfollow?.();
   }
 
   /**

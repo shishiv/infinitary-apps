@@ -677,7 +677,7 @@ export type FirstmateApi = {
      * recently shown other, else this computer's own, else its first launch.
      */
     leave: () => Promise<{ ok: true }>;
-    /** The first mates this computer keeps; asking checks again whether each answers from here. */
+    /** The first mates this computer keeps, each with whether its live link answers, read fresh as a list opens. */
     firstMates: () => Promise<FirstMatesView>;
     onFirstMates: (listener: (view: FirstMatesView) => void) => () => void;
     /** Shows another kept first mate, or this computer's own (`own`); false while it cannot switch. */

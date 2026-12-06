@@ -155,7 +155,7 @@ function FirstMateSwitcher({
     },
     [place],
   );
-  // Opening checks again whether each answers from here.
+  // Opening reads the list fresh, each one's reach from its live link.
   useEffect(() => {
     if (!open) return;
     void window.infinitary.devices
