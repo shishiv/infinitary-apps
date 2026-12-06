@@ -154,7 +154,7 @@ jobs:
     name: ${{ format('{0} · Check phone check request', inputs.trigger || 'Manual request') }}
     # The phone release's call, which passes its resolved source, runs it on GitHub's hosted Ubuntu. INF-5387's plan,
     # piece 1: a request's chooser takes the fast gate line the journeys' chooser takes, since a phone Mac waits on it.
-    runs-on: ${{ inputs.source_commit != '' && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').gate || vars.LINUX_RUNNER && format('{0}-gate', vars.LINUX_RUNNER) || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     # INF-7643: the chooser reads GitHub's record of the batch workflow's runs to find an earlier batch version a
     # branch or its last pass is built on, as the branch check's change-base step does.
     permissions:
@@ -264,6 +264,11 @@ jobs:
           git cat-file -e "$LAST_PASS^{commit}" 2>/dev/null && exit 0
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
             fetch --no-tags --quiet origin "$LAST_PASS" || echo "The last pass $LAST_PASS could not be fetched; the whole change is compared."
+      - name: "TRIAL: deal by GitHub's Mac times (recorded times x 1.95, this Linux checkout only)"
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          node -e 'const f="scripts/phone-part-times.json";const fs=require("fs");const d=JSON.parse(fs.readFileSync(f));for(const v of Object.values(d))for(const k of Object.keys(v))v[k]=Math.round(v[k]*1.95);fs.writeFileSync(f,JSON.stringify(d,null,2))'
+          git update-index --assume-unchanged scripts/phone-part-times.json || true
       - id: request-select
         name: Choose affected parts for a crewmate request
         if: github.event_name == 'workflow_dispatch' && !inputs.source_commit && !inputs.waits && !inputs.tools && inputs.evidence_run == ''
@@ -316,7 +321,8 @@ jobs:
     # A request that stops at its first failed pass (`stop_early`: a complete selection or edited-part passes) cancels
     # its other jobs at the first failed one; otherwise every job runs to its end and reports its own passes.
     strategy:
-      fail-fast: ${{ needs.request.outputs.stop_early == 'true' }}
+      fail-fast: false
+      max-parallel: 3
       matrix:
         include: ${{ fromJSON(needs.request.outputs.jobs || format('[{{"device":"{0}","key":"{0}"}}]', inputs.device || 'every')) }}
     # Required: no override or local fallback; a missing phone mapping supplies no runnable destination. INF-7079's fix 4
@@ -327,7 +333,7 @@ jobs:
     # bigger ones"): any other request the chooser dealt into one or two jobs asks for the small phone queue, which the
     # same phone places serve and the placement service starts ahead of bigger phone checks. Until MAC_QUEUES names a
     # queue, the phone queue. Every other phone check, a wait-clock or tool request among them, asks for the phone queue.
-    runs-on: ${{ inputs.release && fromJSON(vars.MAC_QUEUES).release_phone || needs.request.outputs.small == 'true' && fromJSON(vars.MAC_QUEUES).phone_small || fromJSON(vars.MAC_QUEUES).phone }}
+    runs-on: xcode-27
     # Each run, attempt and job waits only for a free vBoxx place, not another run's group.
     concurrency:
       group: ${{ format('phone-{0}-{1}-{2}', github.run_id, github.run_attempt, matrix.key) }}
@@ -341,7 +347,7 @@ jobs:
     # minutes more, 46, and its gate's 30 still ends inside it. An undealt job keeps its limit for setup, checks, cleanup
     # and evidence upload: 165 minutes for the ordinary pass, and 90 more for each of the two edited-part passes, which
     # ran as jobs of 165 minutes each before INF-2582. The device gate has its own limit.
-    timeout-minutes: ${{ matrix.passes && (matrix.key == 'job-1' && strategy.job-total > 1 && 46 || 34) || 345 }}
+    timeout-minutes: ${{ matrix.passes && 110 || 345 }}
     defaults:
       run:
         working-directory: Application Support/firstmate
@@ -364,6 +370,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24
+      - name: "TRIAL: read this Mac, its Xcode and its simulators"
+        run: node .github/trial/probe.ts --adapt
       - id: scope
         name: Decide whether the device gate runs
         run: echo "gate=$GATE" >> "$GITHUB_OUTPUT"
@@ -445,7 +453,7 @@ jobs:
       # A request dealt into one job shares nothing: its job builds in its gate as before.
       - name: Build the app once for this check's jobs
         if: ${{ steps.scope.outputs.gate == 'true' && matrix.passes && matrix.key == 'job-1' && strategy.job-total > 1 }}
-        timeout-minutes: 12
+        timeout-minutes: 40
         run: node scripts/phone-build.ts --out "$RUNNER_TEMP/phone-build" --evidence "$RUNNER_TEMP/phone"
         env:
           INFINITARY_PHONE_PACKAGE_CACHE: ${{ runner.temp }}/swift-packages
@@ -473,7 +481,7 @@ jobs:
         # A dealt job's gate is stopped at 30 minutes, inside its job's 34, so an over-long gate fails the job and its
         # results, cleanup and evidence upload still run; an undealt job's gate keeps 90 minutes. Job 1 of a check of several
         # jobs runs its build and upload steps before its gate, so its job keeps 12 minutes more, 46 (INF-6039's plan, part 1).
-        timeout-minutes: ${{ matrix.passes && 30 || 90 }}
+        timeout-minutes: ${{ matrix.passes && 95 || 300 }}
         if: ${{ steps.scope.outputs.gate == 'true' }}
         run: |
           evidence="$RUNNER_TEMP/phone"
@@ -504,7 +512,7 @@ jobs:
           PHONE_RECORDING: ${{ inputs.recording && '1' || '' }}
           INFINITARY_PHONE_GUEST_OBSERVER: ${{ inputs.guest_observer && '1' || '0' }}
           INFINITARY_PHONE_SITE_VISIT: ${{ inputs.site_visit && '1' || '0' }}
-          INFINITARY_PHONE_STOP_EARLY: ${{ needs.request.outputs.stop_early == 'true' && '1' || '0' }}
+          INFINITARY_PHONE_STOP_EARLY: '0'
           INFINITARY_PHONE_PACKAGE_CACHE: ${{ runner.temp }}/swift-packages
       # A failed attempt keeps the run's passes for a rerun of this job; a save that fails never fails the check. A dealt
       # job another job's failure cancelled keeps its own too, since a rerun of the failed jobs reruns it.
