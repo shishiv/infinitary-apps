@@ -48,7 +48,9 @@ const probe: MediaProbe = async ({ bytes, contentType }) => {
       : { ok: false, reason: read.reason };
   }
   const read = readDemoVideo(bytes);
-  return read.ok ? { ok: true, ...read.video } : { ok: false, reason: "the decoder could not open it" };
+  return read.ok
+    ? { ok: true, ...read.video }
+    : { ok: false, reason: "the decoder could not open it" };
 };
 
 const figure = (picture: { path: string; alt: string }) =>
@@ -85,7 +87,9 @@ export async function raiseTaskFiles(core: Core, clear: (core: Core) => Promise<
   for (const { path, fill } of Object.values(PICTURES))
     writeFileSync(
       join(worktree, path),
-      encodePng(640, 360, (x, y) => (x > 220 && x < 420 && y > 80 && y < 280 ? [240, 240, 240] : [...fill])),
+      encodePng(640, 360, (x, y) =>
+        x > 220 && x < 420 && y > 80 && y < 280 ? [240, 240, 240] : [...fill],
+      ),
     );
   writeFileSync(join(worktree, "shots", "start.mp4"), movingBoxBytes());
   writeFileSync(
@@ -106,7 +110,13 @@ export async function raiseTaskFiles(core: Core, clear: (core: Core) => Promise<
   const olderFiles = [keep(LETTER), keep(GAUGE)];
   const olderId = cards.emitCrewmateCard(
     task.id,
-    { id: "task-files-first", title: TASK_FILES_OLDER_TITLE, actions: [], files: olderFiles, ...older },
+    {
+      id: "task-files-first",
+      title: TASK_FILES_OLDER_TITLE,
+      actions: [],
+      files: olderFiles,
+      ...older,
+    },
     "crew",
   );
   await clear(core);
@@ -124,7 +134,13 @@ export async function raiseTaskFiles(core: Core, clear: (core: Core) => Promise<
   const newerFiles = [keep(LETTER), keep(FORM)];
   const newerId = cards.emitCrewmateCard(
     task.id,
-    { id: "task-files-second", title: TASK_FILES_NEWER_TITLE, actions: [], files: newerFiles, ...newer },
+    {
+      id: "task-files-second",
+      title: TASK_FILES_NEWER_TITLE,
+      actions: [],
+      files: newerFiles,
+      ...newer,
+    },
     "crew",
   );
   cards.closeOut({ kind: "crewmate", taskId: task.id }, "idle");
