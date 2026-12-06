@@ -14,6 +14,8 @@ source:
     "d188846b2dd4392d"
   "#open-a-cards-files":
     "4587eb2ada3869a4"
+  "#a-tasks-files-in-one-place":
+    "d9a763349f0e0c7a"
   "#your-phones-own-theme":
     "30937530742d2a87"
   "#read-a-card-on-an-open-foldable-iphone":
@@ -105,6 +107,12 @@ Quand un équipier vous remet des fichiers sur une carte, chacun s’affiche sou
 Le fichier s’ouvre ensuite dans le lecteur de votre téléphone, où **Partager** l’envoie vers une autre app, vers Fichiers ou, pour une image ou une vidéo, vers Photos.
 Votre téléphone ne garde le fichier que tant que le lecteur l’affiche.
 Une carte passée à laquelle vous avez déjà répondu garde les mêmes lignes de sa dernière version, pour que vous puissiez rouvrir ses fichiers plus tard.
+
+## Les fichiers d’une tâche au même endroit {#a-tasks-files-in-one-place}
+
+Dans la fiche d’une tâche, **Fichiers** suit **Cartes** et rassemble chaque fichier, image, enregistrement et extrait sonore des cartes de la tâche, une seule fois chacun, avec leur nombre à côté.
+Ils se rangent sous la carte d’où ils viennent, la plus récente d’abord ; touchez le titre d’une carte pour l’afficher.
+**Ouvrir** ouvre un fichier comme sur sa carte, touchez une image pour parcourir toutes les images de la tâche, touchez un enregistrement pour le lire et appuyez sur **Écouter** pour entendre un extrait sonore.
 
 ## Le thème propre à votre téléphone {#your-phones-own-theme}
 

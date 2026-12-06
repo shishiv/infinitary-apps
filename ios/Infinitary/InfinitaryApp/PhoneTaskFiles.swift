@@ -1,7 +1,7 @@
 import InfinitaryKit
 import SwiftUI
 
-/// A task record's Files tab on the phone (docs/ios.md, "The task record"): the Mac's `TaskFilesView`
+/// A task record's Files tab on the phone (docs/ios.md, "Talk and tasks"): the Mac's `TaskFilesView`
 /// (src/renderer/src/cards/TaskFilesView.tsx) with Open in place of Save, as a card's own file rows have it. One group
 /// per card, newest card first, under a link that opens that card as its Cards row does; a group's files are the
 /// card's rows with Open, its pictures and recordings thumbnails that open the picture viewer, whose arrows step through

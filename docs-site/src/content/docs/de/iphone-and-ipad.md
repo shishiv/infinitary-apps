@@ -14,6 +14,8 @@ source:
     "d188846b2dd4392d"
   "#open-a-cards-files":
     "4587eb2ada3869a4"
+  "#a-tasks-files-in-one-place":
+    "d9a763349f0e0c7a"
   "#your-phones-own-theme":
     "30937530742d2a87"
   "#read-a-card-on-an-open-foldable-iphone":
@@ -105,6 +107,12 @@ Bei fünf Dateien oder mehr zeigt die Karte die ersten drei; **Alle anzeigen** l
 Dann öffnet sich die Datei in der Vorschau deines Telefons, wo **Teilen** sie an eine andere App, an Dateien oder, bei einem Bild oder Video, an Fotos gibt.
 Dein Telefon behält die Datei nur, solange die Vorschau sie zeigt.
 Eine frühere Karte, die du schon beantwortet hast, behält dieselben Zeilen aus ihrer neuesten Version, damit du ihre Dateien später wieder öffnen kannst.
+
+## Die Dateien einer Aufgabe an einem Ort {#a-tasks-files-in-one-place}
+
+Im Protokoll einer Aufgabe folgt **Dateien** auf **Karten** und sammelt jede Datei, jedes Bild, jede Aufnahme und jeden Soundclip der Karten der Aufgabe, jeweils einmal, mit ihrer Anzahl daneben.
+Sie stehen unter der Karte, von der sie stammen, die neueste Karte zuerst; tipp auf den Titel einer Karte, um diese Karte zu zeigen.
+**Öffnen** öffnet eine Datei wie auf ihrer Karte, ein Tipp auf ein Bild blättert durch alle Bilder der Aufgabe, ein Tipp auf eine Aufnahme spielt sie ab, und **Anhören** spielt einen Soundclip.
 
 ## Die eigene Darstellung deines Telefons {#your-phones-own-theme}
 

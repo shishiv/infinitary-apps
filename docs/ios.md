@@ -822,10 +822,14 @@ A tap on a row held open closes its Start instead of opening the task.
 The task record follows the Mac's record card (INF-2928 piece 2, the captain's direction A) and opens as a sheet, as before, except on a foldable's pages, where it opens in the Tasks panel's place.
 Its top row is the Mac's status pill, with the Tasks list's mark and word, then the pill's reason in its tone and the key; the title sits under it.
 While a start is in flight the record says Starting with no wait line under it, as the Mac's host leaves the start wait out.
-Its tabs are the Mac's: Info, Cards with its count, Activity and Crewmate, each shown only when the Mac shows it; a task with only Info shows none.
+Its tabs are the Mac's: Info, Cards and Files with their counts, Activity and Crewmate, each shown only when the Mac shows it; a task with only Info shows none.
 Info follows the Mac's order: what needs attention, a charted filing's Why, how a closed task closed, then Part of, Waits on, Holds up and Parts, each key opening that task's record in the same sheet, or in the panel's place on a foldable's pages.
 The goal follows with the captain's words folded under it, then Project, Tags, Now and Progress, the row of facts (Model, Reasoning, the pull request with its checks, Review, Delivery and Runs on) and a closed More with the crewmate, the branch and the task's policies.
 Cards lists every card the task showed, newest first: an open card shows on Home, one put aside comes back first, and a closed one shows as a past card.
+Files lists what the Mac's Files tab lists, read from the same detail read and in its order (`docs/task-card-tabs.md`, "The Files tab"): one group per card, newest first, under a link with the card's title that shows it as its Cards row does.
+A group's files are the card's own rows with Open ("Files on a card" above), with no Save all; its pictures and recordings are thumbnails read by their served names, and a picture opens the picture viewer, whose arrows step through every picture in the list, while a recording opens playing.
+A sound clip is a row with its caption, its length and Listen, which plays it in a strip under the row; showing another tab or closing the record stops it.
+`PhoneTaskFiles` in the shared package ports the list's rule (`taskFilesOf`), and `PhoneRecordRulesTests` replays the Mac's own lists for the same cards.
 Activity takes the old timeline's place: the task's activity oldest first, the last eight with Show earlier for the rest, each row with its age, its words, the task it came from and the events folded under it.
 Info, Cards and Activity end with the Mac's record bar (`recordBarOf`): Drop task, or Decline for a first mate question, at the leading edge, and Start, Try again, Starting, Start again, Continue, Show the card or Done at the trailing edge.
 A start that could not begin says Could not start and its reason above the bar's buttons, where the Mac says it between Drop task and Try again, and never beside the pill; both read it, and the pill's reason while a start is in flight, from the Mac's `recordStartOf` (`src/shared/recordStart.ts`).

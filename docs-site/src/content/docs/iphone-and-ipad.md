@@ -75,6 +75,12 @@ The file then opens in your phone's viewer, where **Share** sends it to another 
 Your phone keeps the file only while the viewer shows it.
 A past card you already answered keeps the same rows from its latest version, so you can open its files again later.
 
+## A task's files in one place
+
+In a task's record, **Files** comes after **Cards** and gathers every file, picture, recording and sound clip on the task's cards, each once, with how many beside it.
+They sit under the card they came from, newest card first; tap a card's title to show that card.
+**Open** a file as on its card, tap a picture to step through every picture of the task, tap a recording to play it, and press **Listen** to hear a sound clip.
+
 ## Your phone's own theme
 
 Settings → Appearance → **Theme** on your iPhone or iPad is its own.

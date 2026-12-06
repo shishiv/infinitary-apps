@@ -1,6 +1,6 @@
 import Foundation
 
-/// A task record's Files tab (docs/ios.md, "The task record"; the Mac's `taskFilesOf`, src/shared/taskFiles.ts): every
+/// A task record's Files tab (docs/ios.md, "Talk and tasks"; the Mac's `taskFilesOf`, src/shared/taskFiles.ts): every
 /// file, picture, demo recording and sound clip the task's cards hold now, read from each card row of the detail read.
 /// A row's holdings stay raw JSON on `PhoneTask.CardRow`, so one the phone cannot read leaves out only that item, never
 /// the record. `PhoneRecordRulesTests` replays the Mac's own lists against this one.

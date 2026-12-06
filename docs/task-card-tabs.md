@@ -62,6 +62,7 @@ Only that folder is kept under the task in the saved-files record (`inf:cards:sa
 Pictures and recordings are thumbnails; one opens the picture viewer, whose arrows step through every picture in the list, and a recording opens playing.
 A sound clip is a row with its caption and length and a Listen button that plays it in a strip under the row; leaving the tab, or the record leaving the front, stops it, as a card's clip stops.
 The record's sandboxed body stays mounted but drawn at no height while Files shows, so returning to Info, Cards or Activity does not reload it.
+The iPhone and iPad record has the same tab in the same place, with Open in place of Save and no Save all (`docs/ios.md`, "Talk and tasks").
 
 ## The Crewmate tab
 
