@@ -4233,8 +4233,8 @@
 "settingsFirstMatesListedAsWork" = "%1$@ 將這台電腦列為執行工作的電腦，但這裡沒有執行任何工作";
 "settingsFirstMatesRunsWork" = "這台電腦執行它的工作";
 "settingsFirstMatesSay" = "視窗一次顯示一位。在視窗頂部或這裡切換。";
-"settingsFirstMatesShow" = "顯示";
-"settingsFirstMatesShowNamed" = "顯示 %1$@";
+"settingsFirstMatesSwitch" = "切換";
+"settingsFirstMatesSwitchNamed" = "切換到 %1$@";
 "settingsFontApp" = "應用程式字體";
 "settingsFontAppDescription" = "視窗裡的文字：面板、按鈕和設定。";
 "settingsFontCode" = "程式碼字體";

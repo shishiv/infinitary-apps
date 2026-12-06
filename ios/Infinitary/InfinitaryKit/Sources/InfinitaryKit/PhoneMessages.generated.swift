@@ -4411,8 +4411,8 @@ public enum PhoneMessages {
     public static func `settingsFirstMatesListedAsWork`(`name`: String) -> String { PhoneWords.format("settingsFirstMatesListedAsWork", [`name`]) }
     public static func `settingsFirstMatesRunsWork`() -> String { PhoneWords.format("settingsFirstMatesRunsWork", []) }
     public static func `settingsFirstMatesSay`() -> String { PhoneWords.format("settingsFirstMatesSay", []) }
-    public static func `settingsFirstMatesShow`() -> String { PhoneWords.format("settingsFirstMatesShow", []) }
-    public static func `settingsFirstMatesShowNamed`(`name`: String) -> String { PhoneWords.format("settingsFirstMatesShowNamed", [`name`]) }
+    public static func `settingsFirstMatesSwitch`() -> String { PhoneWords.format("settingsFirstMatesSwitch", []) }
+    public static func `settingsFirstMatesSwitchNamed`(`name`: String) -> String { PhoneWords.format("settingsFirstMatesSwitchNamed", [`name`]) }
     public static func `settingsFontApp`() -> String { PhoneWords.format("settingsFontApp", []) }
     public static func `settingsFontAppDescription`() -> String { PhoneWords.format("settingsFontAppDescription", []) }
     public static func `settingsFontCode`() -> String { PhoneWords.format("settingsFontCode", []) }
@@ -10664,8 +10664,8 @@ extension PhoneWords {
         "settingsFirstMatesListedAsWork": ["name"],
         "settingsFirstMatesRunsWork": [],
         "settingsFirstMatesSay": [],
-        "settingsFirstMatesShow": [],
-        "settingsFirstMatesShowNamed": ["name"],
+        "settingsFirstMatesSwitch": [],
+        "settingsFirstMatesSwitchNamed": ["name"],
         "settingsFontApp": [],
         "settingsFontAppDescription": [],
         "settingsFontCode": [],

@@ -8,10 +8,12 @@ import { openSize, openWindow } from "./window";
 
 /**
  * Settings -> Devices, Your first mates (design skill components/devices/
- * DevicesTab, "Your first mates"). The captain's ask: "make the distinction
- * between the active one and inactive one more clear". The row the window
- * shows is the only one tinted and the only dot that glows, and the rows it
- * does not show still say how they answer from here by their dot's color.
+ * DevicesTab, "Your first mates"). The captain's asks: "make the distinction
+ * between the active one and inactive one more clear", then "the active one
+ * should remain normal, while inactive ones use gray" and "the show button
+ * should say switch". The shown row keeps its bright name and the only
+ * glowing dot; every other row is gray with a Switch button, and one that
+ * does not answer from here keeps its warning dot.
  */
 
 const FIRST_MATES: FirstMatesView = {
@@ -59,9 +61,15 @@ function token(property: "color" | "background-color", name: string): string {
 const row = (id: string) =>
   document.querySelector<HTMLElement>(`[data-first-mate-row="${id}"]`) as HTMLElement;
 const dot = (id: string) => getComputedStyle(row(id).querySelector(".fm-devices-dot") as Element);
-const reachWords = (id: string) => row(id).querySelector(".fm-first-mate-reach") as HTMLElement;
+const nameColor = (id: string) =>
+  getComputedStyle(row(id).querySelector(".fm-devices-name") as Element).color;
+const buttons = (id: string) =>
+  [...row(id).querySelectorAll("button")].map((each) => ({
+    text: each.textContent,
+    name: each.getAttribute("aria-label"),
+  }));
 
-test("only the shown first mate's row is lit, and the others still say how they answer", async () => {
+test("the shown first mate keeps its look, and every other one is gray with Switch", async () => {
   const bridge = fakeBridge(freshHome());
   bridge.answer("inf:devices:first-mates", FIRST_MATES);
   bridge.answer("inf:devices:list", []);
@@ -73,32 +81,33 @@ test("only the shown first mate's row is lit, and the others still say how they 
   await openDevices();
   await shown('[data-first-mate-row="studio"]');
 
-  const transparent = "rgba(0, 0, 0, 0)";
-  expect(getComputedStyle(row("own")).backgroundColor, "the shown row's tint").toBe(
-    token("background-color", "--accent-dim"),
-  );
-  expect(getComputedStyle(row("pro")).backgroundColor, "an answering row has none").toBe(
-    transparent,
-  );
-  expect(getComputedStyle(row("studio")).backgroundColor, "a row not answering has none").toBe(
-    transparent,
-  );
+  expect(nameColor("own"), "the shown name stays bright").toBe(token("color", "--fg-1"));
+  expect(nameColor("pro"), "an answering first mate's name is gray").toBe(token("color", "--fg-3"));
+  expect(nameColor("studio"), "one not answering is gray too").toBe(token("color", "--fg-3"));
 
-  expect(dot("own").boxShadow, "the shown row's dot glows").not.toBe("none");
-  expect(dot("pro").boxShadow, "an answering row's dot does not glow").toBe("none");
-  expect(dot("studio").boxShadow, "a row not answering does not glow").toBe("none");
-
-  expect(dot("pro").backgroundColor, "answers from here").toBe(token("background-color", "--ok"));
-  expect(dot("studio").backgroundColor, "does not answer from here").toBe(
+  expect(dot("own").backgroundColor, "the shown dot").toBe(token("background-color", "--ok"));
+  expect(dot("own").boxShadow, "the shown dot glows").not.toBe("none");
+  expect(dot("pro").backgroundColor, "an answering first mate's dot is gray").toBe(
+    token("background-color", "--idle"),
+  );
+  expect(dot("pro").boxShadow, "and does not glow").toBe("none");
+  expect(dot("studio").backgroundColor, "one not answering from here still warns").toBe(
     token("background-color", "--warn"),
   );
+  expect(dot("studio").boxShadow, "and does not glow").toBe("none");
 
-  expect(reachWords("own").textContent).toBe(m.devicesFirstMatesShownNow());
-  expect(getComputedStyle(reachWords("own")).color, "Shown now is lit").toBe(
-    token("color", "--accent"),
-  );
-  expect(getComputedStyle(reachWords("pro")).color, "Answers now is not").not.toBe(
-    token("color", "--accent"),
-  );
+  expect(buttons("own"), "the shown own first mate has no button").toEqual([]);
+  expect(buttons("pro")).toEqual([
+    {
+      text: m.settingsFirstMatesSwitch(),
+      name: m.settingsFirstMatesSwitchNamed({ name: "MacBook Pro" }),
+    },
+  ]);
+  expect(buttons("studio")).toEqual([
+    {
+      text: m.settingsFirstMatesSwitch(),
+      name: m.settingsFirstMatesSwitchNamed({ name: "Mac Studio" }),
+    },
+  ]);
   expect(unansweredOf(bridge)).toEqual([]);
 });

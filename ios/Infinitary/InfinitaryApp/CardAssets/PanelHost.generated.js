@@ -107313,64 +107313,64 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The window shows one at a time. Switch at the top of the window, or here.`;
   }
-  function settingsFirstMatesShow() {
+  function settingsFirstMatesSwitch() {
     switch (currentLanguage()) {
       case "ar":
-        return `عرض`;
+        return `تبديل`;
       case "de":
-        return `Zeigen`;
+        return `Wechseln`;
       case "es":
-        return `Mostrar`;
+        return `Cambiar`;
       case "fr":
-        return `Afficher`;
+        return `Changer`;
       case "ja":
-        return `表示`;
+        return `切り替え`;
       case "ko":
-        return `표시`;
+        return `전환`;
       case "pt-BR":
-        return `Exibir`;
+        return `Trocar`;
       case "vi":
-        return `Hiện`;
+        return `Chuyển`;
       case "zh-Hans":
-        return `显示`;
+        return `切换`;
       case "zh-Hant":
-        return `顯示`;
+        return `切換`;
       case "en-XA":
-        return `[Šĥöŵ ~~]`;
+        return `[Šŵîţçĥ ~~]`;
       case "ar-XB":
-        return `‮Show‬`;
+        return `‮Switch‬`;
     }
-    return `Show`;
+    return `Switch`;
   }
-  function settingsFirstMatesShowNamed(input2) {
+  function settingsFirstMatesSwitchNamed(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
       case "ar":
-        return `عرض ${name}`;
+        return `التبديل إلى ${name}`;
       case "de":
-        return `${name} zeigen`;
+        return `Zu ${name} wechseln`;
       case "es":
-        return `Mostrar ${name}`;
+        return `Cambiar a ${name}`;
       case "fr":
-        return `Afficher ${name}`;
+        return `Passer à ${name}`;
       case "ja":
-        return `${name} を表示`;
+        return `${name} に切り替え`;
       case "ko":
-        return `${name} 표시`;
+        return `${name}(으)로 전환`;
       case "pt-BR":
-        return `Exibir ${name}`;
+        return `Trocar para ${name}`;
       case "vi":
-        return `Hiện ${name}`;
+        return `Chuyển sang ${name}`;
       case "zh-Hans":
-        return `显示 ${name}`;
+        return `切换到 ${name}`;
       case "zh-Hant":
-        return `顯示 ${name}`;
+        return `切換到 ${name}`;
       case "en-XA":
-        return `[Šĥöŵ ${name} ~~]`;
+        return `[Šŵîţçĥ ţö ${name} ~~~~]`;
       case "ar-XB":
-        return `‮Show ‬${name}`;
+        return `‮Switch to ‬${name}`;
     }
-    return `Show ${name}`;
+    return `Switch to ${name}`;
   }
   function settingsFontApp() {
     switch (currentLanguage()) {
@@ -167624,8 +167624,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsFirstMatesListedAsWork,
     settingsFirstMatesRunsWork,
     settingsFirstMatesSay,
-    settingsFirstMatesShow,
-    settingsFirstMatesShowNamed,
+    settingsFirstMatesSwitch,
+    settingsFirstMatesSwitchNamed,
     settingsFontApp,
     settingsFontAppDescription,
     settingsFontCode,
@@ -172638,8 +172638,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsFirstMatesListedAsWork": ["name"],
     "settingsFirstMatesRunsWork": [],
     "settingsFirstMatesSay": [],
-    "settingsFirstMatesShow": [],
-    "settingsFirstMatesShowNamed": ["name"],
+    "settingsFirstMatesSwitch": [],
+    "settingsFirstMatesSwitchNamed": ["name"],
     "settingsFontApp": [],
     "settingsFontAppDescription": [],
     "settingsFontCode": [],

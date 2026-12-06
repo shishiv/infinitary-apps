@@ -4233,8 +4233,8 @@
 "settingsFirstMatesListedAsWork" = "%1$@ führt diesen Computer als einen, der Arbeit ausführt; hier läuft keine";
 "settingsFirstMatesRunsWork" = "Dieser Computer führt seine Arbeit aus";
 "settingsFirstMatesSay" = "Das Fenster zeigt jeweils einen. Wechsle oben im Fenster oder hier.";
-"settingsFirstMatesShow" = "Zeigen";
-"settingsFirstMatesShowNamed" = "%1$@ zeigen";
+"settingsFirstMatesSwitch" = "Wechseln";
+"settingsFirstMatesSwitchNamed" = "Zu %1$@ wechseln";
 "settingsFontApp" = "App-Schrift";
 "settingsFontAppDescription" = "Die Wörter des Fensters: seine Panels, Schaltflächen und Einstellungen.";
 "settingsFontCode" = "Code-Schrift";

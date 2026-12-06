@@ -4233,8 +4233,8 @@
 "settingsFirstMatesListedAsWork" = "%1$@ indica que este ordenador ejecuta trabajo, pero aquí no se ejecuta ninguno";
 "settingsFirstMatesRunsWork" = "Este ordenador ejecuta su trabajo";
 "settingsFirstMatesSay" = "La ventana muestra uno a la vez. Cambia en la parte superior de la ventana o aquí.";
-"settingsFirstMatesShow" = "Mostrar";
-"settingsFirstMatesShowNamed" = "Mostrar %1$@";
+"settingsFirstMatesSwitch" = "Cambiar";
+"settingsFirstMatesSwitchNamed" = "Cambiar a %1$@";
 "settingsFontApp" = "Fuente de la app";
 "settingsFontAppDescription" = "Las palabras de la ventana: sus paneles, botones y Configuración.";
 "settingsFontCode" = "Fuente de código";

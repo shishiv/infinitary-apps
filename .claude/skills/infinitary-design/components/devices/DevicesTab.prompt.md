@@ -21,10 +21,11 @@ A computer added before every computer could do both keeps what it could do - on
 On every desktop the tab opens with a micro label `YOUR FIRST MATES`, the line "The window shows one at a time.
 Switch at the top of the window, or here.", and one box in the Projects list's shape with a row per first mate this computer keeps: this computer's own first, where it hosts one, then each kept one in the order it was added.
 A row: a `StatusDot` (`ok`, or `warn` for one not answering from here or out of reach), the computer's name, and a `--text-sm --fg-2` line, "Shown now", "On this computer", "Answers now", "Not answering from here" or "Checking…", joined by " · " with "This computer runs its work" for the one whose work runs here, or "MacBook Pro lists this computer as one that runs work; none runs here" for one an older first mate listed so.
-The window shows one at a time, so the shown row alone is lit (the captain's ask: "make the distinction between the active one and inactive one more clear"): it sits on `--accent-dim`, its dot is the only one that glows, and "Shown now" reads in `--accent`.
-Every other row keeps its dot's `ok` or `warn` without the glow, so how it answers from here still reads, and its name steps back to `--fg-2`.
-The shown row stays lit while its Leave question is open.
-Every row the window does not show has a small secondary "Show" (named "Show MacBook Pro"); the shown row, when it is another computer's, has a small secondary "Leave", which asks in place as the Controlling row's Leave does.
+The window shows one at a time, so the shown row keeps the full look and every other row is gray (the captain's ask: "the active one should remain normal, while inactive ones use gray").
+The shown row's dot is the only one that glows, and its name stays `--fg-1`.
+Every other row's name is `--fg-3` and its dot `idle`, except a first mate not answering from here, whose dot stays `warn`; its line under the name still says how it answers.
+The shown row keeps its look while its Leave question is open.
+Every row the window does not show has a small secondary "Switch" (named "Switch to MacBook Pro"); the shown row, when it is another computer's, has a small secondary "Leave", which asks in place as the Controlling row's Leave does.
 Under the box, "Add another first mate" as a micro label beside "+ Paste its link" and "+ Join by its address" (`JoinAnotherMac.prompt.md`), with no "+ Set up from your first mate's computer", which stays at a first launch with no work and no first mate.
 The label and chips sit in one row aligned to the box's left edge, with no hairline above them: the box's edge already separates them, and the first launch's centered group under a hairline belongs to the stage.
 Its question ends "Your other first mates stay.

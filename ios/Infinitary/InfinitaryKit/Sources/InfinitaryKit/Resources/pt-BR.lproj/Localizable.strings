@@ -4233,8 +4233,8 @@
 "settingsFirstMatesListedAsWork" = "%1$@ lista este computador como um que executa trabalho; nenhum é executado aqui";
 "settingsFirstMatesRunsWork" = "Este computador executa o trabalho dele";
 "settingsFirstMatesSay" = "A janela exibe um de cada vez. Troque no topo da janela ou aqui.";
-"settingsFirstMatesShow" = "Exibir";
-"settingsFirstMatesShowNamed" = "Exibir %1$@";
+"settingsFirstMatesSwitch" = "Trocar";
+"settingsFirstMatesSwitchNamed" = "Trocar para %1$@";
 "settingsFontApp" = "Fonte do app";
 "settingsFontAppDescription" = "As palavras da janela: seus painéis, botões e Ajustes.";
 "settingsFontCode" = "Fonte de código";

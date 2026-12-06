@@ -12,7 +12,7 @@ import { SECTION_GAP, SectionLabel } from "./settingRows";
 /**
  * Settings -> Devices' first section (design skill
  * `components/devices/DevicesTab`, "Your first mates"; docs/view.md,
- * "Several first mates"): each first mate this computer keeps, with Show on
+ * "Several first mates"): each first mate this computer keeps, with Switch on
  * every one the window does not show and Leave on the shown one when it is
  * another computer's, then Add another first mate. A computer that keeps
  * only one other computer's first mate shows today's Controlling row
@@ -108,10 +108,13 @@ function FirstMateRowView({
   const [leaving, setLeaving] = useState(false);
   const away = mac !== null && (mac.contact === "lost" || mac.contact === "closed");
   const tone = away ? "warn" : reachTone(row);
-  const more = [
+  const detail = [
+    reachWords(row),
     row.runsWork ? m.settingsFirstMatesRunsWork() : null,
     row.listedAsWork ? m.settingsFirstMatesListedAsWork({ name: row.name }) : null,
-  ].filter(Boolean);
+  ]
+    .filter(Boolean)
+    .join(" · ");
   if (asking)
     return (
       <div
@@ -169,19 +172,16 @@ function FirstMateRowView({
       <span className="fm-devices-dot" data-tone={tone} />
       <span className="fm-devices-text">
         <span className="fm-devices-name">{row.name}</span>
-        <span className="fm-devices-detail">
-          <span className="fm-first-mate-reach">{reachWords(row)}</span>
-          {more.length > 0 && ` · ${more.join(" · ")}`}
-        </span>
+        <span className="fm-devices-detail">{detail}</span>
       </span>
       {!shown && (
         <Button
           variant="secondary"
           size="sm"
-          aria-label={m.settingsFirstMatesShowNamed({ name: row.name })}
+          aria-label={m.settingsFirstMatesSwitchNamed({ name: row.name })}
           onClick={onShow}
         >
-          {m.settingsFirstMatesShow()}
+          {m.settingsFirstMatesSwitch()}
         </Button>
       )}
       {shown && !row.own && (

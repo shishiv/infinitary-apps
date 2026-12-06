@@ -4233,8 +4233,8 @@
 "settingsFirstMatesListedAsWork" = "%1$@ はこのコンピュータを作業を実行するものとして記載していますが、ここでは何も実行されません";
 "settingsFirstMatesRunsWork" = "このコンピュータでその作業を実行しています";
 "settingsFirstMatesSay" = "ウインドウには一度に1人を表示します。ウインドウ上部かここで切り替えます。";
-"settingsFirstMatesShow" = "表示";
-"settingsFirstMatesShowNamed" = "%1$@ を表示";
+"settingsFirstMatesSwitch" = "切り替え";
+"settingsFirstMatesSwitchNamed" = "%1$@ に切り替え";
 "settingsFontApp" = "アプリのフォント";
 "settingsFontAppDescription" = "ウインドウの言葉です。パネル、ボタン、設定に使われます。";
 "settingsFontCode" = "コードのフォント";

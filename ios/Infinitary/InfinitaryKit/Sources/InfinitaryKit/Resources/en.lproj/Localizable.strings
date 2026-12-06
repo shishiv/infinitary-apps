@@ -4233,8 +4233,8 @@
 "settingsFirstMatesListedAsWork" = "%1$@ lists this computer as one that runs work; none runs here";
 "settingsFirstMatesRunsWork" = "This computer runs its work";
 "settingsFirstMatesSay" = "The window shows one at a time. Switch at the top of the window, or here.";
-"settingsFirstMatesShow" = "Show";
-"settingsFirstMatesShowNamed" = "Show %1$@";
+"settingsFirstMatesSwitch" = "Switch";
+"settingsFirstMatesSwitchNamed" = "Switch to %1$@";
 "settingsFontApp" = "App font";
 "settingsFontAppDescription" = "The words of the window: its panels, buttons and Settings.";
 "settingsFontCode" = "Code font";
