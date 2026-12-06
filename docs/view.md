@@ -23,11 +23,12 @@ What a view keeps is `JoinedHome`'s (`src/core/devices/joinedHome.ts`) and the l
 | `home-addresses.json` | The other Mac's other addresses, refreshed from each welcome, kept beside the grant so a version that knows only the grant still reads `home.json` (`docs/devices.md`, "Finding the home again") |
 | `appearance.json` | This Mac's own look while it controls the other: size, theme, wash, crew model names, default card size and how its panels sit, and the keys a person changed here (`docs/keyboard.md`) |
 | `color-theme.json` | The color theme of that look and the base it was chosen on, beside it so an older version still reads `appearance.json` (`docs/themes.md`) |
-| `own-color-themes.json` | The person's own color themes that look can wear, beside it for the same reason; since the other Mac keeps them, a copy of its list ("Your own styles and themes" below) |
+| `own-color-themes.json` | The person's own color themes that look can wear, beside it for the same reason; since the other Mac keeps them, a copy of the shown first mate's list ("Your own styles and themes" below) |
 | `own-list-joined.json` | That this Mac's own styles and themes joined the other Mac's list once, so no later connect joins them again; it goes with the grant |
+| `own-list.json` | The other Mac's list of own styles and themes as this Mac last heard it, which says which picks came from it ("Your own styles and themes" below); it goes with the grant |
 | `left.json` | The Mac it last stopped controlling, and whether it left or was removed, with the device it left as; a later note about another first mate, or keeping another first mate, keeps that device and drops only the words, so the window never opens it again (below, "Leave and removal") |
 | `first-mates.json` | The first mates this computer keeps and the one its window shows (below, "Several first mates"), which `FirstMates` (`src/core/devices/firstMates.ts`) writes |
-| `kept/<id>/` | Each kept first mate but the top one: its grant, name and addresses, as `home.json` and `home-addresses.json` hold the top one's, and its own `own-list-joined.json` ("Your own styles and themes" below) |
+| `kept/<id>/` | Each kept first mate but the top one: its grant, name and addresses, as `home.json` and `home-addresses.json` hold the top one's, and its own `own-list-joined.json` and `own-list.json` ("Your own styles and themes" below) |
 
 It keeps no record of the other Mac's work: a view never opens the app's database, and its cards, tasks, feed and threads live only in the window's memory and the shell's.
 Card pictures and project fonts it has shown are kept in memory for the run, up to 64 MB, by their name.
@@ -152,7 +153,9 @@ An older first mate refuses that field before it spends the link, so the join cl
 **Switching.**
 `Shell.show` keeps the choice and starts every window over on the chosen one: the shown first mate's link stops, the chosen one's `ViewBackend` starts, and this computer's own core never stops.
 The window never switches by itself, and opens at its next start on the one it showed last.
-Every first mate shows with this computer's own look and keys (`OwnLookOver`), and with the shown first mate's panels.
+Every first mate shows with this computer's own look and keys, and with the shown first mate's panels.
+Beside this computer's own first mate, that look is its own first mate's (`OwnLookOver`): the window reads it and the own styles and themes Settings lists there, Remove in Settings goes there (`WINDOW_LOOK`), and every look the window reads or is pushed is `OwnLookOver`'s, never the copy the shown first mate's link keeps.
+With no first mate of its own, it is the top folder's look, which every kept first mate shares, and Settings lists the shown first mate's own styles and themes ("Your own styles and themes").
 `inf:devices:show-first-mate` asks for a switch, and `inf:devices:first-mates` reads the list and pushes it again on each change.
 
 **The switcher.**
@@ -559,6 +562,7 @@ Each computer keeps only which one it plays and wears, by id, in its own look.
 
 - **Reading.**
   A view reads the list with `inf:settings:own-list:get` and keeps it in its look's lists (`ViewLook.keepList`), so the window still shows it while the other Mac is out of reach.
+  It also keeps it as that first mate's own copy, `own-list.json` in that first mate's folder, written after the look, so a computer that keeps several first mates knows which picks came from which list.
   It follows each change by the `inf:shell:preferences` push, whose look carries the list; of the rest of that look it still takes only the panels switch.
 - **Joining once.**
   On its first connect after the update, once caught up, a view sends its own list with `inf:settings:own-list:join` and marks `own-list-joined.json` (`ViewBackend.followOwnList`).
@@ -571,7 +575,8 @@ Each computer keeps only which one it plays and wears, by id, in its own look.
 - **Saving and removing.**
   Saving or changing one is the first mate's own setting, its `ambient-own-style` and `own-theme` lines; playing and wearing stay a window setting (`ambient-music`, `theme`).
   Remove in Settings sends `inf:settings:own-list:remove`, which the first mate's computer answers with the list without it; out of reach, the view refuses it and keeps the list.
-  Every computer playing a removed style plays Infinitary and every computer wearing a removed theme wears its base: the first mate's computer resets its own look's pick, and a view resets its pick when its copy no longer holds it (`withoutGonePicks`).
+  Every computer playing a removed style plays Infinitary and every computer wearing a removed theme wears its base: the first mate's computer resets its own look's pick, and a view resets its pick when a first mate whose copy held it is heard without it (`withoutGonePicks`).
+  A switch to a first mate whose list lacks the pick keeps it, as does a save from that first mate's Settings: the window wears the theme's base and plays the default there, and wears and plays it again when a first mate that has it is shown.
   Settings says so under Yours, for themes and for styles.
 - **Older views and homes.**
   A view whose hello does not list `shared-own-list` keeps its own list in its own look, as before (`src/shared/contract-changes/shared-own-list.md`); an `inf:settings:appearance:set` carrying lists changes nothing on the first mate's computer.
@@ -669,7 +674,7 @@ The first-launch gate stays derived (`docs/first-launch.md`); the line only says
 - `src/main/view/namedHere.test.ts`: what naming changes - a line's fact and its places, a record's own lines with the pull request they link, its timeline readings and problem, a host card's title, body and change bar, and the brief and a crewmate's words left as written.
   `src/core/tasks/taskFeed.test.ts`, "the first mate's own words on the feed", and `src/core/tasks/recordActivity.test.ts`, "marks the lines in the first mate's computer's own words": which lines the core marks.
   `src/core/dispatcher.placement.test.ts`, `src/core/placed/placedReach.test.ts` and `src/core/placed/placedRunsOn.test.ts`: the lines that save here as a place.
-- `src/main/view/viewLook.test.ts`: this Mac's own look refuses an appearance or layout save it cannot write and keeps the saved look, while the beside window's copy of its first mate's look stays quiet.
+- `src/main/view/viewLook.test.ts`: this Mac's own look refuses an appearance or layout save it cannot write and keeps the saved look, while the beside window's copy of its first mate's look stays quiet; and a bounded check that, over every state two kept first mates' lists, this computer's copies of them, the shown one and its pick can reach, with every step from each, what it wears and plays changes only on the person's pick or when a first mate whose copy held it is heard without it.
 - `src/core/connection/localDoor.test.ts`, "the local door": the door the window dials (`docs/connection.md`, "Tests").
   Every journey drives the window through it.
 - `src/core/devices/homeLink.test.ts`: the device's side against the real connection and pairing - welcome with the other Mac's name, a read held while reaching, a change refused while out of reach and never sent, an exact catch-up after a drop, a request in flight refused and not asked again, Remove seen live and while away, Leave heard and unheard.
@@ -693,7 +698,7 @@ The first-launch gate stays derived (`docs/first-launch.md`); the line only says
 - `tests/e2e/view-home-moved.spec.ts`: the other Mac starts again at another address, which no address the window keeps names; the window refuses another computer announcing Infinitary with a key of its own, comes back by the other Mac's announcement, keeps its new address, and that Mac pairs nothing new.
 - `tests/e2e/view.spec.ts`, "a Mac joined at its first launch also runs that Mac's work": the home standing in another Mac for each app, a link pasted at first launch joins a Mac that controls and, its work started, is in reach to run work; a Mac a command added opens Infinitary there and controls with no first launch and no new link, and its Leave says it stops its work too.
 - `src/core/devices/firstMates.test.ts`: the list saved whole, `home.json` kept for an older version and none on a computer with its own first mate, an older version's join and leave followed, and the fallback after losing the shown one; its bounded check runs every sequence of up to four steps, each cut short at every write or delete, and holds that a cut-short save leaves the list as before or after, that leaving one never changes another's grant, that work runs for at most one, and that the shown one is always kept.
-- `src/main/shell.test.ts`, "several first mates on one computer": a join beside a used first mate keeps its core and joins as one that only controls, switching to and from it, its own card's notification showing it, the window opening on the last one shown, Leave of one keeping the other, an older first mate's refusal of `controls` joining as before with no work set up, its own first mate's pushes kept out of the window while another is shown, and whether a join keeps the others; `src/core/devices/pairing.test.ts` the home's side of `controls`; `src/renderer/src/app/firstMateWords.test.ts` the message box's words put back for the first mate they were typed for.
+- `src/main/shell.test.ts`, "several first mates on one computer": a join beside a used first mate keeps its core and joins as one that only controls, switching to and from it, its own card's notification showing it, the window opening on the last one shown, Leave of one keeping the other, an older first mate's refusal of `controls` joining as before with no work set up, its own first mate's pushes kept out of the window while another is shown, its own list, Remove and look kept with its own first mate then, and whether a join keeps the others; `src/core/devices/pairing.test.ts` the home's side of `controls`; `src/renderer/src/app/firstMateWords.test.ts` the message box's words put back for the first mate they were typed for.
 - `src/main/shell.signIn.test.ts`: a computer with no first mate of its own joins another by its address over a real SSH server, signing in with the shell's own store, which keeps the yes in `sign-in/`; the join keeps the first mate it controlled beside it, never starts its own first mate again, and the next ask goes straight to a link.
 - `tests/e2e/several-first-mates.spec.ts`: two apps in two homes - one whose own first mate was used joins the other's beside it, the other lists it as a computer that only controls, it switches to its own first mate and back by ⌘I and the arrows, and Leave of the shown one shows its own again and takes it off the other's list.
 - `src/core/devices/remoteLoginLink.test.ts`, "asking a computer for a link by its address", and `src/core/devices/phoneDoor.test.ts`, "the computer link command": the key line then a link, a port kept with its key line, not open, this app's own link, the password once, and the command under each login shell with each reason it makes no link.

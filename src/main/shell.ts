@@ -47,10 +47,11 @@ import { Attendance, type AttendanceOptions } from "./attendance";
 import { type BesideOptions, BesideWindow } from "./besideWindow";
 import type { PictureSource } from "./frames/frameProtocol";
 import { InstalledKeymap, type SizeCommandHandlers } from "./keyboard";
+import { OwnLookOver } from "./ownLookOver";
 import { PresenceWatch } from "./presenceWatch";
 import { type OwnedRun, sameRun } from "./runCommand";
 import { LocalWindow, type LocalWindowOptions } from "./view/localWindow";
-import { OWN_LOOK, VIEW_PUSHES, ViewBackend, type ViewBackendOptions } from "./view/viewBackend";
+import { VIEW_PUSHES, ViewBackend, type ViewBackendOptions, WINDOW_LOOK } from "./view/viewBackend";
 import { type PreferenceSource, sizeCommands } from "./windowSize";
 
 /**
@@ -267,41 +268,6 @@ class SwitchablePreferences implements PreferenceSource {
 
   private tell(value: ShellPreferences): void {
     for (const listener of this.listeners) listener(value);
-  }
-}
-
-/**
- * One look for every first mate (docs/view.md, "Several first mates"): while
- * the window shows another first mate, its size, theme and keys stay this
- * computer's own first mate's, and only whether the captain's panels run is
- * the shown one's, as that is its own switch.
- */
-class OwnLookOver implements PreferenceSource {
-  constructor(
-    private readonly own: PreferenceSource,
-    private readonly shown: PreferenceSource,
-  ) {}
-
-  get(): ShellPreferences {
-    return { ...this.own.get(), panels: this.shown.get().panels };
-  }
-
-  subscribe(listener: (value: ShellPreferences) => void): () => void {
-    const tell = () => listener(this.get());
-    const stopOwn = this.own.subscribe(tell);
-    const stopShown = this.shown.subscribe(tell);
-    return () => {
-      stopOwn();
-      stopShown();
-    };
-  }
-
-  keymap(): SavedKeymapRead {
-    return this.own.keymap();
-  }
-
-  setKeymap(keymap: SavedKeymap): void {
-    this.own.setKeymap(keymap);
   }
 }
 
@@ -546,9 +512,11 @@ export class Shell {
     const mode = this.mode;
     if (!mode) throw new Error("Infinitary is still starting.");
     // Another first mate shown: its requests go over its link, but for this
-    // computer's one look, which its own first mate keeps.
-    if (mode.kind === "home" && mode.shown && !OWN_LOOK.has(channel))
+    // computer's one look and the own list it shows, which its own first mate keeps.
+    if (mode.kind === "home" && mode.shown && !WINDOW_LOOK.has(channel))
       return mode.shown.view.dispatch(channel, rawArgs, viewer);
+    if (mode.kind === "home" && mode.shown && channel === "inf:shell:preferences")
+      return this.preferences.get() as InvokeResponse<C>;
     if (mode.kind === "home")
       return mode.window
         ? mode.window.dispatch(channel, rawArgs, viewer)
@@ -1361,7 +1329,17 @@ export class Shell {
    */
   private ownPush(channel: PushChannel, payload: unknown): void {
     if (this.showsAnother() && FIRST_MATE_PUSHES.has(channel)) return;
-    this.options.broadcast(channel, payload);
+    this.options.broadcast(channel, this.windowPush(channel, payload));
+  }
+
+  /**
+   * Beside this computer's own first mate, the window's look is `OwnLookOver`'s
+   * whichever pushed one: the shown first mate's link keeps a look of its own
+   * the window never wears (docs/view.md, "Several first mates").
+   */
+  private windowPush(channel: PushChannel, payload: unknown): unknown {
+    const ours = channel === "inf:shell:preferences" && this.showsAnother();
+    return ours ? this.preferences.get() : payload;
   }
 
   /** The window here reads everything again, as a view does after a gap. */
@@ -1477,7 +1455,8 @@ export class Shell {
       lookStore: this.options.joined,
       record,
       ...(workDir ? { workDir } : {}),
-      broadcast: this.options.broadcast,
+      broadcast: (channel, payload) =>
+        this.options.broadcast(channel, this.windowPush(channel, payload)),
       notifications: this.options.notifications,
       onThisMac: (thisMac) => {
         if (this.shownView()?.view === view)

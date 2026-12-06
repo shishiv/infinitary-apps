@@ -921,6 +921,7 @@ No published view reads the column; undoing it drops the column and removes the 
 The person's own styles and themes stay in the rows they were saved in, `ambient-own-styles` and `own-color-themes`, now kept only by the first mate's computer (`docs/view.md`, "Your own styles and themes"), so no migration moves them.
 A computer controlling another keeps its look's lists as before, in `appearance.json` and `own-color-themes.json`, and adds `own-list-joined.json` once its list joined; an older build ignores that file and reads the lists, which then hold the joined copy.
 Nothing is dropped on the join: a theme or style whose name is taken by different content is kept under a new name, and a pick of it follows the new id.
+Each joined first mate's folder also keeps `own-list.json`, that first mate's list as last heard, which an older build ignores; a folder without it, as a build before it left, takes the look's lists as that first mate's copy the first time it is heard.
 
 ## Held batch repair set
 

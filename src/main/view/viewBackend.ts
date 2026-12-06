@@ -187,6 +187,18 @@ export const OWN_LOOK = new Set<CoreInvokeChannel>([
   "inf:settings:layout:set",
 ]);
 
+/**
+ * What a window beside this computer's own first mate asks of that first mate
+ * while it shows another: its look, and the list of own styles and themes
+ * that look shows, so Remove acts on the list Settings lists
+ * (docs/view.md, "Several first mates").
+ */
+export const WINDOW_LOOK = new Set<CoreInvokeChannel>([
+  ...OWN_LOOK,
+  "inf:settings:own-list:get",
+  "inf:settings:own-list:remove",
+]);
+
 /** Channels about the app installed on this Mac: its update notice and release page. */
 export const OWN_APP = new Set<CoreInvokeChannel>([
   "inf:update:status",
@@ -413,6 +425,7 @@ export class ViewBackend {
       options.lookStore ?? options.joined,
       (value) => options.broadcast("inf:shell:preferences", value),
       () => this.listShared(),
+      options.joined,
     );
     this.notices = new ViewNotices(options.notifications, (channel, args) =>
       this.link.invoke(channel, args),

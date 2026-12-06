@@ -12,6 +12,7 @@ import {
   steppedDownSchema,
 } from "@shared/devices";
 import { ownColorThemesSchema } from "@shared/ownColorThemes";
+import { type OwnList, ownListSchema } from "@shared/ownList";
 import {
   type Appearance,
   appearanceSchema,
@@ -89,6 +90,14 @@ const ownThemesFileSchema = z.strictObject({
  * goes with the grant, so a home joined later takes this computer's list again.
  */
 const OWN_LIST_JOINED_FILE = "own-list-joined.json";
+/**
+ * This first mate's list of own styles and themes as this computer last
+ * heard it (docs/view.md, "Your own styles and themes"). The look shows the
+ * shown first mate's list; this copy says which picks came from this one's,
+ * so only its own word drops one. It goes with the grant, as the joined mark does.
+ */
+const OWN_LIST_FILE = "own-list.json";
+const ownListFileSchema = z.strictObject({ version: z.literal(1), list: ownListSchema });
 /**
  * The grant this app kept its own first mate beside: it came while the
  * profile here had something done, so the window stays itself, after a
@@ -247,6 +256,7 @@ export class JoinedHome {
     this.writeHome(joined);
     rmSync(join(this.dir, LEFT_FILE), { force: true });
     rmSync(join(this.dir, OWN_LIST_JOINED_FILE), { force: true });
+    rmSync(join(this.dir, OWN_LIST_FILE), { force: true });
     rmSync(join(this.dir, HOME_NUMBER_FILE), { force: true });
     rmSync(join(this.dir, HOME_TAKE_OVER_FILE), { force: true });
     rmSync(join(this.dir, STEPPED_DOWN_FILE), { force: true });
@@ -413,11 +423,27 @@ export class JoinedHome {
     this.write(OWN_LIST_JOINED_FILE, { version: 1 });
   }
 
+  /** This first mate's list as last heard here (`OWN_LIST_FILE`); null when none or unreadable. */
+  ownListCopy(): OwnList | null {
+    const path = join(this.dir, OWN_LIST_FILE);
+    if (!existsSync(path)) return null;
+    try {
+      return ownListFileSchema.parse(JSON.parse(readFileSync(path, "utf8"))).list;
+    } catch {
+      return null;
+    }
+  }
+
+  keepOwnListCopy(list: OwnList): void {
+    this.write(OWN_LIST_FILE, { version: 1, list });
+  }
+
   /** Deletes the grant and what belongs to it alone, as Leave does, without a note. */
   dropGrant(): void {
     rmSync(join(this.dir, HOME_FILE), { force: true });
     rmSync(join(this.dir, HOME_ADDRESSES_FILE), { force: true });
     rmSync(join(this.dir, OWN_LIST_JOINED_FILE), { force: true });
+    rmSync(join(this.dir, OWN_LIST_FILE), { force: true });
     rmSync(join(this.dir, HOME_NUMBER_FILE), { force: true });
     rmSync(join(this.dir, STEPPED_DOWN_FILE), { force: true });
   }

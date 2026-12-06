@@ -1,3 +1,4 @@
+import { join } from "node:path";
 import { CONTRACT_CHANGES } from "@core/connection/contractChanges";
 import { dialHome } from "@core/devices/dial";
 import type { HomeLinkOptions, HomeLinkState } from "@core/devices/homeLink";
@@ -1348,18 +1349,25 @@ function homeKeeping(list: OwnList) {
   return { service, asked, invoke, listen: (onPush: typeof hear) => (hear = onPush) };
 }
 
-/** A view on a computer whose own look already holds `own`, joined to `home`. */
+/**
+ * A view on a computer whose own look already holds `own`, joined to `home`;
+ * with `lookDir`, the look is that folder's, which every first mate it keeps shares.
+ */
 function viewKeeping(
   own: ShellPreferences["appearance"],
   home: ReturnType<typeof homeKeeping>,
   homeChanges: string[],
   dir = scratchDir("view-own-list-"),
+  lookDir?: string,
 ) {
   const joined = new JoinedHome(dir);
-  if (!joined.look()) joined.setLook({ appearance: own, layout: DEFAULT_SHELL_PREFERENCES.layout });
+  const lookStore = lookDir === undefined ? joined : new JoinedHome(lookDir);
+  if (!lookStore.look())
+    lookStore.setLook({ appearance: own, layout: DEFAULT_SHELL_PREFERENCES.layout });
   let caughtUp: HomeLinkOptions["onCaughtUp"];
   const view = new ViewBackend({
     joined,
+    ...(lookDir === undefined ? {} : { lookStore }),
     record: {
       version: 1,
       grant: {
@@ -1514,6 +1522,52 @@ it("follows the list's changes there, and Remove here takes one off every comput
 
   // The copy stays on this computer for when the first mate is out of reach.
   expect(new JoinedHome(dir).look()?.appearance.ownColorThemes).toEqual([DUSK]);
+});
+
+// INF-9845, from review INF-9815's S3: on a computer that keeps several first mates, a switch to
+// one whose list lacked the own theme it wore and the style it played dropped them for good.
+it("keeps what it wears and plays through a switch to a first mate whose list lacks it", async () => {
+  const studio = homeKeeping({ styles: [], themes: [DUSK] });
+  const pro = homeKeeping({ styles: [RAIN], themes: [MOSS] });
+  const top = scratchDir("view-several-");
+  const own = { ...DEFAULT_SHELL_PREFERENCES.appearance, theme: "dark" as const };
+  const changes = [...CONTRACT_CHANGES.names];
+  // Studio joined first, in the top folder; MacBook Pro after it, kept apart, and shown.
+  const show = async (home: typeof studio, dir: string) => {
+    views.at(-1)?.dispose();
+    const shown = viewKeeping(own, home, changes, dir, top);
+    shown.welcome();
+    await vi.waitFor(() => expect(shown.joined.ownListJoined()).toBe(true));
+    await vi.waitFor(async () =>
+      expect((await shown.look()).ownColorThemes).toEqual(home.service.ownList().themes),
+    );
+    return shown;
+  };
+  await show(studio, top);
+  const onPro = await show(pro, join(top, "kept", "pro"));
+  const wearing = { ...(await onPro.look()), colorTheme: "own-moss", ambientStyle: "own-rain" };
+  await onPro.view.dispatch("inf:settings:appearance:set", [wearing]);
+
+  const onStudio = await show(studio, top);
+  expect(await onStudio.look()).toMatchObject({
+    ownColorThemes: [DUSK],
+    colorTheme: "own-moss",
+    ambientStyle: "own-rain",
+  });
+  // A save from Settings on Studio sends the whole look it was served, picks and all.
+  await onStudio.view.dispatch("inf:settings:appearance:set", [
+    { ...(await onStudio.look()), size: 110 },
+  ]);
+  const back = await show(pro, join(top, "kept", "pro"));
+  expect(await back.look()).toMatchObject({ colorTheme: "own-moss", ambientStyle: "own-rain" });
+
+  // Removed on MacBook Pro while Studio is shown: shown again, it wears Dark and plays Infinitary.
+  await show(studio, top);
+  pro.service.removeOwn({ kind: "theme", id: "own-moss" });
+  pro.service.removeOwn({ kind: "style", id: "own-rain" });
+  const removed = await (await show(pro, join(top, "kept", "pro"))).look();
+  expect(removed.colorTheme).toBeUndefined();
+  expect(removed.ambientStyle).toBe(DEFAULT_AMBIENT_STYLE);
 });
 
 // The plan, part 2: a view or first mate from before the change keeps its own list.
