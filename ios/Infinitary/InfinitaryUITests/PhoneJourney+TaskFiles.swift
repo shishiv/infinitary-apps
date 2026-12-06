@@ -72,10 +72,13 @@ extension PhoneJourney {
         // The first picture opens the viewer, whose arrows step through the list's three pictures in order.
         let firstPicture = app.buttons.matching(identifier: "task-files-picture").element(boundBy: 0)
         revealInRecord(firstPicture); tapOnPhone(firstPicture)
-        XCTAssertTrue(app.webViews["card-picture"].waitForPresence(timeout: 10), app.debugDescription)
+        let viewer = app.webViews["card-picture"]
+        XCTAssertTrue(viewer.waitForPresence(timeout: 10), app.debugDescription)
         let next = app.buttons["Next picture"]
         for (place, alt) in pictures.enumerated() {
             XCTAssertTrue(app.staticTexts[alt].waitForPresence(timeout: 10), "Picture \(place + 1) is not \(alt)\n\(app.debugDescription)")
+            XCTAssertTrue(viewer.images[alt].firstMatch.waitForPresence(timeout: 20),
+                          "The viewer does not draw picture \(place + 1), \(alt)\n\(app.debugDescription)")
             if place == 0 { waitForSteadyTarget(app.buttons["Done"]); picture("task-files-picture-viewer") }
             if place < pictures.count - 1 { tapOnPhone(next) }
         }
