@@ -94235,7 +94235,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pt-BR":
         return `Atualize o Infinitary no computador onde seu imediato mora antes de dar a uma automação vários horários por dia.`;
       case "vi":
-        return `Cập nhật Infinitary trên máy tính nơi thuyền phó của bạn đang chạy trước khi đặt nhiều giờ chạy trong ngày cho một tự động hóa.`;
+        return `Hãy cập nhật Infinitary trên máy tính nơi thuyền phó của bạn đang chạy trước khi đặt nhiều giờ chạy trong ngày cho một tự động hóa.`;
       case "zh-Hans":
         return `在为自动化设置每天多个时间之前，请先更新你的大副所在的电脑上的 Infinitary。`;
       case "zh-Hant":

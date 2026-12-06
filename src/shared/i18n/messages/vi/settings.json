@@ -242,7 +242,7 @@
   "settingsAutomationTurnOnLabel": "Bật tự động hóa này",
   "settingsAutomationTurnOnQuestion": "Bật tự động hóa này?",
   "settingsAutomationUpdateForTimes": "Tự động hóa này chạy nhiều lần trong ngày, điều mà phiên bản ứng dụng này chưa hiển thị được. Hãy cập nhật ứng dụng để thay đổi.",
-  "settingsAutomationUpdateHomeForTimes": "Cập nhật Infinitary trên máy tính nơi thuyền phó của bạn đang chạy trước khi đặt nhiều giờ chạy trong ngày cho một tự động hóa.",
+  "settingsAutomationUpdateHomeForTimes": "Hãy cập nhật Infinitary trên máy tính nơi thuyền phó của bạn đang chạy trước khi đặt nhiều giờ chạy trong ngày cho một tự động hóa.",
   "settingsAutomationVersion": "phiên bản {version}",
   "settingsAutomationWed": "Th 4",
   "settingsAutomationWednesday": "Thứ Tư",
