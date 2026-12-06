@@ -14,6 +14,8 @@ source:
     "d188846b2dd4392d"
   "#open-a-cards-files":
     "4587eb2ada3869a4"
+  "#a-tasks-files-in-one-place":
+    "d9a763349f0e0c7a"
   "#your-phones-own-theme":
     "30937530742d2a87"
   "#read-a-card-on-an-open-foldable-iphone":
@@ -105,6 +107,12 @@ Khi có từ năm tệp trở lên, thẻ hiển thị ba tệp đầu; **Hiện
 Sau đó tệp mở trong trình xem của điện thoại, nơi **Chia sẻ** gửi tệp sang ứng dụng khác, sang Tệp hoặc, với ảnh hay video, sang Ảnh.
 Điện thoại chỉ giữ tệp trong khi trình xem đang hiển thị nó.
 Một thẻ cũ bạn đã trả lời vẫn giữ các hàng tệp như phiên bản mới nhất của nó, để bạn có thể mở lại tệp sau này.
+
+## Tệp của một tác vụ ở một nơi {#a-tasks-files-in-one-place}
+
+Trong thẻ của một tác vụ, **Tệp** đứng sau **Thẻ** và gom mọi tệp, ảnh, bản ghi và đoạn âm thanh trên các thẻ của tác vụ, mỗi thứ một lần, kèm số lượng bên cạnh.
+Chúng nằm dưới thẻ mà chúng đến từ đó, thẻ mới nhất trước; chạm vào tiêu đề của một thẻ để hiện thẻ đó.
+**Mở** một tệp như trên thẻ của nó, chạm vào một ảnh để lướt qua mọi ảnh của tác vụ, chạm vào một bản ghi để phát, và nhấn **Nghe** để nghe một đoạn âm thanh.
 
 ## Chủ đề riêng của điện thoại {#your-phones-own-theme}
 
