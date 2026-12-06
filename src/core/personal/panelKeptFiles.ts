@@ -23,7 +23,7 @@ import {
 } from "@shared/viewableFiles";
 import { z } from "zod";
 import { isProtectedFile, setAsideThrough } from "../files/fileReach";
-import { FileRefusal } from "../files/setAside";
+import { FileRefusal, sameFile } from "../files/setAside";
 import type { HostChildSpawner } from "../host";
 import { HANDOVER_FILE_BYTES, sha256OfFile } from "../tasks/handoverFiles";
 
@@ -133,9 +133,12 @@ export class PanelKeptFiles {
       throw new Error(`Not kept: ${path} is empty, so there is nothing to show.`);
     if (looked.size > this.maxFileBytes)
       throw new Error(`Not kept: ${path} is larger than 1 GB, the most one kept file may be.`);
-    // A folder above it may be a link: the copy is checked against the file it reaches.
-    const file = await realpath(path).catch(() => path);
-    const checked = await lstat(file).catch(() => looked);
+    // A folder above it may be a link: the copy is bound to the file it reaches,
+    // which must be the very file looked at, so a link swapped in since is refused.
+    const file = await realpath(path).catch(() => undefined);
+    const checked = file ? await lstat(file).catch(() => undefined) : undefined;
+    if (!file || !checked || !sameFile(checked, looked))
+      throw new Error(`Not kept: ${path} changed while it was looked at; keep it again.`);
     return this.serial(slice, () =>
       this.copyIn(slice, { path, file, checked: { dev: checked.dev, ino: checked.ino } }, shown),
     );

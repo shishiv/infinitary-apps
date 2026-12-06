@@ -4,15 +4,17 @@ import {
   mkdtempSync,
   readdirSync,
   readFileSync,
+  renameSync,
   rmSync,
   symlinkSync,
   truncateSync,
   writeFileSync,
 } from "node:fs";
+import { realpath } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { CARD_FILE_PIECE_BYTES } from "@shared/cardFiles";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MOVING_BOX_MP4 } from "../../../tests/helpers/mp4Fixture";
 import { HANDOVER_FILE_BYTES } from "../tasks/handoverFiles";
 import { PanelKeptFiles } from "./panelKeptFiles";
@@ -25,6 +27,13 @@ import { PanelKeptFiles } from "./panelKeptFiles";
  * own bytes; it copies the file into that panel's kept files, named by its
  * sha256; and the copies go when the panel is removed and with the purge.
  */
+
+// Lets a test swap a file at the moment its path is resolved, a moment no
+// test can otherwise time against the real file system.
+vi.mock("node:fs/promises", async (importOriginal) => {
+  const real = await importOriginal<typeof import("node:fs/promises")>();
+  return { ...real, realpath: vi.fn(real.realpath) };
+});
 
 const REPORT = readFileSync("tests/fixtures/pdf/boiler-service-report.pdf");
 const RECORDING = readFileSync(MOVING_BOX_MP4);
@@ -126,6 +135,29 @@ describe("keeping a file for a panel's pages to show", () => {
     );
     await expect(store.keep("reports", join(files, "gone.pdf"))).rejects.toThrow("no file");
     await expect(store.keep("reports", "boiler.pdf")).rejects.toThrow("absolute path");
+    expect(folder("reports")).toEqual([]);
+  });
+
+  it("refuses a file swapped for another after it was looked at", async () => {
+    const store = kept();
+    const named = file("boiler.pdf", REPORT);
+    const other = file("other.mp4", RECORDING);
+    const original = vi.mocked(realpath).getMockImplementation() as typeof realpath;
+    // The first time the path is resolved, after its look, another file takes its name.
+    let swapped = false;
+    vi.mocked(realpath).mockImplementation(((path: string, ...rest: never[]) => {
+      if (path === named && !swapped) {
+        swapped = true;
+        renameSync(other, named);
+      }
+      return original(path, ...rest);
+    }) as typeof realpath);
+    try {
+      await expect(store.keep("reports", named)).rejects.toThrow("changed while it was looked at");
+    } finally {
+      vi.mocked(realpath).mockImplementation(original);
+    }
+    expect(swapped).toBe(true);
     expect(folder("reports")).toEqual([]);
   });
 
