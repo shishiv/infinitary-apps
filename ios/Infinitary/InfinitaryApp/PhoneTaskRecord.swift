@@ -4,8 +4,8 @@ import SwiftUI
 
 /// INF-2935 (INF-2928 piece 2, the captain's direction A): the task record as the Mac's record card draws it
 /// (src/renderer/src/cards/RecordCard.tsx, RecordPaneChrome.tsx, RecordHead.tsx and CrewmateView.tsx). The status pill,
-/// its reason and the key share the top row over the title; the tabs follow the Mac's (Info, Cards with its count,
-/// Activity, Crewmate), and a task with only Info has none. Info, Cards and Activity end with the Mac's record bar; the
+/// its reason and the key share the top row over the title; the tabs follow the Mac's (Info, Cards and Files with their
+/// counts, Activity, Crewmate), and a task with only Info has none. Info, Cards and Activity end with the Mac's record bar; the
 /// Crewmate tab ends with its status line and Stop, then the message box, which a closed task does not have.
 /// What the record says and offers is `PhoneRecord`'s, replayed against the Mac's own readings.
 struct PhoneTaskRecord: View {
@@ -65,6 +65,9 @@ struct PhoneTaskRecord: View {
                     if let readProblem { Text(readProblem).foregroundStyle(PhoneTheme.warning) }
                     switch shown {
                     case "cards": cardsContent
+                    case "files": PhoneTaskFilesView(task: task, session: session) { id in
+                        if let card = task.cards?.first(where: { $0.id == id }) { show(card) }
+                    }
                     case "activity": activityContent
                     case "crewmate": crewContent
                     default: TimelineView(.periodic(from: .now, by: 60)) { clock in infoContent(now: clock.date.timeIntervalSince1970 * 1000) }
@@ -134,13 +137,13 @@ struct PhoneTaskRecord: View {
                 Button { tab = item.id } label: {
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
                         Text(item.label)
-                        if case .cards(let count) = item { Text("\(count)").font(PhoneFont.micro).foregroundStyle(PhoneTheme.muted) }
+                        if let count = item.count { Text("\(count)").font(PhoneFont.micro).foregroundStyle(PhoneTheme.muted) }
                     }.font(PhoneFont.callout).foregroundStyle(current ? PhoneTheme.text : PhoneTheme.secondary)
                         .frame(minHeight: 44)
                         .overlay(alignment: .bottom) { if current { Rectangle().fill(PhoneTheme.accent).frame(height: 2) } }
                         .contentShape(Rectangle())
                 }.buttonStyle(.plain).accessibilityLabel(item.label)
-                    .accessibilityValue({ if case .cards(let count) = item { "\(count)" } else { "" } }())
+                    .accessibilityValue(item.count.map { "\($0)" } ?? "")
                     .accessibilityAddTraits(current ? .isSelected : []).accessibilityIdentifier("record-tab-\(item.id)")
             }
             Spacer(minLength: 0)

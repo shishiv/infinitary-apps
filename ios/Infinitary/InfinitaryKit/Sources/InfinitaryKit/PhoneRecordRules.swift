@@ -198,11 +198,12 @@ public enum PhoneRecord {
     // MARK: The tabs
 
     public enum Tab: Hashable, Sendable {
-        case info, cards(Int), activity, crewmate
+        case info, cards(Int), files(Int), activity, crewmate
         public var label: String {
             switch self {
             case .info: PhoneRecordWords.info
             case .cards: PhoneRecordWords.cards
+            case .files: PhoneMessages.taskTabFiles()
             case .activity: PhoneRecordWords.activity
             case .crewmate: PhoneRecordWords.crewmate
             }
@@ -211,17 +212,27 @@ public enum PhoneRecord {
             switch self {
             case .info: "info"
             case .cards: "cards"
+            case .files: "files"
             case .activity: "activity"
             case .crewmate: "crewmate"
             }
         }
+        /// The number beside a tab's name: Cards' and Files'.
+        public var count: Int? {
+            switch self {
+            case .cards(let count), .files(let count): count
+            default: nil
+            }
+        }
     }
 
-    /// Info, then Cards with its count once the task showed one, Activity once it has a line, Crewmate once a crewmate
-    /// ran it; none while there is only Info.
+    /// Info, then Cards with its count once the task showed one, Files with its count once a card held a file,
+    /// picture, recording or sound clip, Activity once it has a line, Crewmate once a crewmate ran it; none while there
+    /// is only Info. The captain placed Files on INF-9315: "Info, Cards, Files, Activity, Crewmate, Browser".
     public static func tabs(_ task: PhoneTask) -> [Tab] {
         var tabs: [Tab] = [.info]
         if let count = task.cards?.count, count > 0 { tabs.append(.cards(count)) }
+        if case let count = PhoneTaskFiles.list(task.cards ?? []).count, count > 0 { tabs.append(.files(count)) }
         if !(task.activityLog ?? []).isEmpty { tabs.append(.activity) }
         if task.startedAt != nil { tabs.append(.crewmate) }
         return tabs.count > 1 ? tabs : []

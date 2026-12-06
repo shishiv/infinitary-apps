@@ -200,6 +200,10 @@ public struct PhoneTask: Decodable, Identifiable, Sendable {
         public let minimized: Bool?
         public let ending: String?
         public let at: Double
+        /// What the card holds for the Files tab, each absent when it holds none (`PhoneTaskFiles`).
+        public let files: PhoneJSON?
+        public let pictures: PhoneJSON?
+        public let sounds: PhoneJSON?
     }
     public struct RunsOn: Decodable, Sendable { public let label: String; public let source: String; public let reason: String? }
     public struct Policies: Decodable, Sendable {

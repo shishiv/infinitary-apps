@@ -120,6 +120,463 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
+      "crew": "working",
+      "attention": null,
+      "closed": null,
+      "fold": "Your 1 message",
+      "asks": [],
+      "drop": {
+        "refusal": null,
+        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+      }
+    },
+    {
+      "name": "working, its cards holding files, pictures, a recording and clips",
+      "row": {
+        "id": "t-3001",
+        "key": "INF-3001",
+        "projectId": "p-har",
+        "parentId": null,
+        "kind": "work",
+        "title": "Chart the outer harbour",
+        "goal": "Chart the outer harbour before the storm.",
+        "priority": 2,
+        "status": "active",
+        "activity": "running",
+        "workPosture": {
+          "state": "active",
+          "reason": "turn"
+        },
+        "closedReason": null,
+        "startPolicy": "when-ready",
+        "flags": {
+          "blocked": false,
+          "held": false,
+          "needsYou": false,
+          "ready": false
+        },
+        "blockedBy": [],
+        "blocks": [],
+        "children": {
+          "total": 0,
+          "closed": 0
+        },
+        "assignee": "crewmate",
+        "model": null,
+        "tier": null,
+        "repo": {
+          "name": "harbour",
+          "branch": "fm/task-3001"
+        },
+        "delivery": null,
+        "outcomeSummary": null,
+        "waitingCardId": null,
+        "createdAt": 1793982600000,
+        "updatedAt": 1793987940000,
+        "startedAt": 1793983200000,
+        "closedAt": null,
+        "intent": {
+          "goal": "Chart the outer harbour before the storm.",
+          "userWords": "chart the outer harbour before the storm"
+        },
+        "rigor": "standard",
+        "deliverable": "change",
+        "basis": null,
+        "skippedPlanBecause": null,
+        "brief": "",
+        "outcome": null,
+        "modelLabel": null,
+        "cards": [
+          {
+            "id": "card-3001-d",
+            "kind": "note",
+            "title": "The letter and the form",
+            "state": "open",
+            "at": 1793987700000,
+            "files": [
+              {
+                "id": "t-3001-01010101010101010101010101010101",
+                "name": "landlord-letter.txt",
+                "bytes": 182,
+                "sha256": "0101010101010101010101010101010101010101010101010101010101010101",
+                "path": "/cards/t-3001/landlord-letter.txt"
+              },
+              {
+                "id": "t-3001-02020202020202020202020202020202",
+                "name": "repair-form.pdf",
+                "bytes": 48210,
+                "sha256": "0202020202020202020202020202020202020202020202020202020202020202",
+                "path": "/cards/t-3001/repair-form.pdf"
+              }
+            ],
+            "pictures": [
+              {
+                "src": "app-frame://images/t-3001-31313131313131313131313131313131.png",
+                "alt": "The gauge reading zero",
+                "width": 1280,
+                "height": 720,
+                "sha256": "0303030303030303030303030303030303030303030303030303030303030303"
+              },
+              {
+                "src": "app-frame://images/t-3001-32323232323232323232323232323232.png",
+                "alt": "The model label",
+                "width": 1280,
+                "height": 720,
+                "sha256": "0202020202020202020202020202020202020202020202020202020202020202"
+              },
+              {
+                "src": "app-frame://images/t-3001-33333333333333333333333333333333.png",
+                "alt": "The boiler starting",
+                "width": 1280,
+                "height": 720,
+                "sha256": "0404040404040404040404040404040404040404040404040404040404040404",
+                "demo": {
+                  "src": "app-frame://media/t-3001-05050505050505050505050505050505.mp4",
+                  "kind": "mp4",
+                  "durationMs": 6500,
+                  "sha256": "0505050505050505050505050505050505050505050505050505050505050505",
+                  "caption": "The boiler lights after the reset.",
+                  "sound": true
+                }
+              }
+            ],
+            "sounds": [
+              {
+                "src": "app-frame://media/t-3001-09090909090909090909090909090909.m4a",
+                "caption": "The knock before it stops",
+                "durationMs": 4000
+              }
+            ]
+          },
+          {
+            "id": "card-3001-c",
+            "kind": "decision",
+            "title": "Which papers to send?",
+            "state": "closed",
+            "ending": "You picked Both",
+            "at": 1793984400000,
+            "files": [
+              {
+                "id": "t-3001-01010101010101010101010101010101",
+                "name": "landlord-letter.txt",
+                "bytes": 182,
+                "sha256": "0101010101010101010101010101010101010101010101010101010101010101",
+                "path": "/cards/t-3001/landlord-letter.txt"
+              },
+              {
+                "id": "t-3001-06060606060606060606060606060606",
+                "name": "gauge-note.txt",
+                "bytes": 77,
+                "sha256": "0606060606060606060606060606060606060606060606060606060606060606",
+                "path": "/cards/t-3001/gauge-note.txt"
+              }
+            ],
+            "pictures": [
+              {
+                "src": "app-frame://images/t-3001-41414141414141414141414141414141.png",
+                "alt": "The gauge again",
+                "width": 1280,
+                "height": 720,
+                "sha256": "0303030303030303030303030303030303030303030303030303030303030303"
+              },
+              {
+                "src": "app-frame://images/t-3001-42424242424242424242424242424242.png",
+                "alt": "The radiator valve",
+                "width": 1280,
+                "height": 720
+              },
+              {
+                "src": "app-frame://images/t-3001-42424242424242424242424242424242.png",
+                "alt": "The radiator valve",
+                "width": 1280,
+                "height": 720
+              }
+            ],
+            "sounds": [
+              {
+                "src": "app-frame://media/t-3001-09090909090909090909090909090909.m4a",
+                "caption": "The knock before it stops",
+                "durationMs": 4000
+              },
+              {
+                "src": "app-frame://media/t-3001-08080808080808080808080808080808.m4a",
+                "caption": "",
+                "durationMs": 4000
+              }
+            ]
+          },
+          {
+            "id": "card-3001-a",
+            "kind": "note",
+            "title": "The chart so far",
+            "state": "closed",
+            "ending": "You pressed Got it",
+            "at": 1793977200000
+          }
+        ],
+        "events": [],
+        "activityLog": [
+          {
+            "id": 1,
+            "at": 1793983200000,
+            "kind": "dispatched",
+            "text": "The crewmate started."
+          }
+        ],
+        "plan": null,
+        "closing": null,
+        "problem": null,
+        "asks": []
+      },
+      "live": null,
+      "bar": {
+        "end": "stop-task",
+        "next": null,
+        "blocked": false
+      },
+      "pillTone": "neutral",
+      "status": {
+        "mark": "working",
+        "word": "Working",
+        "reason": ""
+      },
+      "notice": null,
+      "tabs": [
+        {
+          "kind": "info",
+          "label": "Info"
+        },
+        {
+          "kind": "cards",
+          "label": "Cards",
+          "count": 3
+        },
+        {
+          "kind": "files",
+          "label": "Files",
+          "count": 9
+        },
+        {
+          "kind": "activity",
+          "label": "Activity"
+        },
+        {
+          "kind": "crewmate",
+          "label": "Crewmate"
+        }
+      ],
+      "files": {
+        "files": [
+          {
+            "id": "t-3001-01010101010101010101010101010101",
+            "card": "card-3001-d"
+          },
+          {
+            "id": "t-3001-02020202020202020202020202020202",
+            "card": "card-3001-d"
+          },
+          {
+            "id": "t-3001-06060606060606060606060606060606",
+            "card": "card-3001-c"
+          }
+        ],
+        "pictures": [
+          {
+            "src": "app-frame://images/t-3001-31313131313131313131313131313131.png",
+            "card": "card-3001-d"
+          },
+          {
+            "src": "app-frame://images/t-3001-32323232323232323232323232323232.png",
+            "card": "card-3001-d"
+          },
+          {
+            "src": "app-frame://images/t-3001-42424242424242424242424242424242.png",
+            "card": "card-3001-c"
+          }
+        ],
+        "recordings": [
+          {
+            "src": "app-frame://images/t-3001-33333333333333333333333333333333.png",
+            "card": "card-3001-d"
+          }
+        ],
+        "sounds": [
+          {
+            "src": "app-frame://media/t-3001-09090909090909090909090909090909.m4a",
+            "card": "card-3001-d"
+          },
+          {
+            "src": "app-frame://media/t-3001-08080808080808080808080808080808.m4a",
+            "card": "card-3001-c"
+          }
+        ],
+        "count": 9
+      },
+      "crew": "working",
+      "attention": null,
+      "closed": null,
+      "fold": "Your 1 message",
+      "asks": [],
+      "drop": {
+        "refusal": null,
+        "question": "Drop INF-3001? It ends the task and keeps a copy of its unfinished work."
+      }
+    },
+    {
+      "name": "working, a newer card holding only a picture",
+      "row": {
+        "id": "t-3001",
+        "key": "INF-3001",
+        "projectId": "p-har",
+        "parentId": null,
+        "kind": "work",
+        "title": "Chart the outer harbour",
+        "goal": "Chart the outer harbour before the storm.",
+        "priority": 2,
+        "status": "active",
+        "activity": "running",
+        "workPosture": {
+          "state": "active",
+          "reason": "turn"
+        },
+        "closedReason": null,
+        "startPolicy": "when-ready",
+        "flags": {
+          "blocked": false,
+          "held": false,
+          "needsYou": false,
+          "ready": false
+        },
+        "blockedBy": [],
+        "blocks": [],
+        "children": {
+          "total": 0,
+          "closed": 0
+        },
+        "assignee": "crewmate",
+        "model": null,
+        "tier": null,
+        "repo": {
+          "name": "harbour",
+          "branch": "fm/task-3001"
+        },
+        "delivery": null,
+        "outcomeSummary": null,
+        "waitingCardId": null,
+        "createdAt": 1793982600000,
+        "updatedAt": 1793987940000,
+        "startedAt": 1793983200000,
+        "closedAt": null,
+        "intent": {
+          "goal": "Chart the outer harbour before the storm.",
+          "userWords": "chart the outer harbour before the storm"
+        },
+        "rigor": "standard",
+        "deliverable": "change",
+        "basis": null,
+        "skippedPlanBecause": null,
+        "brief": "",
+        "outcome": null,
+        "modelLabel": null,
+        "cards": [
+          {
+            "id": "card-3001-f",
+            "kind": "note",
+            "title": "A picture of the reef",
+            "state": "open",
+            "at": 1793987880000,
+            "pictures": [
+              {
+                "src": "app-frame://images/t-3001-51515151515151515151515151515151.png",
+                "alt": "",
+                "width": 1280,
+                "height": 720,
+                "sha256": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"
+              }
+            ]
+          },
+          {
+            "id": "card-3001-e",
+            "kind": "note",
+            "title": "The survey",
+            "state": "closed",
+            "ending": "You pressed Got it",
+            "at": 1793987460000,
+            "files": [
+              {
+                "id": "t-3001-0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+                "name": "survey.csv",
+                "bytes": 2048,
+                "sha256": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+                "path": "/cards/t-3001/survey.csv"
+              }
+            ]
+          }
+        ],
+        "events": [],
+        "activityLog": [],
+        "plan": null,
+        "closing": null,
+        "problem": null,
+        "asks": []
+      },
+      "live": null,
+      "bar": {
+        "end": "stop-task",
+        "next": null,
+        "blocked": false
+      },
+      "pillTone": "neutral",
+      "status": {
+        "mark": "working",
+        "word": "Working",
+        "reason": ""
+      },
+      "notice": null,
+      "tabs": [
+        {
+          "kind": "info",
+          "label": "Info"
+        },
+        {
+          "kind": "cards",
+          "label": "Cards",
+          "count": 2
+        },
+        {
+          "kind": "files",
+          "label": "Files",
+          "count": 2
+        },
+        {
+          "kind": "crewmate",
+          "label": "Crewmate"
+        }
+      ],
+      "files": {
+        "files": [
+          {
+            "id": "t-3001-0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+            "card": "card-3001-e"
+          }
+        ],
+        "pictures": [
+          {
+            "src": "app-frame://images/t-3001-51515151515151515151515151515151.png",
+            "card": "card-3001-f"
+          }
+        ],
+        "recordings": [],
+        "sounds": [],
+        "count": 2
+      },
       "crew": "working",
       "attention": null,
       "closed": null,
@@ -220,6 +677,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "working",
       "attention": null,
       "closed": null,
@@ -323,6 +787,13 @@
       },
       "notice": null,
       "tabs": [],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": null,
       "closed": null,
@@ -415,6 +886,13 @@
       },
       "notice": null,
       "tabs": [],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": {
         "title": "Waiting for a free crewmate · since 9:40 AM",
@@ -526,6 +1004,13 @@
       },
       "notice": null,
       "tabs": [],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": {
         "title": "Waiting on INF-3010, INF-3011",
@@ -619,6 +1104,13 @@
       },
       "notice": null,
       "tabs": [],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": null,
       "closed": null,
@@ -704,6 +1196,13 @@
       },
       "notice": null,
       "tabs": [],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": null,
       "closed": null,
@@ -789,6 +1288,13 @@
       },
       "notice": null,
       "tabs": [],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": null,
       "closed": null,
@@ -878,6 +1384,13 @@
       },
       "notice": "Could not start. No crewmate could start.",
       "tabs": [],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": null,
       "closed": null,
@@ -962,6 +1475,13 @@
       },
       "notice": null,
       "tabs": [],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": {
         "title": "A task it waits on was dropped",
@@ -1067,6 +1587,13 @@
       },
       "notice": null,
       "tabs": [],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": {
         "title": "Its 3 parts do the work",
@@ -1172,6 +1699,13 @@
       },
       "notice": null,
       "tabs": [],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": {
         "title": "Its 2 parts do the work",
@@ -1429,6 +1963,13 @@
       },
       "notice": null,
       "tabs": [],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": {
         "title": "Its last part waits for your Start",
@@ -1690,6 +2231,13 @@
       },
       "notice": null,
       "tabs": [],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": {
         "title": "Waiting for its last part",
@@ -1951,6 +2499,13 @@
       },
       "notice": null,
       "tabs": [],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": {
         "title": "Its last part is waiting on you",
@@ -2208,6 +2763,13 @@
       },
       "notice": null,
       "tabs": [],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": {
         "title": "Waiting for its last part",
@@ -2524,6 +3086,13 @@
       },
       "notice": null,
       "tabs": [],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": {
         "title": "Waiting for 3 of its 4 parts",
@@ -2781,6 +3350,13 @@
       },
       "notice": null,
       "tabs": [],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": {
         "title": "Its 3 parts do the work",
@@ -3037,6 +3613,13 @@
       },
       "notice": null,
       "tabs": [],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": {
         "title": "Its 3 parts do the work",
@@ -3148,6 +3731,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": {
         "title": "Waiting on INF-3010",
@@ -3257,6 +3847,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": {
         "title": "Work was interrupted",
@@ -3355,6 +3952,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": {
         "title": "Work was interrupted",
@@ -3478,6 +4082,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "waiting",
       "attention": null,
       "closed": null,
@@ -3562,6 +4173,13 @@
       },
       "notice": null,
       "tabs": [],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "waiting",
       "attention": null,
       "closed": null,
@@ -3658,6 +4276,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": null,
       "closed": null,
@@ -3746,6 +4371,13 @@
       },
       "notice": null,
       "tabs": [],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": null,
       "closed": null,
@@ -3844,6 +4476,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "waiting",
       "attention": {
         "title": "Work is paused",
@@ -3946,6 +4585,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "waiting",
       "attention": {
         "title": "Work is paused",
@@ -4052,6 +4698,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": {
         "title": "Held for the tide",
@@ -4166,6 +4819,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": {
         "title": "Sounding job; Start at the tide",
@@ -4275,6 +4935,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": null,
       "closed": null,
@@ -4379,6 +5046,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "waiting",
       "attention": null,
       "closed": null,
@@ -4483,6 +5157,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": null,
       "closed": null,
@@ -4583,6 +5264,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": {
         "title": "Waiting on INF-3010",
@@ -4692,6 +5380,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "paused",
       "attention": null,
       "closed": null,
@@ -4821,6 +5516,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "closed",
       "attention": null,
       "closed": "Merged 30m ago as pull request #812. The checks passed.",
@@ -4911,6 +5613,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "closed",
       "attention": null,
       "closed": "Merged 3h ago as branch fm/task-3001.",
@@ -5000,6 +5709,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "closed",
       "attention": null,
       "closed": "INF-3020 carries the rest, closed 1d ago.",
@@ -5093,6 +5809,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "closed",
       "attention": null,
       "closed": "Dropped 2h ago: No longer wanted",
@@ -5180,6 +5903,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "closed",
       "attention": null,
       "closed": "Dropped 1m ago.",
@@ -5270,6 +6000,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "closed",
       "attention": {
         "title": "Task failed",
@@ -5361,6 +6098,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "closed",
       "attention": null,
       "closed": "Done 10m ago.",
@@ -5464,6 +6208,13 @@
       },
       "notice": null,
       "tabs": [],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "idle",
       "attention": null,
       "closed": null,
@@ -5574,6 +6325,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "working",
       "attention": null,
       "closed": null,
@@ -5670,6 +6428,13 @@
           "label": "Crewmate"
         }
       ],
+      "files": {
+        "files": [],
+        "pictures": [],
+        "recordings": [],
+        "sounds": [],
+        "count": 0
+      },
       "crew": "working",
       "attention": null,
       "closed": null,

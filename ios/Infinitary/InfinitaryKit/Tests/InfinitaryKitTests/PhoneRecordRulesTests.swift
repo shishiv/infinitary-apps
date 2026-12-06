@@ -18,6 +18,7 @@ struct PhoneRecordRulesTests {
         let status: Status
         let notice: String?
         let tabs: [Tab]
+        let files: Files
         let crew: String
         let attention: Attention?
         let closed: String?
@@ -28,6 +29,10 @@ struct PhoneRecordRulesTests {
     private struct Bar: Decodable { let end: String?; let next: String?; let blocked: Bool }
     private struct Status: Decodable { let mark: String; let word: String; let reason: String }
     private struct Tab: Decodable { let kind: String; let label: String; let count: Int? }
+    /// `taskFilesOf`'s list: each item by its identity, a file by its id and the rest by their served copy, beside the
+    /// card that names it.
+    private struct Files: Decodable { let files: [Item]; let pictures: [Item]; let recordings: [Item]; let sounds: [Item]; let count: Int }
+    private struct Item: Decodable, Equatable { var id: String? = nil; var src: String? = nil; let card: String }
     private struct Attention: Decodable { let title: String; let guidance: String; let urgent: Bool; let danger: Bool }
     private struct Drop: Decodable { let refusal: String?; let question: String? }
 
@@ -55,8 +60,19 @@ struct PhoneRecordRulesTests {
             #expect(tabs.map(\.id) == reading.tabs.map(\.kind), "\(name): the tabs")
             #expect(tabs.map(\.label) == reading.tabs.map(\.label), "\(name): the tabs' words")
             for (tab, want) in zip(tabs, reading.tabs) where want.count != nil {
-                if case .cards(let count) = tab { #expect(count == want.count, "\(name): the Cards tab's count") }
+                #expect(tab.count == want.count, "\(name): the \(want.label) tab's count")
             }
+            // INF-9315's plan, part files-place-phone: the Files tab lists what the Mac's does, in its order, each item
+            // named by the card the Mac names, and groups it by card newest first.
+            let list = PhoneTaskFiles.list(task.cards ?? [])
+            #expect(list.files.map { Item(id: $0.item.id, card: $0.card.id) } == reading.files.files, "\(name): the Files tab's files")
+            #expect(list.pictures.map { Item(src: $0.item.src, card: $0.card.id) } == reading.files.pictures, "\(name): its pictures")
+            #expect(list.recordings.map { Item(src: $0.item.src, card: $0.card.id) } == reading.files.recordings, "\(name): its recordings")
+            #expect(list.sounds.map { Item(src: $0.item.src, card: $0.card.id) } == reading.files.sounds, "\(name): its sound clips")
+            #expect(list.count == reading.files.count, "\(name): how many it lists")
+            let named = Set((reading.files.files + reading.files.pictures + reading.files.recordings + reading.files.sounds).map(\.card))
+            #expect(PhoneTaskFiles.groups(list, cards: task.cards ?? []).map(\.card.id) == (task.cards ?? []).map(\.id).filter(named.contains),
+                    "\(name): its groups, newest card first")
             #expect(PhoneRecord.crewState(task, live: reading.live).rawValue == reading.crew, "\(name): the crewmate's state")
             let attention = PhoneRecord.attention(task, now: recorded.now)
             #expect(attention?.title == reading.attention?.title, "\(name): what needs attention")
