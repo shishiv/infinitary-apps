@@ -38,7 +38,8 @@ One rule, one summary and one way of opening serve every place; a card body's ke
   The summary never takes the pointer, so its keys stay text; so do the board's passing status line, Diagnostics' raw records, inputs, menus, notifications and what a screen reader announces.
 - **How it reads.**
   In words - a card's body or title, a thread line, the record's Now line, its Waiting on box and the words of a task, a refusal, a finding's statement - as the body's other links: `--accent`, underlined, in the font around it, with a pointer cursor; resting on it gives it the row hover surface (`--bg-3`, `--radius-s`).
-  In a dense list - an Activity line, the record's Activity and Details, a Usage row, Knowledge's who-and-when lines - it keeps the list's own type, underlined; its project part reads at full strength (`--fg-1`, weight 500) and its number keeps the list's color (the dim mono a key has there), and a part turns `--accent` while it is rested on or focused, so the project reads at a glance and a column of keys never outshouts the words.
+  In a dense list - an Activity line, the record's Activity and Details, a Usage row, Knowledge's who-and-when lines - it keeps the list's own type and color (the dim mono a key has there), underlined, and turns `--accent` while it is rested on or focused, so a column of keys never outshouts the words.
+  Where the window itself draws that list - the record's Details, a Usage row - the key is in two parts: its project part reads at full strength (`--fg-1`, weight 500) and its number keeps the list's color, so the project reads at a glance.
 - **Lit by a rest elsewhere (INF-237).**
   While the same task rests anywhere else - its crewmate, its Tasks row or tile, another key - every key of that task takes the look its own rest gives it: the row hover surface in words, `--accent` in a dense list.
   No summary opens for it and nothing moves; it clears the instant that rest ends.

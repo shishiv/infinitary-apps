@@ -205,8 +205,6 @@ export function SplitTaskKey({
         ? { ...rest, color: "var(--accent)" }
         : rest),
   });
-  // Both parts are named by the whole key: a screen reader hears "INF-9854"
-  // on either Tab stop, never a fragment such as "INF" or "-9854".
   const projectHot = project.hot || projectLit;
   const numberHot = number.hot || lit;
   return (
@@ -216,6 +214,9 @@ export function SplitTaskKey({
       data-task-lit={lit ? "" : undefined}
       style={{ whiteSpace: "nowrap" }}
     >
+      {/* Both parts are named by the whole key, so a screen reader hears "INF-9854" on
+          either Tab stop, never "INF" or "-9854". role repeats the handlers' own so the
+          linter sees the label on a link. */}
       <a
         {...project.handlers}
         data-task-key-part="project"
