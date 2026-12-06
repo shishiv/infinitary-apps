@@ -7,7 +7,7 @@ import { MOVING_BOX_MP4 } from "../helpers/mp4Fixture";
 import { scratchDir } from "../helpers/scratchDirs";
 import { panelBody } from "./frames";
 import { launchApp } from "./launch";
-import { resizeWindow } from "./layout";
+import { atRest, resizeWindow } from "./layout";
 import { panelHeaderButton, shownPanelCardBody } from "./panelCards";
 import { seedPersonalWorkspace } from "./personalFixtures";
 import { heroShot, regionShot, windowShot } from "./pictures";
@@ -22,6 +22,12 @@ const NOTE = resolve("tests/fixtures/panel-files/outside/note.pdf");
 
 const viewer = (page: Page) => page.locator("[data-file-viewer]");
 const meta = (page: Page) => viewer(page).locator("[data-file-viewer-meta]");
+
+/** The viewer wholly faded in, so a picture of the window holds nothing behind it half drawn. */
+async function settled(page: Page) {
+  await expect(viewer(page)).toHaveCSS("opacity", "1");
+  await atRest(viewer(page));
+}
 
 /** The panel's server keeps the file at `path` through the app, as its own action does. */
 function keep(page: Page, path: string, name?: string) {
@@ -72,6 +78,8 @@ test("a panel shows the PDF and video its server kept in the app's viewer, only 
       m.uiFileViewerPage({ page: "1", pages: String(REPORT_PAGES) }),
     );
     if (evidence) {
+      // The viewer fades in: the picture waits for it to settle.
+      await settled(page);
       await windowShot(page, join(evidence, "panel-shows-pdf-after.png"));
       await heroShot(app, page, { region: viewer(page), name: "panel-kept-files" });
     }
@@ -83,7 +91,10 @@ test("a panel shows the PDF and video its server kept in the app's viewer, only 
     await pressKey(show("Walkthrough.mp4"), "Enter");
     const player = viewer(page).locator("[data-file-viewer-player]");
     await expect(player).toHaveAttribute("data-file-viewer-player", "paused");
-    if (evidence) await windowShot(page, join(evidence, "panel-shows-video-after.png"));
+    if (evidence) {
+      await settled(page);
+      await windowShot(page, join(evidence, "panel-shows-video-after.png"));
+    }
     await page.keyboard.press(" ");
     await expect(player).toHaveAttribute("data-file-viewer-player", /playing|ended/);
     await page.keyboard.press("Escape");

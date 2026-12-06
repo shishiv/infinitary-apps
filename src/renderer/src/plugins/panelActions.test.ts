@@ -116,12 +116,11 @@ describe("a panel page showing a file its server kept", () => {
     );
   });
 
-  /** A window that shows `keeps` alone, as the core reads only the panel's own kept files. */
-  function shows(shown: string[], keeps: string[] = [kept]) {
+  /** A window that shows every file it is asked to, recording each. */
+  function shows(shown: string[]) {
     return page({
       server: async () => null,
       showFile: async (id) => {
-        if (!keeps.includes(id)) return false;
         shown.push(id);
         return true;
       },
@@ -137,14 +136,6 @@ describe("a panel page showing a file its server kept", () => {
     focus.held = true;
     await expect(onAction(PANEL_FILES_SHOW_ACTION, { id: kept })).resolves.toBe(true);
     expect(shown).toEqual([kept]);
-  });
-
-  it("answers false for a file the panel does not keep", async () => {
-    const shown: string[] = [];
-    const { onAction } = framePanelActions(shows(shown, []));
-    focus.held = true;
-    await expect(onAction(PANEL_FILES_SHOW_ACTION, { id: kept })).resolves.toBe(false);
-    expect(shown).toEqual([]);
   });
 
   it("refuses anything but a kept file's id", async () => {

@@ -1,12 +1,11 @@
-import { createHash, randomBytes } from "node:crypto";
-import { constants } from "node:fs";
+import { randomBytes } from "node:crypto";
 import {
-  chmod,
   lstat,
   mkdir,
   open,
   readdir,
   readFile,
+  realpath,
   rename,
   rm,
   writeFile,
@@ -23,8 +22,10 @@ import {
   withinViewLimit,
 } from "@shared/viewableFiles";
 import { z } from "zod";
-import { isProtectedFile } from "../files/fileReach";
-import { HANDOVER_FILE_BYTES } from "../tasks/handoverFiles";
+import { isProtectedFile, setAsideThrough } from "../files/fileReach";
+import { FileRefusal } from "../files/setAside";
+import type { HostChildSpawner } from "../host";
+import { HANDOVER_FILE_BYTES, sha256OfFile } from "../tasks/handoverFiles";
 
 /**
  * The files a panel's `server.ts` keeps for its pages to show in the app's
@@ -33,12 +34,14 @@ import { HANDOVER_FILE_BYTES } from "../tasks/handoverFiles";
  * `userData/panel-files/`, each named by its sha256, with one index naming
  * them, and every write to a panel's folder waits for the one before it.
  *
- * A keep copies the very file it checked: the path is looked at without
- * following a link, opened without following one, and the opened file must
- * be the one looked at, so a link swapped in after the look is refused. The
- * file's own first bytes, never its name, must say a kind the viewer shows.
- * A file may hold secrets: nothing here reads its content into words or a
- * log, or names more than its name and size.
+ * A keep copies the very file it looked at, set aside as the files command
+ * sets one aside (`setAsideFile`): in a process of its own, because this one
+ * holds the app's databases and closing any handle to one of their files
+ * drops this process's locks on it. The copy, never the file named, is then
+ * judged: its own first bytes, never its name, must say a kind the viewer
+ * shows, and its hash names it, so what is kept is what was judged. A file
+ * may hold secrets: nothing here reads its content into words or a log, or
+ * names more than its name and size.
  */
 
 /** The most one panel's kept files may hold together; a keep past it lets the oldest go first. */
@@ -56,8 +59,6 @@ const entrySchema = z.strictObject({
   size: z.number().int().positive(),
   kind: z.enum(VIEWABLE_KINDS),
   sha256: z.string().regex(/^[0-9a-f]{64}$/),
-  /** Milliseconds since the epoch, for which goes first. */
-  keptAt: z.number(),
 });
 type Entry = z.infer<typeof entrySchema>;
 const indexSchema = z.array(entrySchema);
@@ -67,7 +68,11 @@ export type PanelKeptFilesOptions = {
   root: string;
   /** The app's own sign-ins and keys on this computer (`protectedPlaces`), never kept. */
   protectedPlaces: readonly string[];
-  now?: () => number;
+  /**
+   * Starts the process each file is copied in (`FileReachOptions.setAsideProcess`);
+   * absent only in a test whose process holds no lock on the files it keeps.
+   */
+  setAsideProcess?: HostChildSpawner;
   /** Lowered only by a test, which cannot write gigabytes. */
   maxBytes?: number;
   maxFileBytes?: number;
@@ -97,12 +102,10 @@ function shownName(path: string, asked: string | undefined): string {
 export class PanelKeptFiles {
   /** Each panel's writes, one after another: the last one queued, by slice. */
   private readonly writes = new Map<string, Promise<unknown>>();
-  private readonly now: () => number;
   private readonly maxBytes: number;
   private readonly maxFileBytes: number;
 
   constructor(private readonly options: PanelKeptFilesOptions) {
-    this.now = options.now ?? Date.now;
     this.maxBytes = options.maxBytes ?? PANEL_KEPT_FILES_MAX_BYTES;
     this.maxFileBytes = options.maxFileBytes ?? PANEL_KEPT_FILE_MAX_BYTES;
   }
@@ -126,34 +129,16 @@ export class PanelKeptFiles {
       throw new Error(
         `Not kept: ${path} holds the app's own sign-ins or keys, which a panel never keeps.`,
       );
-    const handle = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW).catch(() => {
-      throw new Error(`Not kept: ${path} could not be opened.`);
-    });
-    try {
-      const facts = await handle.stat();
-      if (!facts.isFile() || facts.dev !== looked.dev || facts.ino !== looked.ino)
-        throw new Error(`Not kept: ${path} changed while it was kept; keep it again.`);
-      if (facts.size === 0)
-        throw new Error(`Not kept: ${path} is empty, so there is nothing to show.`);
-      if (facts.size > this.maxFileBytes)
-        throw new Error(`Not kept: ${path} is larger than 1 GB, the most one kept file may be.`);
-      const head = Buffer.alloc(VIEWABLE_HEAD_BYTES);
-      const { bytesRead } = await handle.read(head, 0, head.length, 0);
-      const type = viewableType(head.subarray(0, bytesRead));
-      if (!type)
-        throw new Error(
-          `Not kept: ${path} is not a kind the app's viewer shows by its own bytes: a PDF, a video (MP4, MOV, M4V, WebM), a picture (PNG, JPEG, WebP, GIF) or a sound (MP3, M4A, WAV).`,
-        );
-      if (!withinViewLimit(type.kind, facts.size))
-        throw new Error(
-          `Not kept: ${path} is a PDF larger than 256 MB, the most the app's viewer shows.`,
-        );
-      return await this.serial(slice, () =>
-        this.copyIn(slice, handle, facts.size, { name: shown, kind: type.kind, path }),
-      );
-    } finally {
-      await handle.close();
-    }
+    if (looked.size === 0)
+      throw new Error(`Not kept: ${path} is empty, so there is nothing to show.`);
+    if (looked.size > this.maxFileBytes)
+      throw new Error(`Not kept: ${path} is larger than 1 GB, the most one kept file may be.`);
+    // A folder above it may be a link: the copy is checked against the file it reaches.
+    const file = await realpath(path).catch(() => path);
+    const checked = await lstat(file).catch(() => looked);
+    return this.serial(slice, () =>
+      this.copyIn(slice, { path, file, checked: { dev: checked.dev, ino: checked.ino } }, shown),
+    );
   }
 
   /**
@@ -228,9 +213,20 @@ export class PanelKeptFiles {
     return run;
   }
 
+  /**
+   * The panel's index: empty only when there is none or it does not parse.
+   * Any other read error throws, since a keep rewrites the folder from it
+   * and would otherwise let every copy go.
+   */
   private async index(slice: string): Promise<Entry[]> {
+    let raw: string;
     try {
-      const raw = await readFile(join(this.folder(slice), INDEX), "utf8");
+      raw = await readFile(join(this.folder(slice), INDEX), "utf8");
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+      throw error;
+    }
+    try {
       return indexSchema.parse(JSON.parse(raw));
     } catch {
       return [];
@@ -238,50 +234,35 @@ export class PanelKeptFiles {
   }
 
   /**
-   * The copy, from the handle that was checked, hashed as it is written; then
-   * the index, with the oldest let go past the cap, and anything in the
-   * folder the index does not name.
+   * The copy, set aside from the file checked; then judged and hashed from
+   * the copy itself, its index updated with the oldest let go past the cap,
+   * and anything in the folder the index does not name let go. A refused or
+   * failed copy leaves nothing behind.
    */
   private async copyIn(
     slice: string,
-    handle: Awaited<ReturnType<typeof open>>,
-    size: number,
-    file: { name: string; kind: ViewableKind; path: string },
+    order: { path: string; file: string; checked: { dev: number; ino: number } },
+    name: string,
   ): Promise<PanelKeptFile> {
+    const { path } = order;
     const dir = this.folder(slice);
     await mkdir(dir, { recursive: true, mode: 0o700 });
     const part = join(dir, `${randomBytes(8).toString("hex")}.part`);
-    const hash = createHash("sha256");
-    const out = await open(part, "wx", 0o600);
-    let copied = 0;
-    let head: Buffer | undefined;
+    let kept: { size: number; kind: ViewableKind; sha256: string };
     try {
-      const buffer = Buffer.alloc(CARD_FILE_PIECE_BYTES);
-      for (;;) {
-        const { bytesRead } = await handle.read(buffer, 0, buffer.length, copied);
-        if (bytesRead === 0) break;
-        copied += bytesRead;
-        if (copied > size) break;
-        head ??= Buffer.from(buffer.subarray(0, Math.min(bytesRead, VIEWABLE_HEAD_BYTES)));
-        hash.update(buffer.subarray(0, bytesRead));
-        await out.write(buffer, 0, bytesRead);
-      }
-    } finally {
-      await out.close();
-    }
-    // The bytes copied are the ones judged: a file rewritten in place since the look is refused.
-    if (copied !== size || !head || viewableType(head)?.kind !== file.kind) {
+      await setAsideThrough(this.options.setAsideProcess, { ...order, to: part });
+      kept = await this.judged(path, part);
+    } catch (error) {
       await rm(part, { force: true });
-      throw new Error(`Not kept: ${file.path} changed while it was kept; keep it again.`);
+      if (error instanceof FileRefusal) throw new Error(`Not kept: ${error.message}`);
+      throw error;
     }
-    const sha256 = hash.digest("hex");
+    const { size, kind, sha256 } = kept;
     const id = sha256.slice(0, 32);
-    const copy = join(dir, `${sha256}.file`);
-    await chmod(part, 0o600);
-    await rename(part, copy);
-    const entry: Entry = { id, name: file.name, size, kind: file.kind, sha256, keptAt: this.now() };
-    const entries = [...(await this.index(slice)).filter((kept) => kept.id !== id), entry];
-    let total = entries.reduce((sum, kept) => sum + kept.size, 0);
+    await rename(part, join(dir, `${sha256}.file`));
+    const entry: Entry = { id, name, size, kind, sha256 };
+    const entries = [...(await this.index(slice)).filter((other) => other.id !== id), entry];
+    let total = entries.reduce((sum, other) => sum + other.size, 0);
     while (total > this.maxBytes && entries.length > 1) {
       const oldest = entries.shift() as Entry;
       total -= oldest.size;
@@ -290,10 +271,41 @@ export class PanelKeptFiles {
     const next = `${index}.${randomBytes(4).toString("hex")}.next`;
     await writeFile(next, JSON.stringify(entries), { mode: 0o600 });
     await rename(next, index);
-    const named = new Set([INDEX, ...entries.map((kept) => `${kept.sha256}.file`)]);
-    for (const name of await readdir(dir)) {
-      if (!named.has(name)) await rm(join(dir, name), { force: true });
+    const named = new Set([INDEX, ...entries.map((other) => `${other.sha256}.file`)]);
+    for (const other of await readdir(dir)) {
+      if (!named.has(other)) await rm(join(dir, other), { force: true });
     }
-    return { id, name: file.name, size, kind: file.kind };
+    return { id, name, size, kind };
+  }
+
+  /** What the copy at `copy` is by its own bytes, or why it is not kept. */
+  private async judged(
+    path: string,
+    copy: string,
+  ): Promise<{ size: number; kind: ViewableKind; sha256: string }> {
+    const handle = await open(copy, "r");
+    let size: number;
+    let head: Buffer;
+    try {
+      size = (await handle.stat()).size;
+      head = Buffer.alloc(VIEWABLE_HEAD_BYTES);
+      const { bytesRead } = await handle.read(head, 0, head.length, 0);
+      head = head.subarray(0, bytesRead);
+    } finally {
+      await handle.close();
+    }
+    if (size === 0) throw new Error(`Not kept: ${path} is empty, so there is nothing to show.`);
+    if (size > this.maxFileBytes)
+      throw new Error(`Not kept: ${path} is larger than 1 GB, the most one kept file may be.`);
+    const type = viewableType(head);
+    if (!type)
+      throw new Error(
+        `Not kept: ${path} is not a kind the app's viewer shows by its own bytes: a PDF, a video (MP4, MOV, M4V, WebM), a picture (PNG, JPEG, WebP, GIF) or a sound (MP3, M4A, WAV).`,
+      );
+    if (!withinViewLimit(type.kind, size))
+      throw new Error(
+        `Not kept: ${path} is a PDF larger than 256 MB, the most the app's viewer shows.`,
+      );
+    return { size, kind: type.kind, sha256: await sha256OfFile(copy) };
   }
 }

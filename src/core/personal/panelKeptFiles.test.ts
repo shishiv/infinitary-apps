@@ -46,7 +46,7 @@ afterEach(() => {
   rmSync(root, { recursive: true, force: true });
 });
 
-function kept(options: { maxBytes?: number; now?: () => number } = {}) {
+function kept(options: { maxBytes?: number } = {}) {
   return new PanelKeptFiles({
     root: join(userData, "panel-files"),
     protectedPlaces: [join(userData, "auth")],
@@ -154,8 +154,7 @@ describe("keeping a file for a panel's pages to show", () => {
   });
 
   it("keeps the same bytes once, under the newest name", async () => {
-    let now = 1;
-    const store = kept({ now: () => now++ });
+    const store = kept();
     const first = await store.keep("reports", file("a.pdf", REPORT), "First.pdf");
     await store.keep("reports", file("walk.mp4", RECORDING));
     const again = await store.keep("reports", file("b.pdf", REPORT), "Second.pdf");

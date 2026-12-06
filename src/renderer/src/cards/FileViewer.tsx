@@ -68,7 +68,7 @@ type Pages = Extract<FileViewFromFrame, { type: "pages" }>;
 type Media = Extract<FileViewFromFrame, { type: "media" }>;
 
 export type FileViewerProps = {
-  /** The file's name, as the viewer's heading shows it; empty, the name the view answers. */
+  /** The file's name, as the viewer's heading shows it. */
   name: string;
   /**
    * Opens the view, once, when the viewer opens: a card's file through
@@ -85,7 +85,7 @@ export type FileViewerProps = {
 };
 
 export function FileViewer({
-  name: named,
+  name,
   open: openView,
   onSave,
   saving,
@@ -102,7 +102,6 @@ export function FileViewer({
   const [media, setMedia] = useState<Media | null>(null);
   const [picture, setPicture] = useState<{ width: number; height: number } | null>(null);
   const { shown, leaving, open, close } = useViewerFade(dialogRef, onClose);
-  const name = named || view?.name || "";
 
   // The view opens on the press and is forgotten when the viewer goes.
   // biome-ignore lint/correctness/useExhaustiveDependencies: one view per viewer: its owner keys it by the file

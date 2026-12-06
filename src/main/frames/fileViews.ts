@@ -33,7 +33,8 @@ import { mediaResponse, requestedRange } from "./mediaResponse";
  *
  * The first piece decides: its first bytes must still say a kind the viewer
  * shows (`viewableType`), whatever the card recorded, within the viewer's
- * limit, or the row keeps Save alone and the window says why.
+ * limit. Otherwise a card file's row keeps Save alone and the window says
+ * why, and a panel's file opens nothing: its page's `files.show` answers false.
  */
 
 /** Reads one piece of a card's file, as `inf:cards:file` answers it. */

@@ -281,9 +281,10 @@ A panel's own stylesheet is part of it too: `board.css.mjs`, a module whose defa
 Only the shown card has a frame, so a panel's cards waiting their turn hold no process and count against no cap.
 
 **What one of the captain's own panels adds.**
-Its frame is declared everything above that its manifest asks for, and two actions more.
+Its frame is declared everything above that its manifest asks for, and three actions more.
 `server.invoke` hands an action's name and input to its own `server.ts` through `inf:plugins:invoke`, which runs in the panel's own process (`PanelRuntimes`); the value is checked like any input and capped at a store value's size, 256 KiB, and a draft's page reaches only its draft's server.
 `panel.body` tells the window whether its body drew or stopped and why, which is only the words `place_panel` reads back.
+`files.show` opens a file its `server.ts` kept in the app's viewer, by id alone and only while its frame holds focus ("A panel's kept files" under "The file viewer's frame").
 A crewmate's draft is bound apart: its own store slice, set by the host from the mount, cards that reach no stack, and no gesture that ever counts.
 
 **Isolation.**

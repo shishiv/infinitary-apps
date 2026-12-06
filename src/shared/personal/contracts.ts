@@ -1358,10 +1358,12 @@ export type ServerFiles = {
 
 /**
  * Showing a kept file (`PanelProps.files`): `show` opens it in the app's own
- * viewer over the window, only from the captain's own click or key in this
- * page, and answers whether it opened. A call made while the captain is
- * elsewhere opens nothing and answers false. It rejects for an id this
- * panel's server never kept, and in a panel with no `server.ts`.
+ * viewer over the window, only while this page holds the window's focus
+ * after the captain's own click or key in it, and answers whether it opened.
+ * Call it from that click's or key's own handler: once the captain has
+ * moved elsewhere it opens nothing and answers false, and so does an id
+ * this panel's server does not keep. It rejects in a panel with no
+ * `server.ts` and for a value that is not a kept file's id.
  */
 export type PanelShownFiles = {
   show: (id: string) => Promise<boolean>;

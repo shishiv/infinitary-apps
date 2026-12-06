@@ -48,11 +48,6 @@ export async function showPanelFile(
   return true;
 }
 
-/** The file shown now, for a test. */
-export function shownPanelFile(): { panel: string; fileId: string } | null {
-  return showing ? { panel: showing.panel, fileId: showing.fileId } : null;
-}
-
 function subscribe(listener: () => void): () => void {
   listeners.add(listener);
   return () => {

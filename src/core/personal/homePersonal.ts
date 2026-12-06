@@ -56,7 +56,7 @@ export type HomePersonal = {
 };
 
 export async function startHomePersonal(options: {
-  host: Pick<HostCapabilities, "capture" | "panelProcess">;
+  host: Pick<HostCapabilities, "capture" | "panelProcess" | "setAsideProcess">;
   paths: Pick<
     AppPaths,
     | "personalWorkspaceDir"
@@ -150,6 +150,8 @@ export async function startHomePersonal(options: {
         userData: paths.userData,
         home: hostEnv().HOME ?? homedir(),
       }),
+      // This process holds the app's databases: a file is copied in a process of its own.
+      ...(host.setAsideProcess ? { setAsideProcess: host.setAsideProcess } : {}),
     }),
     sql: (request) => options.sql.query(request),
     // The one owner of every panel's background work (INF-2205 piece B):

@@ -77,12 +77,10 @@ describe("a panel's kept files, every sequence of up to three keeps", () => {
   it(`holds both rules after each keep of ${cases.length} sequences`, async () => {
     let checked = 0;
     for (const keeps of cases) {
-      let now = 0;
       const store = new PanelKeptFiles({
         root: join(root, "kept"),
         protectedPlaces: [],
         maxBytes: CAP,
-        now: () => ++now,
       });
       for (let step = 1; step <= keeps.length; step++) {
         const keep = keeps[step - 1] as Keep;
