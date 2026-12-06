@@ -315,6 +315,21 @@ describe("an app following the version of the computer it controls", () => {
     expect(a.unfollow).toHaveBeenCalledTimes(1);
   });
 
+  // INF-9801's F9: a first mate kept in the background never starts this app over.
+  it("starts no fresh catching up after stepping aside, even when a connection came while its download ran", async () => {
+    const a = app({ nobody: true });
+    a.follows.connected();
+    await a.settle();
+    a.follows.connected();
+    a.follows.stepAside();
+    await a.ready({ ok: true });
+    await a.settle();
+    await a.ready({ ok: true });
+    await a.settle();
+    expect(a.follow).toHaveBeenCalledTimes(1);
+    expect(a.install).not.toHaveBeenCalled();
+  });
+
   it("does nothing while it runs the home's version or a newer one", async () => {
     const a = app({ own: "0.8.4-alpha.649" });
     a.follows.connected();

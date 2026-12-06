@@ -107,6 +107,8 @@ export class AppFollowsHome {
    */
   stepAside(): void {
     this.lost();
+    // A connection heard while its download ran would read its home's version again once that ends.
+    this.again = false;
     this.options.updates.unfollow?.();
   }
 
