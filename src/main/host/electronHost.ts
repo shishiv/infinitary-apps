@@ -18,7 +18,11 @@ import { openExternalOnLinux } from "./linuxOpenExternal";
 import { createLinuxSecretClipboard } from "./linuxSecretClipboard";
 import { macUpdateStandIn } from "./macUpdateStandIn";
 import { createMacUpdateDriver } from "./macUpdates";
-import type { NotificationParts, PostedNotification } from "./notificationCenterStandIn";
+import {
+  type NotificationParts,
+  notificationCenterStandIn,
+  type PostedNotification,
+} from "./notificationCenterStandIn";
 import { captureDockedPanel } from "./panelCapture";
 import { createPanelProcessSpawner } from "./panelProcess";
 import { createProgramProcessSpawner } from "./programProcess";
@@ -37,11 +41,6 @@ const defaultOpenExternal = shell.openExternal;
  */
 
 export type ElectronHostOptions = {
-  /**
-   * Posts a notification where a development or test run stands in the
-   * Notification Center (./notificationCenterStandIn.ts); Electron's own when absent.
-   */
-  notificationCenter?: (parts: NotificationParts) => PostedNotification;
   /** The frame realm's library this build made (`HostCapabilities.frameLib`). */
   frameLib?: HostCapabilities["frameLib"];
   /** Settle running work before Squirrel replaces and restarts this app. */
@@ -198,6 +197,8 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
     openWindow,
   } = options;
   const startAtLogin = startAtLoginFor(options.autostartName ?? ownAutostartName());
+  // A development or test run may stand in the Notification Center (notificationCenterStandIn.ts).
+  const notificationCenter = notificationCenterStandIn(process.env, app.isPackaged);
   const secretClipboard = options.secrets
     ? (options.secrets.clipboard ?? (!isolatedUserDataDir ? platformSecretClipboard() : undefined))
     : undefined;
@@ -267,8 +268,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
     },
     notifications: {
       supported: () =>
-        options.notificationCenter !== undefined ||
-        (!isolatedUserDataDir && Notification.isSupported()),
+        notificationCenter !== undefined || (!isolatedUserDataDir && Notification.isSupported()),
       focused: () => appWindows().some((win) => win.isFocused()),
       show: ({ title, subtitle, body, cardId, opening }) => {
         // Only macOS draws a subtitle; elsewhere the name leads the body.
@@ -276,8 +276,8 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
           subtitle && hostPlatform() !== "darwin"
             ? { title, body: `${subtitle}\n${body}`, silent: true }
             : { title, ...(subtitle ? { subtitle } : {}), body, silent: true };
-        const notification: PostedNotification = options.notificationCenter
-          ? options.notificationCenter(parts)
+        const notification: PostedNotification = notificationCenter
+          ? notificationCenter(parts)
           : new Notification(parts);
         if (cardId) noteNoticedCard(cardId);
         // Held until it goes, the newest for each card: a notification the

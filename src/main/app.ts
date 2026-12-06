@@ -90,7 +90,6 @@ import {
   nativeSecrets,
   nativeStandbyLock,
 } from "./host/nativeSecrets";
-import { notificationCenterStandIn } from "./host/notificationCenterStandIn";
 import { openWindowStandIn } from "./host/openWindowStandIn";
 import { broadcast, registerIpc } from "./ipc";
 import { followWindowCommands, moveCommands, shellCommands } from "./keyboard";
@@ -1133,11 +1132,6 @@ export async function startApp(
         });
       const host = createElectronHost({
         resetForController: resets.forController,
-        // A development or test run may stand in the Notification Center (./host/notificationCenterStandIn.ts).
-        ...(() => {
-          const standIn = notificationCenterStandIn(process.env, app.isPackaged);
-          return standIn ? { notificationCenter: standIn } : {};
-        })(),
         // Beside a command's first mate, that first mate ends first, with its
         // crew's work saved, before this window's update replaces the copy.
         prepareUpdateRestart: async () => {
