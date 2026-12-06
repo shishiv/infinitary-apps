@@ -205,6 +205,8 @@ export function SplitTaskKey({
         ? { ...rest, color: "var(--accent)" }
         : rest),
   });
+  // Both parts are named by the whole key: a screen reader hears "INF-9854"
+  // on either Tab stop, never a fragment such as "INF" or "-9854".
   const projectHot = project.hot || projectLit;
   const numberHot = number.hot || lit;
   return (
@@ -218,6 +220,8 @@ export function SplitTaskKey({
         {...project.handlers}
         data-task-key-part="project"
         data-task-key-lit={projectLit ? "" : undefined}
+        role="link"
+        aria-label={children}
         style={partStyle(projectHot, { color: "var(--fg-1)", fontWeight: 500 })}
       >
         {split.project}
@@ -229,6 +233,8 @@ export function SplitTaskKey({
           {...number.handlers}
           data-task-key-part="number"
           data-task-key-lit={lit ? "" : undefined}
+          role="link"
+          aria-label={children}
           style={partStyle(numberHot, { color: "inherit" })}
         >
           {split.number}

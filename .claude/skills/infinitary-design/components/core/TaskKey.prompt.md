@@ -8,6 +8,7 @@ One rule, one summary and one way of opening serve every place; a card body's ke
   A key the window itself draws - a card's head, its title and its thread, the task record, Settings - is two links in one key: the project part, `INF`, and the number part, `-9854`, each a Tab stop of its own with the focus ring.
   Resting on or focusing the number part opens the task's summary, as a whole key did; resting on or focusing the project part opens the project's summary (`../projects/ProjectSummary`) in the same layer, after the same beat, placed and closed by the same rules, and lights that project's crew on the stage as a project pill's rest does (`ProjectFocus`).
   A click or Enter on either part opens the task's record, as a click on the whole key did.
+  Both parts are named by the whole key, so a screen reader hears `INF-9854` on either one, never a fragment.
   In a dense list the project part reads at full strength, `--fg-1` at weight 500, and the number keeps the list's dim mono, so a card's project reads at a glance; in words both parts are the body's links.
   On a task's own record the number part stays text and the project part links; a click on it leaves the record as it is.
   A row that is itself one control, such as a Cards list row, draws its key in the same look as text.
@@ -16,7 +17,7 @@ One rule, one summary and one way of opening serve every place; a card body's ke
 - **Which words.**
   Only a key that is exactly a recorded task's key: a word shaped like a key that names no task (`F13-572` where no project F13 exists), a lowercase key, or part of a longer word (`FI3-594-plan`) stays text.
   Nothing near is guessed.
-  A task's own key on its own record, summary or task browser stays text: opening it would only bring the same task forward.
+  A task's own key on its own summary or task browser stays text, and on its own record only its number part does, while its project part still links to the project's summary: opening the task would only bring the same task forward.
   On a card every key links, the card's own task's included - in its head (next), its title, its body and its thread - so the same key never reads as a link in one place and as text in another.
 - **The card's own key (INF-358).**
   A card about a task leads its head's meta line with that task's key, in the quiet look and its two parts, then a middle dot and the meta words: `INF-358 · Open the waiting decision from the Tasks panel`.
@@ -37,7 +38,7 @@ One rule, one summary and one way of opening serve every place; a card body's ke
   The summary never takes the pointer, so its keys stay text; so do the board's passing status line, Diagnostics' raw records, inputs, menus, notifications and what a screen reader announces.
 - **How it reads.**
   In words - a card's body or title, a thread line, the record's Now line, its Waiting on box and the words of a task, a refusal, a finding's statement - as the body's other links: `--accent`, underlined, in the font around it, with a pointer cursor; resting on it gives it the row hover surface (`--bg-3`, `--radius-s`).
-  In a dense list - an Activity line, the record's Activity and Details, a Usage row, Knowledge's who-and-when lines - it keeps the list's own type and color (the dim mono a key has there), underlined, and turns `--accent` while it is rested on or focused, so a column of keys never outshouts the words.
+  In a dense list - an Activity line, the record's Activity and Details, a Usage row, Knowledge's who-and-when lines - it keeps the list's own type, underlined; its project part reads at full strength (`--fg-1`, weight 500) and its number keeps the list's color (the dim mono a key has there), and a part turns `--accent` while it is rested on or focused, so the project reads at a glance and a column of keys never outshouts the words.
 - **Lit by a rest elsewhere (INF-237).**
   While the same task rests anywhere else - its crewmate, its Tasks row or tile, another key - every key of that task takes the look its own rest gives it: the row hover surface in words, `--accent` in a dense list.
   No summary opens for it and nothing moves; it clears the instant that rest ends.

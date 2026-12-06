@@ -495,7 +495,7 @@ function seedNamedWork(userDataDir: string) {
   }
 }
 
-test("a task's record links every other task's key it shows, and its own stays text", async () => {
+test("a task's record links every other task's key it shows, and its own links only its project part", async () => {
   const userDataDir = scratchDir("infinitary-record-task-keys-");
   const work = seedNamedWork(userDataDir);
   const launched = await launchApp({ userDataDir, gpuBenchmarking: true });

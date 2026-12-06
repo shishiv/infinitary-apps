@@ -379,7 +379,7 @@ Usage works from the keyboard (`docs/keyboard.md`).
 Open Usage (`settings.usage`) opens Settings at Usage from anywhere with focus on the unit switch; Switch Usage units (`usage.unit`) switches the unit and opens Usage.
 Neither has a default key.
 In the tab the unit switch takes the arrows, Tab reaches Period, Work, Daily values and each model; Enter or Space on a model opens its details with focus on Close details, and Escape closes them and puts focus back on the model, leaving Settings open.
-Each recent task's key is a link to that task, a Tab stop of its own (FI3-1271; the design skill's core rule "Task keys"): resting on it or focusing it opens the task's summary, and a click or Enter leaves Settings and opens the task on the main view.
+Each recent task's key is a link to that task in two parts, each a Tab stop of its own (FI3-1271, #311; the design skill's core rule "Task keys"): resting on or focusing its number part opens the task's summary and its project part the project's, and a click or Enter leaves Settings and opens the task on the main view.
 Under the daily bars Tab reaches Cost per task's Projects and Kinds; Enter or Space opens one, Tab moves through All and each choice and Space ticks one, Tab past the last choice closes it, and Escape closes it and leaves focus on its row with Settings open.
 Its Values table, also a Tab stop, gives every day's median, middle half and task count, so nothing the line shows needs a pointer.
 Open Wrapped (`usage.wrapped`), with no default key, opens Usage's Wrapped view with focus on its Look; from the tab the Wrapped button at the end of the header, a Tab stop after Period and Work, does the same, and so does the top bar's December door, a Tab stop in the top bar, or a card's Open Wrapped.

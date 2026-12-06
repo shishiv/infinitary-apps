@@ -15,7 +15,7 @@ source:
   "#working-copies":
     "d41ec02a271c0d74"
   "#focus-on-one-project":
-    "31c967ddd6e8f88c"
+    "c161065f9c10dda8"
   "#how-changes-reach-your-project":
     "b97e98bc7c182292"
   "#settings-from-a-projects-files":
@@ -170,7 +170,7 @@ Pour voir où tourne le travail d’un projet sans vous concentrer dessus, point
 Tant que son résumé est ouvert, chaque équipier d’un autre projet garde un quart de sa lumière, sur chaque ordinateur, et personne ne bouge.
 Fermez le résumé et la lumière revient.
 
-Chaque clé de tâche sur une carte, la page d’une tâche ou dans les Réglages a une partie projet, comme `WEB` dans `WEB-12` : pointez-la pour voir les nombres et les dépôts de ce projet, et son équipage s’allume de la même façon.
+Chaque clé de tâche dans l’en-tête d’une carte, son titre et son fil, la page d’une tâche et les Réglages a une partie projet, comme `WEB` dans `WEB-12` : pointez-la pour voir les nombres et les dépôts de ce projet, et son équipage s’allume de la même façon.
 
 Appuyez sur le **×** à côté de la pastille (**Afficher tous les projets**), ou choisissez **Tous les projets** dans la rangée, pour tout revoir.
 Infinitary se souvient de votre focus quand vous le redémarrez.
