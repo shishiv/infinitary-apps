@@ -214,10 +214,11 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   // INF-5531 piece 2: the reads a card's page and a panel's page run, and the test home's live card.
   { parts: [...family("cards"), ...family("panels")], files: ["ios/Infinitary/CardRuntime/phoneReads.ts"] },
   { parts: ["cards-reads"], files: ["tests/helpers/phoneCardReads.ts"] },
-  // A card's sound strip: the cards-media part plays, pauses and leaves a clip.
-  { parts: ["cards-media"], files: ["ios/Infinitary/InfinitaryApp/CardSoundStrip.swift"] },
-  // INF-7850 part 2: a card's file rows and their Open, read, checks and copy, which the cards-files part opens.
-  { parts: ["cards-files"], files: [
+  // A card's sound strip: the cards-media part plays, pauses and leaves a clip, and task-files plays one from a record.
+  { parts: ["cards-media", "task-files"], files: ["ios/Infinitary/InfinitaryApp/CardSoundStrip.swift"] },
+  // INF-7850 part 2: a card's file rows and their Open, read, checks and copy, which the cards-files part opens and a
+  // task record's Files tab (task-files) lists.
+  { parts: ["cards-files", "task-files"], files: [
     "ios/Infinitary/InfinitaryApp/PhoneCardFileRows.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCardFiles.swift",
     "tests/helpers/phoneCardFiles.ts",
@@ -328,6 +329,12 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/PhoneMenuTapProbe.swift",
   ] },
   { parts: family("task"), files: ["tests/helpers/phoneTaskFixtures.ts"] },
+  // INF-9315 part files-place-phone: a task record's Files tab and the list it draws.
+  { parts: ["task-files"], files: [
+    "ios/Infinitary/InfinitaryApp/PhoneTaskFiles.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneTaskFilesList.swift",
+    "tests/helpers/phoneTaskFiles.ts",
+  ] },
   { parts: [...family("talk"), "tasks-rest", ...family("task")], files: [
     "ios/Infinitary/InfinitaryApp/PhoneTaskRecord.swift",
     "ios/Infinitary/InfinitaryApp/PhoneTasks.swift",

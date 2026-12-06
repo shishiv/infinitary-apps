@@ -82,6 +82,8 @@ export const PHONE_PARTS = [
   { name: "cards-merge", test: "testMergeCard", photos: false },
   // INF-7850 part 2: a card's files as rows with Open, read from the computer with progress and Cancel into the system viewer.
   { name: "cards-files", test: "testCardFiles", photos: false, devices: ["ipad"], why: "the iPad shows the system viewer and its share sheet in a layout of its own, the share sheet as a popover" },
+  // INF-9315 part files-place-phone: a task record's Files tab, what its cards hold gathered newest card first.
+  { name: "task-files", test: "testTaskFiles", photos: false, devices: ["ipad"], why: "the iPad opens a card's task record under Tasks beside the stage, so a group's link goes back to Home from there" },
   { name: "cards-form", test: "testCardForm", photos: false },
   { name: "cards-media", test: "testCardMediaAndBody", photos: false },
   // INF-1183: joining a home by its address, against the Mac's own sshd beside the test home.

@@ -5,6 +5,7 @@ import { cardReaderUnsafeData } from "@shared/i18n/messages.generated";
 import { type ProjectSetupRowOutcome, SETUP_CARD_WORDS } from "@shared/projectSetup";
 import type { RequiredAction } from "@shared/requiredActions";
 import { APPROVAL_CHOICES, approvalQuestion } from "./googleMcpStandIn";
+import { raiseTaskFiles } from "./phoneTaskFiles";
 
 /** Puts every card away, so a part's own card is the only one the phone shows. */
 export async function clearPhoneCards(core: Core): Promise<void> {
@@ -312,6 +313,7 @@ export const CREW_CARD_FIXTURES: Record<string, (core: Core) => Promise<unknown>
   "preview-question-card": (core) => raiseSurveyQuestions(core, true),
   "preview-settings-card": raiseSurveyPreviewSettings,
   "batch-setup-card": raiseBatchSetupCard,
+  "task-files-fixture": (core) => raiseTaskFiles(core, clearPhoneCards),
 };
 
 /** Answers the crew-card fixtures and the batch project-setup completion read for the phone home. */
