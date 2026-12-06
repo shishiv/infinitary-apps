@@ -71,7 +71,7 @@ const HOME_FORGES: ForgesView = {
   githubCli: false,
 };
 
-function makeDeviceSignIns(changes: string[], inReach = true) {
+function makeDeviceSignIns(changes: string[], inReach = true, reportsVersion = true) {
   const asked: Array<{ deviceId: string; channel: string; args: unknown[] }> = [];
   const events: DeviceSignInEvent[] = [];
   const signIns = new DeviceSignIns({
@@ -97,7 +97,9 @@ function makeDeviceSignIns(changes: string[], inReach = true) {
       },
       onWorkDevice: () => () => {},
       inReach: () => inReach,
-      version: () => ({ contract: PROTOCOL_VERSION, takesWork: true, changes }),
+      // Like the home's own reading, a computer with no connection up reports no version.
+      version: () =>
+        reportsVersion ? { contract: PROTOCOL_VERSION, takesWork: true, changes } : undefined,
     },
     emit: (channel, payload) => {
       if (channel === "inf:devices:sign-in") events.push(payload as DeviceSignInEvent);
@@ -545,6 +547,31 @@ describe("unified sign-in channels", () => {
     } finally {
       older.signIns.dispose();
       newer.signIns.dispose();
+    }
+  });
+
+  // Review of the approved work-computer plan, part 2: an out-of-reach computer's
+  // version is unknown, so a sign-in that needs a change there says it is out of reach.
+  it("says an out-of-reach computer is out of reach for a sign-in that needs a change there", async () => {
+    const offline = makeDeviceSignIns([], false, false);
+    try {
+      await expect(
+        offline.signIns.start(
+          "mini",
+          "google-antigravity",
+          "oauth",
+          "acct-mini-1",
+          undefined,
+          false,
+          true,
+        ),
+      ).rejects.toThrow("Mac mini is out of reach, so no sign-in started.");
+      await expect(
+        offline.signIns.start("mini", "github-copilot", "oauth", undefined, "acme.ghe.com"),
+      ).rejects.toThrow("Mac mini is out of reach, so no sign-in started.");
+      expect(offline.asked).toHaveLength(0);
+    } finally {
+      offline.signIns.dispose();
     }
   });
 

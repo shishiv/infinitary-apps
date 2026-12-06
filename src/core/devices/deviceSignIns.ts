@@ -293,6 +293,9 @@ export class DeviceSignIns {
       ...(accountId ? { accountId } : {}),
     });
     try {
+      // An out-of-reach computer reports no version, so reach is checked before any change it must list.
+      if (!this.options.work.inReach(deviceId))
+        throw new Error(`${words.who} is out of reach, so no sign-in started.`);
       if (
         enterpriseHost !== undefined &&
         !listsChange(this.options.work.version(deviceId)?.changes, SIGN_IN_ENTERPRISE_HOST)
@@ -302,8 +305,6 @@ export class DeviceSignIns {
         );
       if (another && !listsChange(this.options.work.version(deviceId)?.changes, SIGN_IN_ANOTHER))
         throw new Error(m.settingsDevicesSignInsAnotherUpdate({ here: words.who }));
-      if (!this.options.work.inReach(deviceId))
-        throw new Error(`${words.who} is out of reach, so no sign-in started.`);
       await this.options.work.ask(deviceId, "inf:sign-ins:start", [
         {
           signInId,
