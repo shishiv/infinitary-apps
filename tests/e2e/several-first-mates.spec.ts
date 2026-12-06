@@ -53,13 +53,29 @@ function posted(app: ElectronApplication) {
   );
 }
 
+/**
+ * Whether a notification names the first mate it is from: macOS draws it as
+ * the subtitle, and elsewhere the host leads the body with it
+ * (src/main/host/electronHost.ts).
+ */
+function isFrom(each: { subtitle?: string; body: string }, name: string): boolean {
+  return (
+    each.subtitle === name || (each.subtitle === undefined && each.body.split("\n")[0] === name)
+  );
+}
+
 /** Clicks the newest notification from the first mate named, as a click in Notification Center does. */
 function clickFrom(app: ElectronApplication, name: string) {
   return app.evaluate(
     (_electron, [key, from]) => {
       const all = (globalThis as Record<symbol, unknown>)[Symbol.for(key)] as StoodInNotification[];
+      // isFrom, inlined: this runs in the main process, where the spec's own functions do not reach.
       all
-        .filter((each) => each.subtitle === from)
+        .filter(
+          (each) =>
+            each.subtitle === from ||
+            (each.subtitle === undefined && each.body.split("\n")[0] === from),
+        )
         .at(-1)
         ?.click();
     },
@@ -154,12 +170,9 @@ test("keeps its own first mate beside another computer's, switches by the top li
       // MacBook Pro's first mate answers with a card while Mac mini's window shows its own.
       await say(pro.page, `${ANSWER_PROMPT_MARKER} is the harbour charted?`);
       await expect
-        .poll(
-          async () => (await posted(mini.app)).some((each) => each.subtitle === "MacBook Pro"),
-          {
-            timeout: 60_000,
-          },
-        )
+        .poll(async () => (await posted(mini.app)).some((each) => isFrom(each, "MacBook Pro")), {
+          timeout: 60_000,
+        })
         .toBe(true);
       await expect(shownCard(page, MOCK_ANSWER_TITLE)).toHaveCount(0);
       await clickFrom(mini.app, "MacBook Pro");
