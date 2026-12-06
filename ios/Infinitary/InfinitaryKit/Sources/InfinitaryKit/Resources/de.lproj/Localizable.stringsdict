@@ -2051,6 +2051,54 @@
       <string>%1$ld arbeiten</string>
     </dict>
   </dict>
+  <key>projectSummaryIdle</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld untätig</string>
+      <key>other</key>
+      <string>%1$ld untätig</string>
+    </dict>
+  </dict>
+  <key>projectSummaryWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld wartet auf dich</string>
+      <key>other</key>
+      <string>%1$ld warten auf dich</string>
+    </dict>
+  </dict>
+  <key>projectSummaryWorking</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld arbeitet</string>
+      <key>other</key>
+      <string>%1$ld arbeiten</string>
+    </dict>
+  </dict>
   <key>projectsContributionBuildLocally</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -3075,6 +3075,78 @@
       <string>%1$ld قيد العمل</string>
     </dict>
   </dict>
+  <key>projectSummaryIdle</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld خامل</string>
+      <key>one</key>
+      <string>%1$ld خامل</string>
+      <key>two</key>
+      <string>%1$ld خامل</string>
+      <key>few</key>
+      <string>%1$ld خامل</string>
+      <key>many</key>
+      <string>%1$ld خامل</string>
+      <key>other</key>
+      <string>%1$ld خامل</string>
+    </dict>
+  </dict>
+  <key>projectSummaryWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld ينتظرك</string>
+      <key>one</key>
+      <string>%1$ld ينتظرك</string>
+      <key>two</key>
+      <string>%1$ld ينتظرك</string>
+      <key>few</key>
+      <string>%1$ld ينتظرك</string>
+      <key>many</key>
+      <string>%1$ld ينتظرك</string>
+      <key>other</key>
+      <string>%1$ld ينتظرك</string>
+    </dict>
+  </dict>
+  <key>projectSummaryWorking</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld قيد العمل</string>
+      <key>one</key>
+      <string>%1$ld قيد العمل</string>
+      <key>two</key>
+      <string>%1$ld قيد العمل</string>
+      <key>few</key>
+      <string>%1$ld قيد العمل</string>
+      <key>many</key>
+      <string>%1$ld قيد العمل</string>
+      <key>other</key>
+      <string>%1$ld قيد العمل</string>
+    </dict>
+  </dict>
   <key>projectsContributionBuildLocally</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

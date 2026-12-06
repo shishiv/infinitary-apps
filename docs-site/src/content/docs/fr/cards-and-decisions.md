@@ -4,6 +4,8 @@ source:
     "9d7e569be61670c2"
   "#the-stack":
     "708592d99e378612"
+  "#which-project-a-card-is-about":
+    "587d2c1e2a572e05"
   "#the-list":
     "849a894a786ac0a8"
   "#notes-and-decisions":
@@ -52,6 +54,14 @@ Choisissez **Aller à une carte** dans la recherche de commandes pour afficher t
 
 Une tâche dont une carte vous attend est listée sous En attente de vous dans Tâches.
 Les touches de cette page sont les touches standard ; [Clavier](/fr/keyboard/) liste toutes les touches, pour chaque ensemble de touches que vous pouvez choisir.
+
+## De quel projet parle une carte {#which-project-a-card-is-about}
+
+Une carte sur une tâche commence sa ligne du haut par la clé de la tâche, comme `WEB-12`.
+Sa partie projet, `WEB`, est plus vive que son numéro : vous voyez d’un coup d’œil quel projet a envoyé une carte.
+Pointez la partie projet, ou rejoignez-la avec Tab, pour voir le nom du projet, combien de ses tâches vous attendent, travaillent ou sont inactives, et ses dépôts s’il en a plusieurs ; son équipage s’allume au milieu de la fenêtre.
+Pointez le numéro pour voir le résumé de la tâche.
+Un clic sur l’une ou l’autre partie, ou Entrée dessus, ouvre la tâche.
 
 ## La liste {#the-list}
 

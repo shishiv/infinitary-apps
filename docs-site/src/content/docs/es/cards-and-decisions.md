@@ -4,6 +4,8 @@ source:
     "9d7e569be61670c2"
   "#the-stack":
     "708592d99e378612"
+  "#which-project-a-card-is-about":
+    "587d2c1e2a572e05"
   "#the-list":
     "849a894a786ac0a8"
   "#notes-and-decisions":
@@ -52,6 +54,14 @@ Elige **Ir a una tarjeta** en la búsqueda de comandos para ver todas las tarjet
 
 Una tarea con una tarjeta que te espera aparece en Esperándote, en Tareas.
 Las teclas de esta página son las estándar; [Teclado](/es/keyboard/) enumera cada tecla, para cada conjunto de teclas que puedes elegir.
+
+## De qué proyecto es una tarjeta {#which-project-a-card-is-about}
+
+Una tarjeta sobre una tarea empieza su línea superior con la clave de la tarea, como `WEB-12`.
+Su parte de proyecto, `WEB`, es más brillante que su número, así que ves de un vistazo qué proyecto envió una tarjeta.
+Señala la parte de proyecto, o llega a ella con Tab, para ver el nombre del proyecto, cuántas de sus tareas te esperan, trabajan ahora o están inactivas, y sus repositorios cuando tiene más de uno; su tripulación se ilumina en el centro de la ventana.
+Señala el número para ver el resumen de la tarea.
+Hacer clic en cualquiera de las dos partes, o pulsar Enter sobre ella, abre la tarea.
 
 ## La lista {#the-list}
 

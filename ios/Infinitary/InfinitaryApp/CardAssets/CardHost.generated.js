@@ -73310,6 +73310,361 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This automation comes from a project's files, which this version of the app cannot show. Update the app to change it.`;
   }
+  function projectSummaryIdle(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} خامل`;
+          case "one":
+            return `${count} خامل`;
+          case "two":
+            return `${count} خامل`;
+          case "few":
+            return `${count} خامل`;
+          case "many":
+            return `${count} خامل`;
+          default:
+            return `${count} خامل`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} untätig`;
+          default:
+            return `${count} untätig`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} inactiva`;
+          case "many":
+            return `${count} inactivas`;
+          default:
+            return `${count} inactivas`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} inactive`;
+          case "many":
+            return `${count} inactives`;
+          default:
+            return `${count} inactives`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `待機中${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `대기 중 ${count}개`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} ociosa`;
+          case "many":
+            return `${count} ociosas`;
+          default:
+            return `${count} ociosas`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} đang nghỉ`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 个空闲`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 個閒置`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} îðļé ~~]`;
+          default:
+            return `[${count} îðļé ~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ idle‬`;
+          default:
+            return `${count}‮ idle‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} idle`;
+      default:
+        return `${count} idle`;
+    }
+  }
+  function projectSummaryQuiet() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء ينتظرك أو قيد العمل`;
+      case "de":
+        return `Nichts wartet auf dich oder arbeitet`;
+      case "es":
+        return `Nada te espera ni está trabajando`;
+      case "fr":
+        return `Rien ne vous attend et rien n'est en cours`;
+      case "ja":
+        return `あなたを待っているものも作業中のものもありません`;
+      case "ko":
+        return `나를 기다리거나 작업 중인 것이 없습니다`;
+      case "pt-BR":
+        return `Nada aguardando você ou trabalhando`;
+      case "vi":
+        return `Không có gì đang chờ bạn hay đang làm`;
+      case "zh-Hans":
+        return `没有在等你或正在工作的任务`;
+      case "zh-Hant":
+        return `沒有在等你或正在工作的任務`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ŵáîţîñĝ öñ ýöû öŕ ŵöŕķîñĝ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing waiting on you or working‬`;
+    }
+    return `Nothing waiting on you or working`;
+  }
+  function projectSummaryRepositories() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المستودعات`;
+      case "de":
+        return `Repositorys`;
+      case "es":
+        return `Repositorios`;
+      case "fr":
+        return `Dépôts`;
+      case "ja":
+        return `リポジトリ`;
+      case "ko":
+        return `저장소`;
+      case "pt-BR":
+        return `Repositórios`;
+      case "vi":
+        return `Kho lưu trữ`;
+      case "zh-Hans":
+        return `仓库`;
+      case "zh-Hant":
+        return `存放庫`;
+      case "en-XA":
+        return `[Ŕéþöšîţöŕîéš ~~~~]`;
+      case "ar-XB":
+        return `‮Repositories‬`;
+    }
+    return `Repositories`;
+  }
+  function projectSummaryWaiting(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} ينتظرك`;
+          case "one":
+            return `${count} ينتظرك`;
+          case "two":
+            return `${count} ينتظرك`;
+          case "few":
+            return `${count} ينتظرك`;
+          case "many":
+            return `${count} ينتظرك`;
+          default:
+            return `${count} ينتظرك`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} wartet auf dich`;
+          default:
+            return `${count} warten auf dich`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} te espera`;
+          case "many":
+            return `${count} te esperan`;
+          default:
+            return `${count} te esperan`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} vous attend`;
+          case "many":
+            return `${count} vous attendent`;
+          default:
+            return `${count} vous attendent`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `あなたを待っているもの${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `나를 기다리는 작업 ${count}개`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} aguardando você`;
+          case "many":
+            return `${count} aguardando você`;
+          default:
+            return `${count} aguardando você`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} đang chờ bạn`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 个在等你`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 個在等你`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ŵáîţîñĝ öñ ýöû ~~~~~]`;
+          default:
+            return `[${count} ŵáîţîñĝ öñ ýöû ~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ waiting on you‬`;
+          default:
+            return `${count}‮ waiting on you‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} waiting on you`;
+      default:
+        return `${count} waiting on you`;
+    }
+  }
+  function projectSummaryWorking(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} قيد العمل`;
+          case "one":
+            return `${count} قيد العمل`;
+          case "two":
+            return `${count} قيد العمل`;
+          case "few":
+            return `${count} قيد العمل`;
+          case "many":
+            return `${count} قيد العمل`;
+          default:
+            return `${count} قيد العمل`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} arbeitet`;
+          default:
+            return `${count} arbeiten`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} trabajando`;
+          case "many":
+            return `${count} trabajando`;
+          default:
+            return `${count} trabajando`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} en cours`;
+          case "many":
+            return `${count} en cours`;
+          default:
+            return `${count} en cours`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `作業中${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `작업 중 ${count}개`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} trabalhando`;
+          case "many":
+            return `${count} trabalhando`;
+          default:
+            return `${count} trabalhando`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} đang làm`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 个正在工作`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 個正在工作`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ŵöŕķîñĝ ~~~]`;
+          default:
+            return `[${count} ŵöŕķîñĝ ~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ working‬`;
+          default:
+            return `${count}‮ working‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} working`;
+      default:
+        return `${count} working`;
+    }
+  }
   function projectsContributionBuildLocally(input2) {
     const count = formatNumber(input2.count);
     const project = input2.project;
@@ -165364,6 +165719,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     projectFilesSetup,
     projectFilesSource,
     projectFilesUpdateApp,
+    projectSummaryIdle,
+    projectSummaryQuiet,
+    projectSummaryRepositories,
+    projectSummaryWaiting,
+    projectSummaryWorking,
     projectsContributionBuildLocally,
     projectsHost,
     projectsMoveAfterNew,
@@ -170344,6 +170704,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "projectFilesSetup": ["json", "md"],
     "projectFilesSource": ["commit", "file"],
     "projectFilesUpdateApp": [],
+    "projectSummaryIdle": ["count"],
+    "projectSummaryQuiet": [],
+    "projectSummaryRepositories": [],
+    "projectSummaryWaiting": ["count"],
+    "projectSummaryWorking": ["count"],
     "projectsContributionBuildLocally": ["count", "project"],
     "projectsHost": [],
     "projectsMoveAfterNew": ["key"],

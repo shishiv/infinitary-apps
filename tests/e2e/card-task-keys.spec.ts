@@ -19,6 +19,7 @@ import {
   nowRow,
   openGroup,
   POINT_SUMMARY,
+  projectSummary,
   recordAttention,
   recordCard,
   recordFact,
@@ -32,6 +33,7 @@ import {
   showRecordTab,
   taskFact,
   taskKeyLinks,
+  taskKeyPart,
 } from "./rails";
 import { cardSurface, clickInBody, showCard, shownCard, shownEntry, stageAtRest } from "./stack";
 import { seedUsageLedger, usageTab } from "./usage";
@@ -426,6 +428,9 @@ const namedCardTitle = (format: string, audit: string) =>
  * report names the work it continues as, and a card of the audit task's
  * with a thread naming the others. Nothing is started.
  */
+/** A key's project part as the window draws it: `INF` of `INF-9854`. */
+const projectPartOf = (key: string) => key.slice(0, key.indexOf("-"));
+
 function seedNamedWork(userDataDir: string) {
   const db = openDatabase(userDataDir);
   try {
@@ -537,9 +542,10 @@ test("a task's record links every other task's key it shows, and its own stays t
       await expect(taskKeyLinks(recordFact(page, "parent"))).toHaveText([work.parent.key]);
       await expect(taskKeyLinks(recordFact(page, "blocked-by"))).toHaveText([work.format.key]);
       await expect(taskKeyLinks(recordFact(page, "blocks"))).toHaveText([work.summary.key]);
-      await expect(taskKeyLinks(recordCard(page)).filter({ hasText: work.ledger.key })).toHaveCount(
-        0,
-      );
+      // Its own key is drawn once, in its head, where only its project part links (#311).
+      const own = taskKeyLinks(recordCard(page)).filter({ hasText: work.ledger.key });
+      await expect(own).toHaveCount(1);
+      await expect(own.getByRole("link")).toHaveText([projectPartOf(work.ledger.key)]);
       await recordCard(page).screenshot({ path: test.info().outputPath("record-key-links.png") });
       await showRecordTab(page, "activity");
       // Another task's line ends in that task's key, and the report's words name the work it continues as.
@@ -559,7 +565,7 @@ test("a task's record links every other task's key it shows, and its own stays t
 
     await test.step("Enter on the key it holds up opens that task's record", async () => {
       // By keys, as the record's rows are read: the key is a Tab stop.
-      await pressKey(taskKeyLinks(recordFact(page, "blocks")), "Enter");
+      await pressKey(taskKeyPart(taskKeyLinks(recordFact(page, "blocks")), "number"), "Enter");
       await expect(recordCard(page)).toHaveAttribute("data-task-record", work.summary.id);
     });
   } finally {
@@ -645,16 +651,86 @@ test("the key in a card's head opens its task's record, and Hide returns to the 
       await cardSurface(page).screenshot({ path: test.info().outputPath("card-head-key.png") });
     });
 
-    await test.step("resting on it opens the task's summary beside the card", async () => {
-      await restOnTaskKey(page, headKey);
+    // #311, the captain's "split the task key to two parts. the project key
+    // part hover previews the project, and the number part hover previews the
+    // task", with the answers "Stronger project part" and "Open the task's
+    // record, as a click on the whole key does now".
+    const projectPart = taskKeyPart(headKey, "project");
+    const numberPart = taskKeyPart(headKey, "number");
+
+    await test.step("the key is two links: its project part at full strength, its number dim", async () => {
+      await expect(projectPart).toHaveText(projectPartOf(work.audit.key));
+      await expect(numberPart).toHaveText(
+        work.audit.key.slice(projectPartOf(work.audit.key).length),
+      );
+      const [project, number] = await Promise.all([
+        projectPart.evaluate((part) => getComputedStyle(part).fontWeight),
+        numberPart.evaluate((part) => getComputedStyle(part).fontWeight),
+      ]);
+      expect([project, number]).toEqual(["500", "400"]);
+    });
+
+    await test.step("resting on its number part opens the task's summary beside the card", async () => {
+      await restOnTaskKey(page, numberPart);
       await expect(keySummary(page)).toHaveAttribute("data-key-summary", work.audit.id);
+      await expect(projectSummary(page)).toHaveCount(0);
       const off = { x: 4, y: 400 };
       await slidePointer(page, off, off, 1);
       await expect(keySummary(page)).toHaveCount(0);
     });
 
-    await test.step("Enter on it opens the record in front of the card, and Hide comes back to the card", async () => {
-      await pressKey(headKey, "Enter");
+    await test.step("resting on its project part opens the project's summary and lights the project", async () => {
+      await restOnTaskKey(page, projectPart);
+      await expect(projectSummary(page)).toHaveAttribute(
+        "data-project-summary",
+        work.audit.projectId,
+      );
+      await expect(projectSummary(page).locator("[data-project-summary-key]")).toHaveText(
+        projectPartOf(work.audit.key),
+      );
+      await expect(keySummary(page)).toHaveCount(0);
+      // The rest lights its project everywhere, as a project pill's rest does.
+      await expect(projectPart).toHaveAttribute("data-task-key-lit", "");
+      const off = { x: 4, y: 400 };
+      await slidePointer(page, off, off, 1);
+      await expect(projectSummary(page)).toHaveCount(0);
+      await expect(projectPart).not.toHaveAttribute("data-task-key-lit", "");
+    });
+
+    await test.step("by keys each part is a Tab stop whose focus opens its own summary, and Esc closes it", async () => {
+      await pressKey(projectPart, "Tab");
+      await expect(numberPart).toBeFocused();
+      await expect(keySummary(page)).toHaveAttribute("data-key-summary", work.audit.id);
+      await page.keyboard.press("Shift+Tab");
+      await expect(projectPart).toBeFocused();
+      await expect(projectSummary(page)).toHaveAttribute(
+        "data-project-summary",
+        work.audit.projectId,
+      );
+      await page.keyboard.press("Escape");
+      await expect(projectSummary(page)).toHaveCount(0);
+      await expect(shownCard(page, title)).toBeVisible();
+    });
+
+    await test.step("Enter on its project part opens the record, as the whole key did", async () => {
+      await pressKey(projectPart, "Enter");
+      await expect(recordCard(page)).toHaveAttribute("data-task-record", work.audit.id);
+      await expectRecordBody(page);
+      await hideRecord(page).click();
+      await expect(recordCard(page)).toHaveCount(0);
+      await expect(shownCard(page, title)).toBeVisible();
+    });
+
+    await test.step("a click on its project part opens the record too", async () => {
+      await projectPart.click();
+      await expect(recordCard(page)).toHaveAttribute("data-task-record", work.audit.id);
+      await expect(projectSummary(page)).toHaveCount(0);
+      await hideRecord(page).click();
+      await expect(shownCard(page, title)).toBeVisible();
+    });
+
+    await test.step("Enter on its number part opens the record in front of the card, and Hide comes back to the card", async () => {
+      await pressKey(numberPart, "Enter");
       await expect(recordCard(page)).toHaveAttribute("data-task-record", work.audit.id);
       await expectRecordBody(page);
       await expect(keySummary(page)).toHaveCount(0);

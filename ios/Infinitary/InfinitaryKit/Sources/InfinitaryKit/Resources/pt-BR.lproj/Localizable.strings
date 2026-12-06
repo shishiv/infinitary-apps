@@ -3232,6 +3232,8 @@
 "projectFilesSetup" = "Esta automação vem dos arquivos do repositório. Para alterar o nome, os horários ou o prompt, altere %1$@ e %2$@ no branch padrão.";
 "projectFilesSource" = "De %2$@ no commit %1$@";
 "projectFilesUpdateApp" = "Esta automação vem dos arquivos de um projeto, que esta versão do app não consegue mostrar. Atualize o app para alterá-la.";
+"projectSummaryQuiet" = "Nada aguardando você ou trabalhando";
+"projectSummaryRepositories" = "Repositórios";
 "projectsHost" = "o host do projeto";
 "projectsMoveAfterNew" = "Um projeto próprio (%1$@)";
 "projectsMoveAfterRevive" = "Seu próprio projeto de novo (%1$@)";

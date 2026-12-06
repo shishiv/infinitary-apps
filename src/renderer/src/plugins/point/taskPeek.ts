@@ -47,8 +47,24 @@ export function panelPeekBox(peek: PanelPeek): Box {
  */
 export type AnchorPeek = { taskId: string; key: Box; card: Box; anchor: HTMLElement };
 
+/**
+ * A task key's project part the window draws (#311): the project's summary
+ * opens beside it, as a key's task summary does, and names no task.
+ */
+export type ProjectPeek = {
+  taskId: null;
+  projectId: string;
+  key: Box;
+  card: Box;
+  anchor: HTMLElement;
+};
+
 /** What the summary beside a key or a panel's task reads: one at a time, or none. */
-export type TaskPeek = KeyPeek | PanelPeek | AnchorPeek | null;
+export type TaskPeek = KeyPeek | PanelPeek | AnchorPeek | ProjectPeek | null;
+
+/** The project a peek rests on, when it is a key's project part. */
+export const projectOfPeek = (peek: TaskPeek): string | null =>
+  peek && "projectId" in peek ? peek.projectId : null;
 
 /**
  * The task the pointer rests on: a task key in a card body, written by that
@@ -68,6 +84,7 @@ const sameBox = (a: Box, b: Box) =>
 const same = (a: TaskPeek, b: TaskPeek): boolean => {
   if (a === b) return true;
   if (a === null || b === null || a.taskId !== b.taskId) return false;
+  if (projectOfPeek(a) !== projectOfPeek(b)) return false;
   if ("page" in a) {
     return (
       "page" in b &&

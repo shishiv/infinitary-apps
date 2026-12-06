@@ -4,6 +4,8 @@ source:
     "9d7e569be61670c2"
   "#the-stack":
     "708592d99e378612"
+  "#which-project-a-card-is-about":
+    "587d2c1e2a572e05"
   "#the-list":
     "849a894a786ac0a8"
   "#notes-and-decisions":
@@ -52,6 +54,14 @@ Wähle in der Befehlssuche **Zu einer Karte wechseln**, um alle offenen Karten o
 
 Eine Aufgabe mit einer Karte, die auf dich wartet, steht in „Aufgaben“ unter „Wartet auf dich“.
 Die Tasten auf dieser Seite sind die Standardtasten; [Tastatur](/de/keyboard/) listet jede Taste auf, für jeden Tastensatz, den du wählen kannst.
+
+## Zu welchem Projekt eine Karte gehört {#which-project-a-card-is-about}
+
+Eine Karte zu einer Aufgabe beginnt ihre oberste Zeile mit dem Schlüssel der Aufgabe, etwa `WEB-12`.
+Sein Projektteil, `WEB`, ist heller als seine Nummer, damit du auf einen Blick siehst, welches Projekt eine Karte geschickt hat.
+Zeig auf den Projektteil oder geh mit Tab zu ihm, um den Namen des Projekts zu sehen, wie viele seiner Aufgaben auf dich warten, gerade arbeiten oder untätig sind, und seine Repositorys, wenn es mehr als eins hat; seine Crewmitglieder leuchten in der Mitte des Fensters auf.
+Zeig auf die Nummer, um die Zusammenfassung der Aufgabe zu sehen.
+Ein Klick auf einen der beiden Teile oder Enter darauf öffnet die Aufgabe.
 
 ## Die Liste {#the-list}
 

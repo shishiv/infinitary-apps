@@ -48,5 +48,19 @@
   "projectFilesSettingsWaitingLabel": "設定ファイルの変更が保留中",
   "projectFilesSetup": "この自動化はリポジトリのファイルから来ています。名前、時刻、プロンプトを変更するには、デフォルトブランチの {json} と {md} を変更してください。",
   "projectFilesSource": "{file}（コミット {commit}）から",
-  "projectFilesUpdateApp": "この自動化はプロジェクトのファイルから来ていて、このバージョンのアプリでは表示できません。変更するにはアプリをアップデートしてください。"
+  "projectFilesUpdateApp": "この自動化はプロジェクトのファイルから来ていて、このバージョンのアプリでは表示できません。変更するにはアプリをアップデートしてください。",
+  "projectSummaryIdle": {
+    "plural": "count",
+    "other": "待機中{count}件"
+  },
+  "projectSummaryQuiet": "あなたを待っているものも作業中のものもありません",
+  "projectSummaryRepositories": "リポジトリ",
+  "projectSummaryWaiting": {
+    "plural": "count",
+    "other": "あなたを待っているもの{count}件"
+  },
+  "projectSummaryWorking": {
+    "plural": "count",
+    "other": "作業中{count}件"
+  }
 }

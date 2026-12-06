@@ -48,5 +48,19 @@
   "projectFilesSettingsWaitingLabel": "設定檔案的變更待套用",
   "projectFilesSetup": "此自動化來自儲存庫的檔案。若要變更它的名稱、時間或提示詞，請在預設分支上修改 {json} 和 {md}。",
   "projectFilesSource": "來自 {file}，提交 {commit}",
-  "projectFilesUpdateApp": "此自動化來自專案的檔案，這個版本的 App 無法顯示。請更新 App 後再變更它。"
+  "projectFilesUpdateApp": "此自動化來自專案的檔案，這個版本的 App 無法顯示。請更新 App 後再變更它。",
+  "projectSummaryIdle": {
+    "plural": "count",
+    "other": "{count} 個閒置"
+  },
+  "projectSummaryQuiet": "沒有在等你或正在工作的任務",
+  "projectSummaryRepositories": "存放庫",
+  "projectSummaryWaiting": {
+    "plural": "count",
+    "other": "{count} 個在等你"
+  },
+  "projectSummaryWorking": {
+    "plural": "count",
+    "other": "{count} 個正在工作"
+  }
 }

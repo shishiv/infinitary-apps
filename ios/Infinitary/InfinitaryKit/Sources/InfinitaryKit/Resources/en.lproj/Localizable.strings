@@ -3232,6 +3232,8 @@
 "projectFilesSetup" = "This automation comes from the repository's files. To change its name, times or prompt, change %1$@ and %2$@ on the default branch.";
 "projectFilesSource" = "From %2$@ at %1$@";
 "projectFilesUpdateApp" = "This automation comes from a project's files, which this version of the app cannot show. Update the app to change it.";
+"projectSummaryQuiet" = "Nothing waiting on you or working";
+"projectSummaryRepositories" = "Repositories";
 "projectsHost" = "the project's host";
 "projectsMoveAfterNew" = "A project of its own (%1$@)";
 "projectsMoveAfterRevive" = "Its own project again (%1$@)";

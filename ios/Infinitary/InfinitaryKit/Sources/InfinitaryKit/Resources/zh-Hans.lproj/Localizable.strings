@@ -3232,6 +3232,8 @@
 "projectFilesSetup" = "此自动化来自仓库的文件。要更改其名称、时间或提示词，请在默认分支上修改 %1$@ 和 %2$@。";
 "projectFilesSource" = "来自 %2$@，提交 %1$@";
 "projectFilesUpdateApp" = "此自动化来自项目的文件，此版本的应用无法显示。请更新应用后再更改它。";
+"projectSummaryQuiet" = "没有在等你或正在工作的任务";
+"projectSummaryRepositories" = "仓库";
 "projectsHost" = "项目的托管平台";
 "projectsMoveAfterNew" = "单独的项目（%1$@）";
 "projectsMoveAfterRevive" = "重新成为单独的项目（%1$@）";

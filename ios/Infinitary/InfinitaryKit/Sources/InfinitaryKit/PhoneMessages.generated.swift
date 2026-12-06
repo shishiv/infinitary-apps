@@ -3365,6 +3365,11 @@ public enum PhoneMessages {
     public static func `projectFilesSetup`(`json`: String, `md`: String) -> String { PhoneWords.format("projectFilesSetup", [`json`, `md`]) }
     public static func `projectFilesSource`(`commit`: String, `file`: String) -> String { PhoneWords.format("projectFilesSource", [`commit`, `file`]) }
     public static func `projectFilesUpdateApp`() -> String { PhoneWords.format("projectFilesUpdateApp", []) }
+    public static func `projectSummaryIdle`(`count`: Int) -> String { PhoneWords.format("projectSummaryIdle", [`count`]) }
+    public static func `projectSummaryQuiet`() -> String { PhoneWords.format("projectSummaryQuiet", []) }
+    public static func `projectSummaryRepositories`() -> String { PhoneWords.format("projectSummaryRepositories", []) }
+    public static func `projectSummaryWaiting`(`count`: Int) -> String { PhoneWords.format("projectSummaryWaiting", [`count`]) }
+    public static func `projectSummaryWorking`(`count`: Int) -> String { PhoneWords.format("projectSummaryWorking", [`count`]) }
     public static func `projectsContributionBuildLocally`(`count`: Int, `project`: String) -> String { PhoneWords.format("projectsContributionBuildLocally", [`count`, `project`]) }
     public static func `projectsHost`() -> String { PhoneWords.format("projectsHost", []) }
     public static func `projectsMoveAfterNew`(`key`: String) -> String { PhoneWords.format("projectsMoveAfterNew", [`key`]) }
@@ -9582,6 +9587,11 @@ extension PhoneWords {
         "projectFilesSetup": ["json", "md"],
         "projectFilesSource": ["commit", "file"],
         "projectFilesUpdateApp": [],
+        "projectSummaryIdle": ["count"],
+        "projectSummaryQuiet": [],
+        "projectSummaryRepositories": [],
+        "projectSummaryWaiting": ["count"],
+        "projectSummaryWorking": ["count"],
         "projectsContributionBuildLocally": ["count", "project"],
         "projectsHost": [],
         "projectsMoveAfterNew": ["key"],
@@ -12565,6 +12575,9 @@ extension PhoneWords {
         "phoneTaskFactsWaitingOnTasks": "count",
         "phoneWidgetMore": "count",
         "phoneWidgetWorking": "count",
+        "projectSummaryIdle": "count",
+        "projectSummaryWaiting": "count",
+        "projectSummaryWorking": "count",
         "projectsContributionBuildLocally": "count",
         "projectsMoveAsks": "count",
         "projectsMoveAutomations": "count",

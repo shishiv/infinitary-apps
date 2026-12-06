@@ -48,5 +48,19 @@
   "projectFilesSettingsWaitingLabel": "설정 파일 변경 대기 중",
   "projectFilesSetup": "이 자동화는 저장소의 파일에서 와요. 이름, 시간, 프롬프트를 바꾸려면 기본 브랜치에서 {json} 및 {md}을(를) 바꾸세요.",
   "projectFilesSource": "{file}, 커밋 {commit}에서",
-  "projectFilesUpdateApp": "이 자동화는 프로젝트 파일에서 오는데, 이 버전의 앱에서는 보여 줄 수 없어요. 바꾸려면 앱을 업데이트하세요."
+  "projectFilesUpdateApp": "이 자동화는 프로젝트 파일에서 오는데, 이 버전의 앱에서는 보여 줄 수 없어요. 바꾸려면 앱을 업데이트하세요.",
+  "projectSummaryIdle": {
+    "plural": "count",
+    "other": "대기 중 {count}개"
+  },
+  "projectSummaryQuiet": "나를 기다리거나 작업 중인 것이 없습니다",
+  "projectSummaryRepositories": "저장소",
+  "projectSummaryWaiting": {
+    "plural": "count",
+    "other": "나를 기다리는 작업 {count}개"
+  },
+  "projectSummaryWorking": {
+    "plural": "count",
+    "other": "작업 중 {count}개"
+  }
 }

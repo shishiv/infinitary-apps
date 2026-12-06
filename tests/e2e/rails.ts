@@ -360,6 +360,9 @@ async function keyReachable(key: Locator): Promise<void> {
  * own.
  */
 export async function restOnTaskKey(page: Page, key: Locator): Promise<void> {
+  // A key the window draws is two links (#311): its task's summary is its number part's.
+  const number = key.locator(TASK_KEY_NUMBER);
+  if ((await number.count()) > 0) key = number;
   await keyIntoView(key);
   await keyReachable(key);
   await atRest(page, key);
@@ -456,6 +459,22 @@ export function linkedTaskKeys(scope: FrameLocator | Locator): Locator {
  */
 export function taskKeyLinks(scope: Page | FrameLocator | Locator): Locator {
   return scope.locator("[data-task-key]");
+}
+
+const TASK_KEY_NUMBER = '[data-task-key-part="number"]';
+
+/**
+ * One part of a task key the window drew as two links (#311): its project
+ * part, whose rest opens the project's summary, or its number part, whose
+ * rest opens the task's. Each is a Tab stop of its own.
+ */
+export function taskKeyPart(key: Locator, part: "project" | "number"): Locator {
+  return key.locator(`[data-task-key-part="${part}"]`);
+}
+
+/** The project summary a key's project part opens, in the window-wide layer. */
+export function projectSummary(page: Page): Locator {
+  return page.locator("[data-project-summary]");
 }
 
 /** The group the row actually paints in, independent of its displayed words. */

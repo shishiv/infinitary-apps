@@ -3232,6 +3232,8 @@
 "projectFilesSetup" = "この自動化はリポジトリのファイルから来ています。名前、時刻、プロンプトを変更するには、デフォルトブランチの %1$@ と %2$@ を変更してください。";
 "projectFilesSource" = "%2$@（コミット %1$@）から";
 "projectFilesUpdateApp" = "この自動化はプロジェクトのファイルから来ていて、このバージョンのアプリでは表示できません。変更するにはアプリをアップデートしてください。";
+"projectSummaryQuiet" = "あなたを待っているものも作業中のものもありません";
+"projectSummaryRepositories" = "リポジトリ";
 "projectsHost" = "プロジェクトのホスト";
 "projectsMoveAfterNew" = "単独のプロジェクト（%1$@）";
 "projectsMoveAfterRevive" = "再び単独のプロジェクト（%1$@）";

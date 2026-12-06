@@ -48,5 +48,34 @@
   "projectFilesSettingsWaitingLabel": "تغيير في ملف الإعدادات بانتظار التطبيق",
   "projectFilesSetup": "تأتي هذه الأتمتة من ملفات المستودع. لتغيير اسمها أو أوقاتها أو موجّهها، غيّر {json} و{md} في الفرع الافتراضي.",
   "projectFilesSource": "من {file} عند الإيداع {commit}",
-  "projectFilesUpdateApp": "تأتي هذه الأتمتة من ملفات مشروع لا يستطيع هذا الإصدار من التطبيق عرضها. حدّث التطبيق لتغييرها."
+  "projectFilesUpdateApp": "تأتي هذه الأتمتة من ملفات مشروع لا يستطيع هذا الإصدار من التطبيق عرضها. حدّث التطبيق لتغييرها.",
+  "projectSummaryIdle": {
+    "plural": "count",
+    "zero": "{count} خامل",
+    "one": "{count} خامل",
+    "two": "{count} خامل",
+    "few": "{count} خامل",
+    "many": "{count} خامل",
+    "other": "{count} خامل"
+  },
+  "projectSummaryQuiet": "لا شيء ينتظرك أو قيد العمل",
+  "projectSummaryRepositories": "المستودعات",
+  "projectSummaryWaiting": {
+    "plural": "count",
+    "zero": "{count} ينتظرك",
+    "one": "{count} ينتظرك",
+    "two": "{count} ينتظرك",
+    "few": "{count} ينتظرك",
+    "many": "{count} ينتظرك",
+    "other": "{count} ينتظرك"
+  },
+  "projectSummaryWorking": {
+    "plural": "count",
+    "zero": "{count} قيد العمل",
+    "one": "{count} قيد العمل",
+    "two": "{count} قيد العمل",
+    "few": "{count} قيد العمل",
+    "many": "{count} قيد العمل",
+    "other": "{count} قيد العمل"
+  }
 }

@@ -10,6 +10,7 @@ import { Badge, type BadgeTone } from "../../design/core/Badge";
 import { IconButton } from "../../design/core/IconButton";
 import { useRestLabel } from "../../design/core/restLabel";
 import { StatusDot } from "../../design/core/StatusDot";
+import { TaskKeyText } from "../../design/panel/TaskKey";
 import type { CommandKeys } from "../keyHints";
 import { isHeldEntry, pagedIndex, type StackEntry } from "../stack";
 import "./cardList.css";
@@ -478,7 +479,7 @@ function ListRow({
           color: "var(--fg-3)",
         }}
       >
-        {facts.key}
+        <TaskKeyText>{facts.key}</TaskKeyText>
       </span>
       <span style={{ ...ellipsis, fontSize: "var(--text-sm)" }}>
         <span
@@ -603,7 +604,7 @@ function AsideRow({
           color: "var(--fg-3)",
         }}
       >
-        {row.key}
+        <TaskKeyText>{row.key}</TaskKeyText>
       </span>
       <span style={{ ...ellipsis, fontSize: "var(--text-sm)", color: "var(--fg-2)" }}>
         {row.title}

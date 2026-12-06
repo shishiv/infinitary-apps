@@ -3232,6 +3232,8 @@
 "projectFilesSetup" = "Diese Automatisierung stammt aus den Dateien des Repositorys. Um Namen, Zeiten oder Prompt zu ändern, ändere %1$@ und %2$@ auf dem Standardbranch.";
 "projectFilesSource" = "Aus %2$@ bei %1$@";
 "projectFilesUpdateApp" = "Diese Automatisierung stammt aus den Dateien eines Projekts, die diese Version der App nicht anzeigen kann. Aktualisiere die App, um sie zu ändern.";
+"projectSummaryQuiet" = "Nichts wartet auf dich oder arbeitet";
+"projectSummaryRepositories" = "Repositorys";
 "projectsHost" = "der Host des Projekts";
 "projectsMoveAfterNew" = "Ein eigenes Projekt (%1$@)";
 "projectsMoveAfterRevive" = "Wieder ein eigenes Projekt (%1$@)";

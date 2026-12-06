@@ -817,7 +817,9 @@ A key gesture is navigation, never an action: it runs no effect, so it works on 
 The card's own task has one door on the card: its key leads the head's meta line (INF-358; the captain's "on all the decision cards we should figure out how we give the user a way to go to the task from there", and "let's make sure the task key is added to all decision cards about a task, so it's not inconsistent").
 `useCardTask` (`src/renderer/src/cards/cardTask.ts`) reads which task a card is about from the board the window holds: the card's `taskId`, which every crewmate card and every host card about a task carries; a card about no task draws none.
 The first mate's own card (`firstmateOwnCard` in `src/shared/cards.ts`: written by the first mate, its head first mate) draws no key in its head, even a decision whose buttons act on a task, and names its tasks in its words, where each key links (INF-2714).
-`CardTaskKey` draws it in the quiet look: resting opens the task's summary, and the captain's click or Enter opens the task's record in front of the card (`openRecord` with `from`), never `openTask`, which would only bring the same card forward.
+`CardTaskKey` draws it in the quiet look and in two parts (#311; the design skill's core rule "Task keys", "Two parts"): the project part at full strength, whose rest opens the project's summary (`ProjectSummary`, `src/renderer/src/plugins/point/`), and the dim number part, whose rest opens the task's, so a card's project reads at a glance when several projects send cards.
+The captain's click or Enter on either part opens the task's record in front of the card (`openRecord` with `from`), never `openTask`, which would only bring the same card forward.
+Every key the window draws (`TaskKeyLink`) splits the same way; a card body's keys and a panel's keys stay one link each.
 Hide or Esc on that record, or on the task's other tabs opened from the card, returns to the card while it is still shown (`docs/task-card-tabs.md`, "From a card").
 
 ### Knowledge references

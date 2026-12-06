@@ -143,6 +143,8 @@ To see where one project's work runs without focusing, point at a crewmate in th
 While its summary is open, every crewmate of another project dims to a quarter of its light, on every computer, and nobody moves.
 Close the summary and the light goes back.
 
+Every task key on a card, a task's page or in Settings has a project part, such as `WEB` in `WEB-12`: point at it to see that project's counts and repositories, and its crewmates light up the same way.
+
 Press the **×** beside the pill (**Show all projects**), or pick **All projects** in the row, to see everything again.
 Infinitary remembers your focus when you restart it.
 

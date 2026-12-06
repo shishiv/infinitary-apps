@@ -48,5 +48,22 @@
   "projectFilesSettingsWaitingLabel": "Änderung der Einstellungsdatei wartet",
   "projectFilesSetup": "Diese Automatisierung stammt aus den Dateien des Repositorys. Um Namen, Zeiten oder Prompt zu ändern, ändere {json} und {md} auf dem Standardbranch.",
   "projectFilesSource": "Aus {file} bei {commit}",
-  "projectFilesUpdateApp": "Diese Automatisierung stammt aus den Dateien eines Projekts, die diese Version der App nicht anzeigen kann. Aktualisiere die App, um sie zu ändern."
+  "projectFilesUpdateApp": "Diese Automatisierung stammt aus den Dateien eines Projekts, die diese Version der App nicht anzeigen kann. Aktualisiere die App, um sie zu ändern.",
+  "projectSummaryIdle": {
+    "plural": "count",
+    "one": "{count} untätig",
+    "other": "{count} untätig"
+  },
+  "projectSummaryQuiet": "Nichts wartet auf dich oder arbeitet",
+  "projectSummaryRepositories": "Repositorys",
+  "projectSummaryWaiting": {
+    "plural": "count",
+    "one": "{count} wartet auf dich",
+    "other": "{count} warten auf dich"
+  },
+  "projectSummaryWorking": {
+    "plural": "count",
+    "one": "{count} arbeitet",
+    "other": "{count} arbeiten"
+  }
 }

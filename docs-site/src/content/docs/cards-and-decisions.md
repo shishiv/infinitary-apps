@@ -22,6 +22,14 @@ Choose **Go to a card** in command search to list all open cards without typing 
 A task with a card waiting for you is listed under Waiting on you in Tasks.
 The keys on this page are the standard ones; [Keyboard](/keyboard/) lists every key, for each set of keys you can choose.
 
+## Which project a card is about
+
+A card about a task leads its top line with the task's key, such as `WEB-12`.
+Its project part, `WEB`, is brighter than its number, so you can tell which project sent a card at a glance.
+Point at the project part, or move to it with Tab, to see the project's name, how many of its tasks wait on you, work now or sit idle, and its repositories when it has more than one; its crewmates light up in the middle of the window.
+Point at the number to see the task's summary.
+Clicking either part, or pressing Enter on it, opens the task.
+
 ## The list
 
 To see every waiting card at once, press **List** to the left of the card numbers, or ⇧⌘U (Ctrl+Shift+U on Linux and Windows).

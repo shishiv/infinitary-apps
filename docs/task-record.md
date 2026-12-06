@@ -611,7 +611,7 @@ The task export carries each event's concerns on its line (`concerns`), and an i
 ## Other tasks' keys in the record
 
 Every other task's key the record shows is a link to that task (FI3-1271; the design skill's core rule "Task keys"): resting on it opens that task's summary beside the record, and a click or Enter opens its record in front.
-That holds for the Waiting on box, the Info tab's Part of, Waits on and Holds up rows, the Now line, Activity's lines and the texts they open to, the goal, the captain's words and a refused drop; the record's own key stays text, as do Cards tab titles, an Activity line's toggle and Drop task's question.
+That holds for the Waiting on box, the Info tab's Part of, Waits on and Holds up rows, the Now line, Activity's lines and the texts they open to, the goal, the captain's words and a refused drop; the record's own key keeps its number as text and links only its project part, whose rest opens the project's summary (`RecordTaskKey`), as do Cards tab titles, an Activity line's toggle and Drop task's question.
 The window finds which keys name tasks from the record's own read (`recordWords` in `RecordCard.tsx`, then `useTaskLinks`), and the record's frame links them where its text writes them, as a card's body does (`docs/card-authoring.md`, "Task keys").
 Part of names the parent's key, never its id: the frame reads the parent's own record when the board does not list it.
 

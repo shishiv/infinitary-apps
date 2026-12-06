@@ -3232,6 +3232,8 @@
 "projectFilesSetup" = "Cette automatisation vient des fichiers du dépôt. Pour modifier son nom, ses horaires ou sa consigne, modifiez %1$@ et %2$@ sur la branche par défaut.";
 "projectFilesSource" = "Depuis %2$@ au commit %1$@";
 "projectFilesUpdateApp" = "Cette automatisation vient des fichiers d'un projet, que cette version de l'app ne peut pas afficher. Mettez l'app à jour pour la modifier.";
+"projectSummaryQuiet" = "Rien ne vous attend et rien n'est en cours";
+"projectSummaryRepositories" = "Dépôts";
 "projectsHost" = "l’hébergeur du projet";
 "projectsMoveAfterNew" = "Un projet à part (%1$@)";
 "projectsMoveAfterRevive" = "De nouveau son propre projet (%1$@)";

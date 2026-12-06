@@ -15,7 +15,7 @@ source:
   "#working-copies":
     "d41ec02a271c0d74"
   "#focus-on-one-project":
-    "58fa9c4d1d0c5fd9"
+    "31c967ddd6e8f88c"
   "#how-changes-reach-your-project":
     "b97e98bc7c182292"
   "#settings-from-a-projects-files":
@@ -169,6 +169,8 @@ Mientras un proyecto está en el centro:
 Para ver dónde corre el trabajo de un proyecto sin concentrarte en él, apunta a un tripulante en el centro de la ventana, o tócalo en tu teléfono.
 Mientras su resumen está abierto, cada tripulante de otro proyecto baja a una cuarta parte de su luz, en cada computadora, y nadie se mueve.
 Cierra el resumen y la luz vuelve.
+
+Cada clave de tarea en una tarjeta, en la página de una tarea o en Ajustes tiene una parte de proyecto, como `WEB` en `WEB-12`: señálala para ver los recuentos y repositorios de ese proyecto, y su tripulación se ilumina de la misma manera.
 
 Presiona la **×** junto a la píldora (**Mostrar todos los proyectos**), o elige **Todos los proyectos** en la fila, para volver a ver todo.
 Infinitary recuerda tu centro cuando lo reinicias.

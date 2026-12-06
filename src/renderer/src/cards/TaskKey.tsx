@@ -1,7 +1,8 @@
 import type { TaskView } from "@shared/tasks";
 import { useRef } from "react";
+import { useProjectFocus } from "../app/projectFocus";
 import { useShellStore } from "../app/store";
-import { TaskKey, type TaskKeyLook, TaskKeyWords } from "../design/panel/TaskKey";
+import { SplitTaskKey, type TaskKeyLook, TaskKeyWords } from "../design/panel/TaskKey";
 import { useLitTaskId } from "../plugins/point/litTask";
 import { openTaskFromKey } from "../plugins/point/openTask";
 import { taskPeek } from "../plugins/point/taskPeek";
@@ -42,11 +43,80 @@ export function useKeyRest(taskId: string): (anchor: HTMLElement | null) => void
 }
 
 /**
+ * Resting on a key's project part, or focusing it, opens the project's
+ * summary beside the surface the key is on, as the number part's rest opens
+ * the task's (#311); letting go closes it.
+ */
+function useProjectRest(projectId: string): (anchor: HTMLElement | null) => void {
+  const held = useRef<HTMLElement | null>(null);
+  return (anchor) => {
+    if (!anchor) {
+      taskPeek.release(held.current);
+      held.current = null;
+      return;
+    }
+    held.current = anchor;
+    taskPeek.set({
+      taskId: null,
+      projectId,
+      anchor,
+      key: boxOf(anchor),
+      card: boxOf(anchor.closest(KEY_SURFACE) ?? anchor),
+    });
+  };
+}
+
+/** Whether a rest elsewhere - a project pill, another key's project part - lights this project. */
+function useProjectLit(projectId: string): boolean {
+  return useProjectFocus().rest === projectId;
+}
+
+/**
+ * One task key the window draws, in its two parts (#311): the project part
+ * rests open the project's summary, the number part the task's; a click or
+ * Enter on either - only the captain's own - runs `open`, the captain's
+ * answer that both parts open what the whole key opened.
+ */
+function SplitKeyLink({
+  task,
+  look,
+  open,
+  numberText = false,
+}: {
+  task: Pick<TaskView, "id" | "key" | "projectId">;
+  look?: TaskKeyLook | undefined;
+  open: (from: HTMLElement) => void;
+  numberText?: boolean;
+}) {
+  const taskRest = useKeyRest(task.id);
+  const projectRest = useProjectRest(task.projectId);
+  const lit = useLitTaskId() === task.id;
+  const projectLit = useProjectLit(task.projectId);
+  return (
+    <SplitTaskKey
+      {...(look ? { look } : {})}
+      lit={lit}
+      projectLit={projectLit}
+      numberText={numberText}
+      onRest={(part, anchor) => (part === "project" ? projectRest : taskRest)(anchor)}
+      onOpen={(_part, event) => {
+        if (!event.nativeEvent.isTrusted) return;
+        taskPeek.release(event.currentTarget);
+        open(event.currentTarget);
+      }}
+    >
+      {task.key}
+    </SplitTaskKey>
+  );
+}
+
+/**
  * A task key the window itself draws, as a link to that task (FI3-1271; the
- * design skill's core rule "Task keys"): resting on it or focusing it opens
- * the task's summary beside its card, as a card body's key does; a click or
- * Enter - only the captain's own - opens the task’s record,
- * leaving Settings first when the key is there.
+ * design skill's core rule "Task keys"), in its two parts (#311): resting on
+ * its number or focusing it opens the task's summary beside its card, as a
+ * card body's key does, and resting on its project part opens the
+ * project's; a click or Enter on either - only the captain's own - opens
+ * the task's record, leaving Settings first when the key is there.
  */
 export function TaskKeyLink({
   task,
@@ -57,55 +127,50 @@ export function TaskKeyLink({
   children: string;
   look?: TaskKeyLook;
 }) {
-  const rest = useKeyRest(task.id);
-  const lit = useLitTaskId() === task.id;
   return (
-    <TaskKey
-      {...(look ? { look } : {})}
-      lit={lit}
-      onRest={rest}
-      onOpen={(event) => {
-        if (!event.nativeEvent.isTrusted) return;
-        taskPeek.release(event.currentTarget);
-        void openTaskFromKey(task).catch(() => {});
-      }}
-    >
-      {children}
-    </TaskKey>
+    <SplitKeyLink
+      task={{ ...task, key: children }}
+      look={look}
+      open={() => void openTaskFromKey(task).catch(() => {})}
+    />
   );
 }
 
 /**
  * The key in a card's head: the card's own task's key as its door to the
  * task's record (INF-358; the design skill's core rule "Task keys", "The
- * card's own key"). Resting on it opens the task's summary as any key does;
- * a click or Enter - only the captain's own - opens the record in front of
- * the card, never the task's waiting decision, which is this card, and Hide
- * or Esc on the record returns to the card (`openRecord` with `from`).
+ * card's own key"), in its two parts (#311), the project part at full
+ * strength so the card's project reads at a glance. Resting on either part
+ * opens its summary as any key's does; a click or Enter on either - only
+ * the captain's own - opens the record in front of the card, never the
+ * task's waiting decision, which is this card, and Hide or Esc on the
+ * record returns to the card (`openRecord` with `from`).
  */
 export function CardTaskKey({
   task,
   cardId,
 }: {
-  task: Pick<TaskView, "id" | "key">;
+  task: Pick<TaskView, "id" | "key" | "projectId">;
   cardId: string;
 }) {
-  const rest = useKeyRest(task.id);
-  const lit = useLitTaskId() === task.id;
   return (
-    <TaskKey
+    <SplitKeyLink
+      task={task}
       look="quiet"
-      lit={lit}
-      onRest={rest}
-      onOpen={(event) => {
-        if (!event.nativeEvent.isTrusted) return;
-        taskPeek.release(event.currentTarget);
-        useShellStore.getState().openRecord(task.id, { cardId });
-      }}
-    >
-      {task.key}
-    </TaskKey>
+      open={() => useShellStore.getState().openRecord(task.id, { cardId })}
+    />
   );
+}
+
+/**
+ * The key in a task's own record's head (#311): its number stays text, since
+ * opening it would only bring the same record forward, and its project part
+ * links as any key's does - resting opens the project's summary. A click
+ * or Enter, which on every key opens the task's record, leaves this one as
+ * it is: it is already in front, and opening it again would reset its tab.
+ */
+export function RecordTaskKey({ task }: { task: Pick<TaskView, "id" | "key" | "projectId"> }) {
+  return <SplitKeyLink task={task} look="quiet" numberText open={() => {}} />;
 }
 
 /**

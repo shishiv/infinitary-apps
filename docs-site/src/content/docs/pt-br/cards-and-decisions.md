@@ -4,6 +4,8 @@ source:
     "9d7e569be61670c2"
   "#the-stack":
     "708592d99e378612"
+  "#which-project-a-card-is-about":
+    "587d2c1e2a572e05"
   "#the-list":
     "849a894a786ac0a8"
   "#notes-and-decisions":
@@ -52,6 +54,14 @@ Escolha **Ir para um cartão** na busca de comandos para listar todos os cartõe
 
 Uma tarefa com um cartão esperando por você aparece em Aguardando você, em Tarefas.
 As teclas desta página são as padrão; [Teclado](/pt-br/keyboard/) lista todas as teclas, para cada conjunto de teclas que você pode escolher.
+
+## De qual projeto é um cartão {#which-project-a-card-is-about}
+
+Um cartão sobre uma tarefa começa sua linha de cima com a chave da tarefa, como `WEB-12`.
+A parte do projeto, `WEB`, fica mais clara que o número, então você vê de relance qual projeto enviou um cartão.
+Aponte para a parte do projeto, ou chegue a ela com Tab, para ver o nome do projeto, quantas tarefas dele aguardam você, trabalham agora ou estão ociosas, e seus repositórios quando ele tem mais de um; a tripulação dele se acende no meio da janela.
+Aponte para o número para ver o resumo da tarefa.
+Clicar em qualquer uma das partes, ou pressionar Enter nela, abre a tarefa.
 
 ## A lista {#the-list}
 

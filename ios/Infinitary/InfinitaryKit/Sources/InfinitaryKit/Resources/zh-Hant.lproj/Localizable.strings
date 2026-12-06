@@ -3232,6 +3232,8 @@
 "projectFilesSetup" = "此自動化來自儲存庫的檔案。若要變更它的名稱、時間或提示詞，請在預設分支上修改 %1$@ 和 %2$@。";
 "projectFilesSource" = "來自 %2$@，提交 %1$@";
 "projectFilesUpdateApp" = "此自動化來自專案的檔案，這個版本的 App 無法顯示。請更新 App 後再變更它。";
+"projectSummaryQuiet" = "沒有在等你或正在工作的任務";
+"projectSummaryRepositories" = "存放庫";
 "projectsHost" = "專案的主機";
 "projectsMoveAfterNew" = "單獨的專案（%1$@）";
 "projectsMoveAfterRevive" = "重新成為單獨的專案（%1$@）";

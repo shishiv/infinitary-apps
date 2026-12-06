@@ -3232,6 +3232,8 @@
 "projectFilesSetup" = "تأتي هذه الأتمتة من ملفات المستودع. لتغيير اسمها أو أوقاتها أو موجّهها، غيّر %1$@ و%2$@ في الفرع الافتراضي.";
 "projectFilesSource" = "من %2$@ عند الإيداع %1$@";
 "projectFilesUpdateApp" = "تأتي هذه الأتمتة من ملفات مشروع لا يستطيع هذا الإصدار من التطبيق عرضها. حدّث التطبيق لتغييرها.";
+"projectSummaryQuiet" = "لا شيء ينتظرك أو قيد العمل";
+"projectSummaryRepositories" = "المستودعات";
 "projectsHost" = "مستضيف المشروع";
 "projectsMoveAfterNew" = "مشروع مستقل (%1$@)";
 "projectsMoveAfterRevive" = "مشروعه المستقل مجددًا (%1$@)";

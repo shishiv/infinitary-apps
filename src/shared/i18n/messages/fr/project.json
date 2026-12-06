@@ -48,5 +48,25 @@
   "projectFilesSettingsWaitingLabel": "Modification du fichier de réglages en attente",
   "projectFilesSetup": "Cette automatisation vient des fichiers du dépôt. Pour modifier son nom, ses horaires ou sa consigne, modifiez {json} et {md} sur la branche par défaut.",
   "projectFilesSource": "Depuis {file} au commit {commit}",
-  "projectFilesUpdateApp": "Cette automatisation vient des fichiers d'un projet, que cette version de l'app ne peut pas afficher. Mettez l'app à jour pour la modifier."
+  "projectFilesUpdateApp": "Cette automatisation vient des fichiers d'un projet, que cette version de l'app ne peut pas afficher. Mettez l'app à jour pour la modifier.",
+  "projectSummaryIdle": {
+    "plural": "count",
+    "one": "{count} inactive",
+    "many": "{count} inactives",
+    "other": "{count} inactives"
+  },
+  "projectSummaryQuiet": "Rien ne vous attend et rien n'est en cours",
+  "projectSummaryRepositories": "Dépôts",
+  "projectSummaryWaiting": {
+    "plural": "count",
+    "one": "{count} vous attend",
+    "many": "{count} vous attendent",
+    "other": "{count} vous attendent"
+  },
+  "projectSummaryWorking": {
+    "plural": "count",
+    "one": "{count} en cours",
+    "many": "{count} en cours",
+    "other": "{count} en cours"
+  }
 }

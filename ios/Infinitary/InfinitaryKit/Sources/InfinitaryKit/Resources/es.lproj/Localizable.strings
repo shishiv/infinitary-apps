@@ -3232,6 +3232,8 @@
 "projectFilesSetup" = "Esta automatización viene de los archivos del repositorio. Para cambiar su nombre, horarios o instrucción, cambia %1$@ y %2$@ en la rama predeterminada.";
 "projectFilesSource" = "De %2$@ en %1$@";
 "projectFilesUpdateApp" = "Esta automatización viene de los archivos de un proyecto, que esta versión de la app no puede mostrar. Actualiza la app para cambiarla.";
+"projectSummaryQuiet" = "Nada te espera ni está trabajando";
+"projectSummaryRepositories" = "Repositorios";
 "projectsHost" = "el sitio que aloja el proyecto";
 "projectsMoveAfterNew" = "Un proyecto propio (%1$@)";
 "projectsMoveAfterRevive" = "De nuevo su propio proyecto (%1$@)";

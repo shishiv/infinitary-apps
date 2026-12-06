@@ -48,5 +48,22 @@
   "projectFilesSettingsWaitingLabel": "Settings file change waiting",
   "projectFilesSetup": "This automation comes from the repository's files. To change its name, times or prompt, change {json} and {md} on the default branch.",
   "projectFilesSource": "From {file} at {commit}",
-  "projectFilesUpdateApp": "This automation comes from a project's files, which this version of the app cannot show. Update the app to change it."
+  "projectFilesUpdateApp": "This automation comes from a project's files, which this version of the app cannot show. Update the app to change it.",
+  "projectSummaryIdle": {
+    "plural": "count",
+    "one": "{count} idle",
+    "other": "{count} idle"
+  },
+  "projectSummaryQuiet": "Nothing waiting on you or working",
+  "projectSummaryRepositories": "Repositories",
+  "projectSummaryWaiting": {
+    "plural": "count",
+    "one": "{count} waiting on you",
+    "other": "{count} waiting on you"
+  },
+  "projectSummaryWorking": {
+    "plural": "count",
+    "one": "{count} working",
+    "other": "{count} working"
+  }
 }

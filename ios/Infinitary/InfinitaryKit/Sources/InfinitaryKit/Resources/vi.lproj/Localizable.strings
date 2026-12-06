@@ -3232,6 +3232,8 @@
 "projectFilesSetup" = "Tự động hóa này đến từ các tệp của kho lưu trữ. Để đổi tên, thời gian hoặc yêu cầu, hãy sửa %1$@ và %2$@ trên nhánh mặc định.";
 "projectFilesSource" = "Từ %2$@ tại %1$@";
 "projectFilesUpdateApp" = "Tự động hóa này đến từ các tệp của dự án mà phiên bản ứng dụng này chưa hiển thị được. Hãy cập nhật ứng dụng để thay đổi.";
+"projectSummaryQuiet" = "Không có gì đang chờ bạn hay đang làm";
+"projectSummaryRepositories" = "Kho lưu trữ";
 "projectsHost" = "máy chủ dự án";
 "projectsMoveAfterNew" = "Dự án riêng (%1$@)";
 "projectsMoveAfterRevive" = "Trở lại làm dự án riêng (%1$@)";

@@ -48,5 +48,25 @@
   "projectFilesSettingsWaitingLabel": "Alteração do arquivo de configurações aguardando",
   "projectFilesSetup": "Esta automação vem dos arquivos do repositório. Para alterar o nome, os horários ou o prompt, altere {json} e {md} no branch padrão.",
   "projectFilesSource": "De {file} no commit {commit}",
-  "projectFilesUpdateApp": "Esta automação vem dos arquivos de um projeto, que esta versão do app não consegue mostrar. Atualize o app para alterá-la."
+  "projectFilesUpdateApp": "Esta automação vem dos arquivos de um projeto, que esta versão do app não consegue mostrar. Atualize o app para alterá-la.",
+  "projectSummaryIdle": {
+    "plural": "count",
+    "one": "{count} ociosa",
+    "many": "{count} ociosas",
+    "other": "{count} ociosas"
+  },
+  "projectSummaryQuiet": "Nada aguardando você ou trabalhando",
+  "projectSummaryRepositories": "Repositórios",
+  "projectSummaryWaiting": {
+    "plural": "count",
+    "one": "{count} aguardando você",
+    "many": "{count} aguardando você",
+    "other": "{count} aguardando você"
+  },
+  "projectSummaryWorking": {
+    "plural": "count",
+    "one": "{count} trabalhando",
+    "many": "{count} trabalhando",
+    "other": "{count} trabalhando"
+  }
 }

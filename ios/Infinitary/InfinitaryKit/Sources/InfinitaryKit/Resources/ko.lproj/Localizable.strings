@@ -3232,6 +3232,8 @@
 "projectFilesSetup" = "이 자동화는 저장소의 파일에서 와요. 이름, 시간, 프롬프트를 바꾸려면 기본 브랜치에서 %1$@ 및 %2$@을(를) 바꾸세요.";
 "projectFilesSource" = "%2$@, 커밋 %1$@에서";
 "projectFilesUpdateApp" = "이 자동화는 프로젝트 파일에서 오는데, 이 버전의 앱에서는 보여 줄 수 없어요. 바꾸려면 앱을 업데이트하세요.";
+"projectSummaryQuiet" = "나를 기다리거나 작업 중인 것이 없습니다";
+"projectSummaryRepositories" = "저장소";
 "projectsHost" = "프로젝트 호스트";
 "projectsMoveAfterNew" = "별도 프로젝트(%1$@)";
 "projectsMoveAfterRevive" = "다시 별도 프로젝트(%1$@)";
