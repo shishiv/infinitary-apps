@@ -1214,6 +1214,13 @@ export async function startPhoneHome(
         case "POST panel-remove":
           result = await panels.remove();
           break;
+        // The phone's panels-files part: a panel of the captain's own and the report its server kept.
+        case "POST panel-reports-seed":
+          result = await panels.seedReports();
+          break;
+        case "POST panel-reports-remove":
+          result = await panels.removeReports();
+          break;
         case "POST panel-shy-seed":
           result = await panels.seedShy();
           break;

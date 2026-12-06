@@ -25,6 +25,25 @@ public struct PhoneCardFile: Equatable, Sendable, Identifiable {
     public static func list(_ value: PhoneJSON) -> [PhoneCardFile] { value.list.compactMap(PhoneCardFile.init) }
 }
 
+/// A file the captain's own panel's background work kept for its pages to show (docs/personal-panels.md, "Files a panel
+/// shows"), which the panel names only by its id: the computer's first piece of it says its name, size and sha256, which
+/// every later piece and the whole file must then match (docs/ios.md, "Files a panel shows").
+public enum PhonePanelKeptFile {
+    /// `PANEL_KEPT_FILE_ID` (src/shared/personal/keptFiles.ts): the first half of the file's sha256.
+    public static func isID(_ id: String) -> Bool { id.range(of: "^[0-9a-f]{32}$", options: .regularExpression) != nil }
+
+    /// The file a first piece names, or nil when it is not the start of the file asked for: a piece at another offset, a
+    /// reference a card's would not pass, or a sha256 that does not begin with the id.
+    public static func file(_ id: String, first: PhoneJSON) -> PhoneCardFile? {
+        guard isID(id), first["offset"].numeric == 0,
+              let file = PhoneCardFile(.object(["id": .string(id), "name": first["name"], "bytes": first["bytes"],
+                                                "sha256": first["sha256"]])),
+              file.sha256.hasPrefix(id)
+        else { return nil }
+        return file
+    }
+}
+
 /// The size words a file row shows, "48 KB" or "1.2 GB" (`fileSizeWords`, src/shared/attachments.ts).
 public enum PhoneFileSize {
     public static func words(_ bytes: Int) -> String {
@@ -79,6 +98,11 @@ public enum PhoneCardFileRefusal: LocalizedError, Equatable, Sendable {
         case .mismatch: PhoneMessages.phoneCardFileMismatch()
         case .tooLarge: PhoneMessages.phoneCardFileTooLarge()
         }
+    }
+
+    /// Why a panel's kept file stopped: a mismatch is with what the panel kept, never with a card.
+    static func panelWords(_ error: Error) -> String {
+        (error as? PhoneCardFileRefusal) == .mismatch ? PhoneMessages.phonePanelFileMismatch() : error.localizedDescription
     }
 }
 
@@ -155,6 +179,8 @@ public enum PhoneCardFileFetch {
 @MainActor @Observable public final class PhoneCardFileOpening {
     public private(set) var reading: (id: String, received: Int)?
     public private(set) var failures: [String: String] = [:]
+    /// The panel's kept file last asked for (`startKept`), which the strip under the panel names; nil on a card's rows.
+    public private(set) var kept: PhoneCardFile?
     /// The viewer's binding: its close sets nil, which removes the copy it showed.
     public var shown: URL? {
         didSet {
@@ -165,6 +191,8 @@ public enum PhoneCardFileFetch {
     }
     @ObservationIgnored private let store: PhoneCardFileStore
     @ObservationIgnored private let leftovers: PhoneCardFileLeftovers
+    /// A panel's first piece is on its way: a second show waits for nothing and answers no.
+    @ObservationIgnored private var asking = false
 
     public init(store: PhoneCardFileStore = .shared) {
         self.store = store
@@ -176,6 +204,25 @@ public enum PhoneCardFileFetch {
 
     /// `read` asks the computer for the piece of `file` at an offset (`inf:cards:file`).
     public func start(_ file: PhoneCardFile, read: @escaping @Sendable (Int) async throws -> PhoneJSON) {
+        begin(file, read: read, words: { $0.localizedDescription })
+    }
+
+    /// A panel's `files.show` (docs/ios.md, "Files a panel shows"): `read` asks the computer for the piece of the kept
+    /// file `id` at an offset (`inf:plugins:kept-file`). The first piece names the file, and the read goes on from it as
+    /// a card's does. True once that piece names the file asked for and the read goes on; false, with nothing read
+    /// further and nothing kept, when one already reads or shows, the computer refuses, or the piece is not that file.
+    public func startKept(_ id: String, read: @escaping @Sendable (Int) async throws -> PhoneJSON) async -> Bool {
+        guard !asking, reading == nil, shown == nil, PhonePanelKeptFile.isID(id) else { return false }
+        asking = true
+        defer { asking = false }
+        guard let first = try? await read(0), let file = PhonePanelKeptFile.file(id, first: first) else { return false }
+        kept = file
+        begin(file, read: { offset in offset == 0 ? first : try await read(offset) }, words: PhoneCardFileRefusal.panelWords)
+        return true
+    }
+
+    private func begin(_ file: PhoneCardFile, read: @escaping @Sendable (Int) async throws -> PhoneJSON,
+                       words: @escaping @Sendable (Error) -> String) {
         let store = store
         failures[file.id] = nil
         reading = (file.id, 0)
@@ -192,7 +239,7 @@ public enum PhoneCardFileFetch {
             } catch {
                 guard !Task.isCancelled, let self else { return }
                 reading = nil; leftovers.fetch = nil
-                failures[file.id] = error.localizedDescription
+                failures[file.id] = words(error)
             }
         }
     }

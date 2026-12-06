@@ -219,9 +219,10 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   // INF-7850 part 2: a card's file rows and their Open, read, checks and copy, which the cards-files part opens.
   { parts: ["cards-files"], files: [
     "ios/Infinitary/InfinitaryApp/PhoneCardFileRows.swift",
-    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCardFiles.swift",
     "tests/helpers/phoneCardFiles.ts",
   ] },
+  // A panel's files.show reads and keeps its copy as a card's file's Open does.
+  { parts: ["cards-files", "panels-files"], files: ["ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCardFiles.swift"] },
   { parts: family("rest"), files: [
     "ios/Infinitary/InfinitaryApp/CharacterCatalog.swift",
     "ios/Infinitary/InfinitaryApp/CharacterCalm.swift",
@@ -302,6 +303,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/CardAssets/PanelHost.generated.js",
     "ios/Infinitary/InfinitaryApp/PanelWebView.swift",
     "ios/Infinitary/InfinitaryApp/PhonePanelCardPane.swift",
+    "ios/Infinitary/InfinitaryApp/PhonePanelFileStrip.swift",
     "ios/Infinitary/InfinitaryApp/PhonePanelStatusMark.swift",
     "ios/Infinitary/InfinitaryApp/PhonePanels.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhonePanelCards.swift",

@@ -115,6 +115,7 @@ Tournez les pages et zoomez dans un PDF avec les flèches et + ou -, lisez une v
 **Enregistrer** copie le fichier dans votre dossier Téléchargements.
 Le panneau garde sa propre copie de chaque fichier, jusqu’à 2 Go, et laisse partir les plus anciennes en premier.
 Ses copies partent quand vous retirez le panneau.
+Sur votre iPhone ou iPad, le fichier s’ouvre plutôt dans le visualiseur de votre téléphone, comme [les fichiers d’une carte](/fr/iphone-and-ipad/#open-a-cards-files).
 
 ## Désactiver vos panneaux {#turn-your-panels-off}
 

@@ -734,6 +734,16 @@ An item opens an automation's own page in Automation or a project's in Projects;
 A section opened this way before Settings has read the computer's pages waits for its answer instead of falling back to the list.
 Task moves (`moves`) are not offered to a panel on the phone yet, so its page refuses them as actions it was not given.
 
+### Files a panel shows
+
+A panel of the captain's own with a `server.ts` shows a file its background work kept (`docs/personal-panels.md`, "Files a panel shows") on the phone as a card's file opens ("Files on a card"; INF-9687's plan, part panel-files-phone): its page or one of its cards on Home calls `files.show(id)`, and the system viewer shows the file.
+The parent page declares the action only for such a panel, as the desktop does, and asks native code to show the file only from the captain's own tap in the page, read as a pointing is; native code reads the file itself, so neither the page nor the panel's frame holds a byte of it, and the page may not ask `inf:plugins:kept-file` on its own.
+Native code asks the computer for the file a piece of 1 MB at a time through `inf:plugins:kept-file`, the read the desktop's viewer makes, and the first piece names it: its name, size and sha256, which must begin with the id the panel asked for, and which every later piece and the whole file must then match (`PhonePanelKeptFile`, `PhoneCardFileOpening.startKept`).
+`files.show` answers `true` once that first piece names the file asked for and the read goes on, and `false` when a file already reads or shows, the computer refuses, as a computer without the read does, or the piece is another file's; nothing then shows.
+While the rest arrives a strip under the panel, or under its card on Home, shows a card file row's line, how much has arrived with a progress bar, and Cancel (`PhonePanelFileStrip`); it stays while the panel is folded, so Cancel stays in reach.
+A refusal or a mismatch leaves the strip with the file's name and size and why on a line under them, the computer's own words or "The file that arrived does not match what this panel kept.", until the panel shows a file again.
+The copy waits, is shown, shared and removed exactly as a card's file's is: in its own folder in `card-files`, in the system viewer with Share, gone when the viewer closes, when the panel's page goes (the panel leaving the column, its card hidden) and at each start of the app.
+
 ## Talk and tasks
 
 The message box keeps the conversation's last two rounds above its native multiline field, by the Mac's rules and in its Chat layout (`docs/composer.md`, "The last turn" and "The conversation"; INF-1517, INF-1771, INF-6337): the captain's words in a grey bubble on the right, each reply beside the first mate's mark on the left, the older round at half strength and only the newest while a card is up or the box stands at the top for Apple Pencil.

@@ -115,6 +115,7 @@ Passe as páginas e dê zoom em um PDF com as setas e + ou -, reproduza um víde
 **Salvar** copia o arquivo para a sua pasta Downloads.
 O painel guarda sua própria cópia de cada arquivo, até 2 GB, e descarta as mais antigas primeiro.
 As cópias vão embora quando você remove o painel.
+No seu iPhone ou iPad, o arquivo abre no visualizador do seu celular, como [os arquivos de um cartão](/pt-br/iphone-and-ipad/#open-a-cards-files).
 
 ## Desativar seus painéis {#turn-your-panels-off}
 

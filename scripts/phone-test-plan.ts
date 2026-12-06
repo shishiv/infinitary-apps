@@ -145,6 +145,8 @@ export const PHONE_PARTS = [
   { name: "sample", test: "testSample", photos: false, devices: ["ipad"], why: "the sample's line under the bar and its Settings show in the iPad's layout too" },
   // INF-3830 pieces 2 and 3: the computer's panels on the Panels tab, from a fixture panel on the test home's real core,
   // with a panel's title-row buttons, its cards on Home and its taps that open a task (one part since INF-4241).
+  // INF-9687's plan, part panel-files-phone: a panel's files.show reads the file its server kept into the system viewer.
+  { name: "panels-files", test: "testPanelFiles", photos: false, devices: ["ipad"], why: "the iPad shows the system viewer and its share sheet in a layout of its own, the share sheet as a popover" },
   { name: "panels", test: "testPanelsTab", photos: false, devices: ["ipad"], why: "turned, Panels is the wide layout sidebar's third choice beside the stage" },
   // INF-4241 piece 8: the layout in the Duo's flat poses, the hinge moved inside the part, and a device
   // that never folds showing no Split at the fold.

@@ -105,6 +105,7 @@ Khi có từ năm tệp trở lên, thẻ hiển thị ba tệp đầu; **Hiện
 Sau đó tệp mở trong trình xem của điện thoại, nơi **Chia sẻ** gửi tệp sang ứng dụng khác, sang Tệp hoặc, với ảnh hay video, sang Ảnh.
 Điện thoại chỉ giữ tệp trong khi trình xem đang hiển thị nó.
 Một thẻ cũ bạn đã trả lời vẫn giữ các hàng tệp như phiên bản mới nhất của nó, để bạn có thể mở lại tệp sau này.
+Bảng hiển thị cho bạn một tệp, chẳng hạn một báo cáo nó đã lấy về, cũng làm như vậy: nhấn nút của nó, chẳng hạn **Show**, tệp sẽ được lấy từ máy tính với **Hủy** bên dưới bảng, rồi mở trong trình xem của điện thoại với **Chia sẻ**.
 
 ## Chủ đề riêng của điện thoại {#your-phones-own-theme}
 

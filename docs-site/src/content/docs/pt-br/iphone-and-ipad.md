@@ -105,6 +105,7 @@ Com cinco arquivos ou mais, o cartão mostra os três primeiros; **Mostrar tudo*
 Depois o arquivo abre no visualizador do celular, onde **Compartilhar** o envia para outro app, para Arquivos ou, se for uma imagem ou um vídeo, para Fotos.
 Seu celular guarda o arquivo só enquanto o visualizador o mostra.
 Um cartão anterior que você já respondeu mantém as mesmas linhas da versão mais recente, para você poder abrir os arquivos dele de novo depois.
+Um painel que mostra um arquivo, como um relatório que ele buscou, faz o mesmo: toque no botão dele, como **Show**, e o arquivo vem do seu computador com **Cancelar** sob o painel, e depois abre no visualizador do seu celular com **Compartilhar**.
 
 ## O tema próprio do seu celular {#your-phones-own-theme}
 

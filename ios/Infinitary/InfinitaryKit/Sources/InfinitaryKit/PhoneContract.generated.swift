@@ -519,6 +519,7 @@ public enum PhonePanelRequest: String, Sendable, CaseIterable {
     case `pluginsFiles` = "inf:plugins:files"
     case `pluginsIntegrations` = "inf:plugins:integrations"
     case `pluginsInvoke` = "inf:plugins:invoke"
+    case `pluginsKeptFile` = "inf:plugins:kept-file"
     case `pluginsLibrary` = "inf:plugins:library"
     case `pluginsPersonalList` = "inf:plugins:personal:list"
     case `pluginsRetry` = "inf:plugins:retry"

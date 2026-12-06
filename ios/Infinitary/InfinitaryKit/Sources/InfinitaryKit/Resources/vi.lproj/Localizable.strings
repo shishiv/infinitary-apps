@@ -2685,6 +2685,7 @@
 "phonePairLinkSpent" = "Liên kết này không còn hiệu lực. Hãy tạo liên kết mới trong mục Thiết bị trên máy Mac của bạn.";
 "phonePairRefused" = "Máy Mac của bạn không thể thêm điện thoại này. Hãy tạo liên kết mới trong mục Thiết bị và thử lại.";
 "phonePairUpdateMac" = "Hãy cập nhật Infinitary trên máy Mac trước khi tham gia bằng điện thoại này.";
+"phonePanelFileMismatch" = "Tệp vừa nhận không khớp với những gì bảng này đã giữ. Hãy thử lại.";
 "phonePanelIntegrity" = "Một tệp của bảng không khớp với thông tin máy tính cung cấp, nên bảng không được chạy.";
 "phonePanelNotServed" = "Máy tính nơi thuyền phó của bạn đang chạy đã không gửi các tệp của bảng.";
 "phonePanelUnreadable" = "Không thể đọc các tệp của bảng.";

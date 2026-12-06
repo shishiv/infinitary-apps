@@ -266,6 +266,7 @@
   "phonePairLinkSpent": "Dieser Link funktioniert nicht mehr. Erstelle auf deinem Mac unter „Geräte“ einen neuen.",
   "phonePairRefused": "Dein Mac konnte dieses Telefon nicht hinzufügen. Erstelle unter „Geräte“ einen neuen Link und versuch es erneut.",
   "phonePairUpdateMac": "Aktualisiere Infinitary auf deinem Mac, bevor du dieses Telefon verbindest.",
+  "phonePanelFileMismatch": "Die angekommene Datei passt nicht zu dem, was dieses Panel aufbewahrt hat. Versuche es erneut.",
   "phonePanelIntegrity": "Eine seiner Dateien stimmte nicht mit dem überein, was der Computer angegeben hat, daher wurde es nicht ausgeführt.",
   "phonePanelNotServed": "Der Computer, auf dem dein erster Offizier lebt, hat seine Dateien nicht gesendet.",
   "phonePanelUnreadable": "Seine Dateien konnten nicht gelesen werden.",

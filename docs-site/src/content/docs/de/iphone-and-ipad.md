@@ -105,6 +105,7 @@ Bei fünf Dateien oder mehr zeigt die Karte die ersten drei; **Alle anzeigen** l
 Dann öffnet sich die Datei in der Vorschau deines Telefons, wo **Teilen** sie an eine andere App, an Dateien oder, bei einem Bild oder Video, an Fotos gibt.
 Dein Telefon behält die Datei nur, solange die Vorschau sie zeigt.
 Eine frühere Karte, die du schon beantwortet hast, behält dieselben Zeilen aus ihrer neuesten Version, damit du ihre Dateien später wieder öffnen kannst.
+Ein Panel, das dir eine Datei zeigt, etwa einen Bericht, den es geholt hat, macht es genauso: Drück seine Taste, etwa **Show**, und die Datei kommt von deinem Computer, mit **Abbrechen** unter dem Panel, und öffnet sich dann in der Vorschau deines Telefons mit **Teilen**.
 
 ## Die eigene Darstellung deines Telefons {#your-phones-own-theme}
 

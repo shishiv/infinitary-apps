@@ -2685,6 +2685,7 @@
 "phonePairLinkSpent" = "Este link não funciona mais. Crie um novo em Dispositivos no seu Mac.";
 "phonePairRefused" = "Seu Mac não conseguiu adicionar este celular. Crie um novo link em Dispositivos e tente de novo.";
 "phonePairUpdateMac" = "Atualize o Infinitary no seu Mac antes de conectar este celular.";
+"phonePanelFileMismatch" = "O arquivo que chegou não corresponde ao que este painel guardou. Tente de novo.";
 "phonePanelIntegrity" = "Um dos arquivos dele não correspondia ao que o computador disse que contém, então ele não foi executado.";
 "phonePanelNotServed" = "O computador onde seu imediato mora não enviou os arquivos dele.";
 "phonePanelUnreadable" = "Não foi possível ler os arquivos dele.";

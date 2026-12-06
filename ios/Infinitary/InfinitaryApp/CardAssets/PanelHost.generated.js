@@ -182377,6 +182377,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     ].join("\n");
   }
   const PANEL_SERVER_ACTION = "server.invoke";
+  const PANEL_FILES_SHOW_ACTION = "files.show";
   const PANEL_INTEGRATIONS_ACTION = "integrations";
   const PANEL_DRAFT_MAX = 500;
   const PANEL_CARD_ACTIONS = ["cards.emit", "cards.close", "cards.open"];
@@ -182393,6 +182394,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   const PANEL_OPEN_SETTINGS_ACTION = "point.openSettings";
   const panelDraftSchema = string().max(PANEL_DRAFT_MAX).refine((text) => text.trim().length > 0 && !/[\r\n]/.test(text));
   const PANEL_LINE_PEEK_ACTION = "point.peekLine";
+  const PANEL_KEPT_FILE_ID = /^[0-9a-f]{32}$/;
   const SETTINGS_SECTION_NAMES = {
     general: "General",
     appearance: "Appearance",
@@ -194243,6 +194245,8 @@ svg { ${pinned} }
       PANEL_OPEN_SETTINGS_ACTION,
       ...card ? [] : ["rail.summarize", "rail.show"],
       ...panel.server ? [PANEL_SERVER_ACTION] : [],
+      // Only the captain's own panel keeps files, as on the desktop (`FramedPanelBody`).
+      ...panel.server && panel.source === "yours" ? [PANEL_FILES_SHOW_ACTION] : [],
       // The app's own panels call no integrations, as on the desktop (`FramedPanelBody`).
       ...panel.source === "app" ? [] : [PANEL_INTEGRATIONS_ACTION]
     ];
@@ -194320,6 +194324,12 @@ svg { ${pinned} }
       const result = await ask("inf:plugins:invoke", [panel.id, call.action, call.input ?? null]);
       if (!result.ok) throw new Error(result.error ?? "The panel's background work refused.");
       return result.result;
+    }
+    if (id2 === PANEL_FILES_SHOW_ACTION && panel.server && panel.source === "yours") {
+      const fileId = value?.id;
+      if (typeof fileId !== "string" || !PANEL_KEPT_FILE_ID.test(fileId)) throw new Error("files.show: a kept file's id");
+      if (!pressed()) return false;
+      return await native({ type: "files", op: "show", id: fileId }) === true;
     }
     if (id2 === PANEL_INTEGRATIONS_ACTION && panel.source !== "app") return ask("inf:plugins:integrations", [panel.id, value]);
     if (id2.startsWith("cards.") || id2 === "card.keep") return onCardAction(id2, value);

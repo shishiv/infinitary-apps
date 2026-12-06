@@ -98,6 +98,7 @@ Page and zoom a PDF with the arrow keys and + or -, play a video with Space, and
 **Save** copies the file into your Downloads folder.
 The panel keeps its own copy of each file, up to 2 GB, and lets the oldest go first.
 Its copies go when you remove the panel.
+On your iPhone or iPad, the file opens in your phone's own viewer instead, as [a card's files](/iphone-and-ipad/#open-a-cards-files) do.
 
 ## Turn your panels off
 

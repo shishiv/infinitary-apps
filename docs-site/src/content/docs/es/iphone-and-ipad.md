@@ -105,6 +105,7 @@ Con cinco archivos o más, la tarjeta muestra los tres primeros; **Mostrar todo*
 Después el archivo se abre en el visor de tu teléfono, donde **Compartir** lo envía a otra app, a Archivos o, si es una imagen o un video, a Fotos.
 Tu teléfono guarda el archivo solo mientras el visor lo muestra.
 Una tarjeta anterior que ya respondiste conserva las mismas filas de su última versión, para que puedas volver a abrir sus archivos más tarde.
+Un panel que te muestra un archivo, como un informe que obtuvo, hace lo mismo: pulsa su botón, como **Show**, y el archivo llega de tu computadora con **Cancelar** bajo el panel, y luego se abre en el visor de tu teléfono con **Compartir**.
 
 ## El tema propio de tu teléfono {#your-phones-own-theme}
 

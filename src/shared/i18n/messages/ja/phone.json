@@ -260,6 +260,7 @@
   "phonePairLinkSpent": "このリンクはもう使えません。Mac の「デバイス」で新しいリンクを作成してください。",
   "phonePairRefused": "Mac はこのスマートフォンを追加できませんでした。「デバイス」で新しいリンクを作成して、もう一度お試しください。",
   "phonePairUpdateMac": "このスマートフォンを接続する前に、Mac の Infinitary をアップデートしてください。",
+  "phonePanelFileMismatch": "届いたファイルがこのパネルの保存したものと一致しません。もう一度試してください。",
   "phonePanelIntegrity": "ファイルの1つがコンピューターの示した内容と一致しなかったため、実行しませんでした。",
   "phonePanelNotServed": "一等航海士がいるコンピューターからファイルが届きませんでした。",
   "phonePanelUnreadable": "ファイルを読み込めませんでした。",

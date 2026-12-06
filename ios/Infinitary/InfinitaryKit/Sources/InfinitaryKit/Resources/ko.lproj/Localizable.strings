@@ -2685,6 +2685,7 @@
 "phonePairLinkSpent" = "이 링크는 더 이상 쓸 수 없어요. Mac의 기기에서 새 링크를 만드세요.";
 "phonePairRefused" = "Mac에서 이 휴대폰을 추가할 수 없었어요. 기기에서 새 링크를 만들고 다시 시도하세요.";
 "phonePairUpdateMac" = "이 휴대폰을 연결하기 전에 Mac의 Infinitary를 업데이트하세요.";
+"phonePanelFileMismatch" = "받은 파일이 이 패널이 보관한 것과 맞지 않아요. 다시 시도하세요.";
 "phonePanelIntegrity" = "파일 하나가 컴퓨터가 알려 준 내용과 맞지 않아 실행하지 않았어요.";
 "phonePanelNotServed" = "일등항해사가 있는 컴퓨터가 파일을 보내지 않았어요.";
 "phonePanelUnreadable" = "파일을 읽을 수 없어요.";

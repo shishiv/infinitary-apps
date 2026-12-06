@@ -2685,6 +2685,7 @@
 "phonePairLinkSpent" = "這個連結已失效。請在你 Mac 的「裝置」中產生新連結。";
 "phonePairRefused" = "你的 Mac 無法加入這支手機。請在「裝置」中產生新連結，然後再試一次。";
 "phonePairUpdateMac" = "加入這支手機之前，請先更新你 Mac 上的 Infinitary。";
+"phonePanelFileMismatch" = "收到的檔案與此面板保存的不符。請重試。";
 "phonePanelIntegrity" = "它的一個檔案與電腦聲明的內容不符，所以沒有執行。";
 "phonePanelNotServed" = "你的大副所在的電腦沒有傳送它的檔案。";
 "phonePanelUnreadable" = "無法讀取它的檔案。";

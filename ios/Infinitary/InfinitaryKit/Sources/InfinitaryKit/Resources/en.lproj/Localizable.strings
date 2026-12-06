@@ -2685,6 +2685,7 @@
 "phonePairLinkSpent" = "This link no longer works. Make a new one in Devices on your Mac.";
 "phonePairRefused" = "Your Mac could not add this phone. Make a new link in Devices and try again.";
 "phonePairUpdateMac" = "Update Infinitary on your Mac before joining this phone.";
+"phonePanelFileMismatch" = "The file that arrived does not match what this panel kept. Try again.";
 "phonePanelIntegrity" = "One of its files did not match what the computer said it holds, so it was not run.";
 "phonePanelNotServed" = "The computer where your first mate lives did not send its files.";
 "phonePanelUnreadable" = "Its files could not be read.";

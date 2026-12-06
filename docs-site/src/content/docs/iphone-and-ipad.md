@@ -74,6 +74,7 @@ With five files or more, the card shows the first three; **Show all** lists the 
 The file then opens in your phone's viewer, where **Share** sends it to another app, to Files or, for a picture or video, to Photos.
 Your phone keeps the file only while the viewer shows it.
 A past card you already answered keeps the same rows from its latest version, so you can open its files again later.
+A panel that shows you a file, such as a report it fetched, does the same: press its button, such as **Show**, and the file comes from your computer with **Cancel** under the panel, then opens in your phone's viewer with **Share**.
 
 ## Your phone's own theme
 

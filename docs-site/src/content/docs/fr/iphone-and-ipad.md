@@ -105,6 +105,7 @@ Quand un équipier vous remet des fichiers sur une carte, chacun s’affiche sou
 Le fichier s’ouvre ensuite dans le lecteur de votre téléphone, où **Partager** l’envoie vers une autre app, vers Fichiers ou, pour une image ou une vidéo, vers Photos.
 Votre téléphone ne garde le fichier que tant que le lecteur l’affiche.
 Une carte passée à laquelle vous avez déjà répondu garde les mêmes lignes de sa dernière version, pour que vous puissiez rouvrir ses fichiers plus tard.
+Un panneau qui vous montre un fichier, comme un rapport qu’il a récupéré, fait de même : appuyez sur son bouton, comme **Show**, et le fichier arrive de votre ordinateur avec **Annuler** sous le panneau, puis s’ouvre dans le visualiseur de votre téléphone avec **Partager**.
 
 ## Le thème propre à votre téléphone {#your-phones-own-theme}
 

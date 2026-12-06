@@ -272,6 +272,7 @@
   "phonePairLinkSpent": "Ce lien ne fonctionne plus. Créez-en un nouveau dans Appareils sur votre Mac.",
   "phonePairRefused": "Votre Mac n’a pas pu ajouter ce téléphone. Créez un nouveau lien dans Appareils et réessayez.",
   "phonePairUpdateMac": "Mettez à jour Infinitary sur votre Mac avant d’y joindre ce téléphone.",
+  "phonePanelFileMismatch": "Le fichier reçu ne correspond pas à ce que ce panneau a gardé. Réessayez.",
   "phonePanelIntegrity": "L’un de ses fichiers ne correspondait pas à ce que l’ordinateur annonçait, il n’a donc pas été exécuté.",
   "phonePanelNotServed": "L’ordinateur où vit votre second n’a pas envoyé ses fichiers.",
   "phonePanelUnreadable": "Ses fichiers n’ont pas pu être lus.",

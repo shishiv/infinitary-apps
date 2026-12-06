@@ -260,6 +260,7 @@
   "phonePairLinkSpent": "这个链接已失效。请在 Mac 上的“设备”中创建一个新链接。",
   "phonePairRefused": "你的 Mac 无法添加这台手机。请在“设备”中创建一个新链接，然后再试一次。",
   "phonePairUpdateMac": "加入这台手机之前，请先更新你 Mac 上的 Infinitary。",
+  "phonePanelFileMismatch": "收到的文件与此面板保存的不符。请重试。",
   "phonePanelIntegrity": "它的一个文件与电脑声明的内容不符，所以没有运行。",
   "phonePanelNotServed": "你的大副所在的电脑没有发送它的文件。",
   "phonePanelUnreadable": "无法读取它的文件。",

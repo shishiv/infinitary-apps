@@ -115,6 +115,7 @@ Infinitary 会先问你：“**移除**”会把面板连同它保存的数据�
 **保存** 会把文件复制到你的“下载”文件夹。
 面板为每个文件保留自己的副本，最多 2 GB，最旧的先删。
 移除面板时，它的副本也会删除。
+在 iPhone 或 iPad 上，文件会改在手机自带的查看器中打开，和[卡片上的文件](/zh-hans/iphone-and-ipad/#open-a-cards-files)一样。
 
 ## 关闭你的面板 {#turn-your-panels-off}
 
