@@ -23,7 +23,8 @@ export const HOME_MOVING = "home-moving";
  * The record a home move carries (docs/devices.md, "Moving the first
  * mate"): the first mate's own data - its database and knowledge, the
  * crew's conversations, cards, evidence and kept answers, integrations'
- * settings, plugins, the personal workspace, the first mate's and the
+ * settings, plugins, the personal workspace and the files its panels kept
+ * (a panel's store names them), the first mate's and the
  * supervision's conversations, attachments - and the home's identity and
  * device list, so every device trusts the new home with no new link.
  *
@@ -44,6 +45,7 @@ export const RECORD_ROOTS = [
   "private-sites.json",
   "plugins",
   "fleet/personal",
+  "panel-files",
   "firstmate",
   "supervision",
   "overflow",

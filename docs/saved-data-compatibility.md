@@ -320,6 +320,7 @@ The format revision therefore stays at 1.
 ## Files a panel kept
 
 A panel's kept files live in `panel-files/` in the app's data folder, a folder per panel holding each copy as `<sha256>.file` and one `kept.json` index (`docs/personal-panels.md`, "Files a panel shows").
+They are part of the record a home move carries and a computer that keeps a copy receives (`RECORD_ROOTS`, `docs/devices.md`), since the panel's store that names them travels too.
 They are new files, so no migration adds them; an older build never reads them, and leaves them in place until the panel is removed by a build that knows them or the Settings purge removes the data folder.
 An index that does not parse reads as empty, and the next keep rewrites it and lets go of every copy it does not name.
 The format revision therefore stays at 1.

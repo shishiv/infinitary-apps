@@ -327,6 +327,7 @@ It copies the file it looked at as the files command sets a file aside (`setAsid
 It then judges the copy, never the file named: the kind, the limits and the hash all come from the bytes kept, so what it keeps is what it judged.
 Each copy is named by its SHA-256 and its id is that hash's first 32 hex characters, so keeping the same bytes again keeps one copy, under the newest name, and makes it the newest.
 One panel keeps at most 2 GB (`PANEL_KEPT_FILES_MAX_BYTES`): a keep past it lets that panel's oldest files go first.
+The kept files travel with the panel's store that names them: a home move carries `panel-files/` and a computer that keeps a copy receives it (`RECORD_ROOTS`, `docs/devices.md`).
 The ask travels its own lane, `files`, so a long copy never holds a store write behind it.
 A crewmate's draft keeps into a slice of its own that no page shows, cleared when the draft ends and when the app starts.
 
