@@ -108,16 +108,18 @@ function FirstMateRowView({
   const [leaving, setLeaving] = useState(false);
   const away = mac !== null && (mac.contact === "lost" || mac.contact === "closed");
   const tone = away ? "warn" : reachTone(row);
-  const detail = [
-    reachWords(row),
+  const more = [
     row.runsWork ? m.settingsFirstMatesRunsWork() : null,
     row.listedAsWork ? m.settingsFirstMatesListedAsWork({ name: row.name }) : null,
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  ].filter(Boolean);
   if (asking)
     return (
-      <div className="fm-devices-row" data-first-mate-row={row.id} data-leaving={row.name}>
+      <div
+        className="fm-devices-row"
+        data-first-mate-row={row.id}
+        data-first-mate-shown={shown || undefined}
+        data-leaving={row.name}
+      >
         <span className="fm-devices-dot" data-tone={away ? undefined : "ok"} />
         <span className="fm-devices-text">
           <span className="fm-devices-question">
@@ -167,7 +169,10 @@ function FirstMateRowView({
       <span className="fm-devices-dot" data-tone={tone} />
       <span className="fm-devices-text">
         <span className="fm-devices-name">{row.name}</span>
-        <span className="fm-devices-detail">{detail}</span>
+        <span className="fm-devices-detail">
+          <span className="fm-first-mate-reach">{reachWords(row)}</span>
+          {more.length > 0 && ` · ${more.join(" · ")}`}
+        </span>
       </span>
       {!shown && (
         <Button

@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "first-mate-shown-stands-out",
+      "kind": "improvement",
+      "title": "The first mate the window shows stands out in Settings",
+      "body": "In Settings → Devices, under Your first mates, the row of the first mate the window shows is now highlighted, and only its dot glows. The others keep their dot's color, so you can still see whether each answers from here.",
+      "area": "devices",
+      "picture": {
+        "dark": "first-mate-shown-stands-out-dark.webp",
+        "light": "first-mate-shown-stands-out-light.webp",
+        "alt": "Your first mates in Settings, Devices: the MacBook Pro row, shown now, is highlighted with a glowing dot, and the Mac mini row above it is quieter, with Show beside it"
+      },
+      "noDocsSite": "The docs site does not describe how the rows of the first mates list in Settings look.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}
