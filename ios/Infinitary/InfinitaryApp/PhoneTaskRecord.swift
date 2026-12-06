@@ -29,6 +29,7 @@ struct PhoneTaskRecord: View {
     @State private var steerLoading = false
     @FocusState private var steerFocused: Bool
     @Environment(\.phoneRecordInPlace) private var inPlace
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var busy = false
     @State private var pressed: String?
     @State private var problem: String?
@@ -130,24 +131,35 @@ struct PhoneTaskRecord: View {
         }
     }
 
+    // Five or six tabs outgrow a phone's width: the strip scrolls sideways and keeps the shown
+    // tab in view, so no label breaks inside a word.
     private func tabStrip(_ tabs: [PhoneRecord.Tab], shown: String) -> some View {
+        ScrollViewReader { strip in
+            ScrollView(.horizontal, showsIndicators: false) {
+                tabButtons(tabs, shown: shown)
+            }
+            .onChange(of: shown) { _, now in withAnimation(reduceMotion ? nil : .default) { strip.scrollTo(now) } }
+        }.overlay(alignment: .bottom) { Rectangle().fill(PhoneTheme.line).frame(height: 1) }
+    }
+
+    private func tabButtons(_ tabs: [PhoneRecord.Tab], shown: String) -> some View {
         HStack(spacing: PhoneTheme.space5) {
             ForEach(tabs, id: \.id) { item in
                 let current = item.id == shown
                 Button { tab = item.id } label: {
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
-                        Text(item.label)
+                        Text(item.label).lineLimit(1)
                         if let count = item.count { Text("\(count)").font(PhoneFont.micro).foregroundStyle(PhoneTheme.muted) }
-                    }.font(PhoneFont.callout).foregroundStyle(current ? PhoneTheme.text : PhoneTheme.secondary)
+                    }.fixedSize().font(PhoneFont.callout).foregroundStyle(current ? PhoneTheme.text : PhoneTheme.secondary)
                         .frame(minHeight: 44)
                         .overlay(alignment: .bottom) { if current { Rectangle().fill(PhoneTheme.accent).frame(height: 2) } }
                         .contentShape(Rectangle())
                 }.buttonStyle(.plain).accessibilityLabel(item.label)
                     .accessibilityValue(item.count.map { "\($0)" } ?? "")
                     .accessibilityAddTraits(current ? .isSelected : []).accessibilityIdentifier("record-tab-\(item.id)")
+                    .id(item.id)
             }
-            Spacer(minLength: 0)
-        }.overlay(alignment: .bottom) { Rectangle().fill(PhoneTheme.line).frame(height: 1) }
+        }
     }
 
     // MARK: Info (RecordHead and TaskFactRows)
