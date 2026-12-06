@@ -9,6 +9,7 @@ import type { CardDraft } from "@shared/cardDrafts";
 import type { Card } from "@shared/cards";
 import { deviceGrantSchema } from "@shared/devices";
 import { type FirstMatesView, OWN_FIRST_MATE } from "@shared/firstMates";
+import { HOME_UPDATE_STATUS } from "@shared/homeUpdate";
 import * as m from "@shared/i18n/messages.generated";
 import { PROTOCOL_VERSION } from "@shared/ipc";
 import { DEFAULT_LAYOUT } from "@shared/preferences";
@@ -378,6 +379,22 @@ describe("several first mates on one computer", () => {
     ).toBe("not-answering");
     pro.restart();
     await air.until(() => reach() === "answers");
+  });
+
+  // The captain's choice on INF-9801's review (F10): Update app pressed on this computer's row
+  // there works for a first mate not shown, catching up to its version.
+  it("catches up to a first mate not shown when Update app is pressed on this computer's row there", async () => {
+    const pro = await otherMac();
+    const air = used();
+    await air.shell.start();
+    await air.shell.join(await pro.link("mac"));
+    await air.until(() => air.view().contact === "in-reach");
+    await air.shell.show(OWN_FIRST_MATE);
+    const asks = () => pro.asked.filter((channel) => channel === HOME_UPDATE_STATUS).length;
+    const before = asks();
+    const [device] = pro.pairing.list();
+    expect(pro.updateApp(device?.id ?? "")).toBe(true);
+    await air.until(() => asks() > before);
   });
 
   // The plan's piece 2: "Its cards post here under that first mate's own Notifications switch,

@@ -9,6 +9,7 @@ import type { Core } from "@core/index";
 import { SomeoneHere } from "@core/someoneHere";
 import { buildUpdateTarget } from "@core/update/updateChannels";
 import { createUpdateChecker, type UpdateChecker } from "@core/update/updateChecker";
+import { APP_UPDATE_LIVE } from "@shared/appFollow";
 import type { Card } from "@shared/cards";
 import type { DeviceKind } from "@shared/devices";
 import { HOME_CAPABILITIES } from "@shared/ipc";
@@ -184,6 +185,9 @@ export async function otherMac(
     /** Fix it on a Mac's row: that Mac's window, connected now, checks its work again. */
     fixWork: (deviceId: string) =>
       connection?.liveToView(deviceId, WORK_SETUP_LIVE, { deviceId }) ?? false,
+    /** Update app on a Mac's row: that Mac's window, connected now, catches up to this one's version. */
+    updateApp: (deviceId: string) =>
+      connection?.liveToView(deviceId, APP_UPDATE_LIVE, { deviceId }) ?? false,
     show: (cards: Card[]) => {
       stage.cards = cards;
       events.emit("inf:cards", cards);

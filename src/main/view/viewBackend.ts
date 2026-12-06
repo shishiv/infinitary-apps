@@ -328,9 +328,10 @@ export type ViewBackendOptions = {
   /**
    * A link kept to a first mate the window does not show (docs/view.md,
    * "Several first mates"): until `showing(true)` it opens no page, catches
-   * no sign-in's return, follows no version, takes no Update app press,
-   * writes no look and answers no ask about the window, since the window is
-   * another first mate's. Its cards still notify.
+   * no sign-in's return, follows no version of its own accord, writes no
+   * look and answers no ask about the window, since the window is another
+   * first mate's. Its cards still notify, and Update app pressed on this
+   * computer's row there still catches up to that computer's version.
    */
   background?: boolean;
 };
@@ -549,11 +550,7 @@ export class ViewBackend {
         // Update app on this app's row there: catch up now, and start again once no words are left unsent.
         if (channel === APP_UPDATE_LIVE) {
           const ask = appUpdateAskSchema.safeParse(payload);
-          if (
-            ask.success &&
-            ask.data.deviceId === options.record.grant.deviceId &&
-            !this.background
-          )
+          if (ask.success && ask.data.deviceId === options.record.grant.deviceId)
             this.follows.askedNow();
         }
         // Fix it on this Mac's row there.
@@ -1012,8 +1009,9 @@ export class ViewBackend {
 
   /**
    * The window shows this first mate now, or another (docs/view.md, "Several
-   * first mates"): only the shown one's link follows its version, so a first
-   * mate kept in the background never starts this app over.
+   * first mates"): only the shown one's link follows its version unasked, so
+   * a first mate kept in the background starts this app over only when
+   * Update app is pressed on this computer's row there.
    */
   showing(shown: boolean): void {
     if (this.background !== shown || this.disposed) return;
