@@ -83,7 +83,7 @@ A computer that has its own first mate, or runs work for one, only controls the 
 
 With more than one, the top left of the window names the first mate shown.
 Press it, or ⌘I (Ctrl+I on Linux and Windows), to switch: the menu lists each first mate and whether it answers from here, then **Add another first mate** and **Manage first mates**.
-While another first mate is shown, the one on this computer sends its cards as notifications; click one to show that first mate.
+Every first mate you keep that is not shown sends its cards here as notifications, each named for its first mate; click one to show that first mate and its card.
 
 **Leave** acts on the first mate shown, and the window then shows the one you showed before it.
 

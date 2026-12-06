@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "6611076f89277d62"
   "#keep-several-first-mates":
-    "806b71a65ad40229"
+    "decff17a7e449bcd"
   "#rename-a-computer":
     "b1feef273d5da84f"
   "#a-computer-that-runs-work":
@@ -114,7 +114,7 @@ Una computadora que tiene su propio primer oficial, o ejecuta trabajo para uno, 
 
 Con más de uno, la esquina superior izquierda de la ventana nombra al primer oficial que se muestra.
 Púlsala, o pulsa ⌘I (Ctrl+I en Linux y Windows), para cambiar: el menú lista cada primer oficial y si responde desde aquí, y luego **Añadir otro primer oficial** y **Gestionar primeros oficiales**.
-Mientras se muestra otro primer oficial, el de esta computadora envía sus tarjetas como notificaciones; haz clic en una para mostrar ese primer oficial.
+Cada primer oficial que conservas y no se muestra envía sus tarjetas aquí como notificaciones, cada una con su nombre; haz clic en una para mostrar ese primer oficial y su tarjeta.
 
 **Salir** actúa sobre el primer oficial que se muestra, y la ventana muestra después el que mostrabas antes.
 

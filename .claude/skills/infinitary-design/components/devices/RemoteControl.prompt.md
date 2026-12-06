@@ -60,13 +60,13 @@ With more than one, the line is a button, the switcher: the line it would show, 
 For this computer's own first mate the line reads an `ok` dot, "Your first mate on" at `--text-sm --fg-2` and this computer's name at `--text-base --fg-1` weight 500; for another, the Controlling line with its contact.
 Its name for a screen reader is "Switch first mate, showing MacBook Pro", and its tooltip "Switch first mate ⌘I".
 A press or ⌘I opens a `MenuPanel` in place, 4 px under the line and at least 240 px wide, named "Your first mates":
-- each first mate by its computer's name, the shown one checked, with a `--text-sm --fg-2` line under it: "Shown now", "On this computer" for this computer's own, "Answers now", "Not answering from here", or "Checking…" while the check runs;
+- each first mate by its computer's name, the shown one checked, with a `--text-sm --fg-2` line under it: "Shown now", "On this computer" for this computer's own, "Answers now", "Not answering from here", or "Checking…" while its link dials;
 - a separator, then "Add another first mate" and "Manage first mates", which open Settings → Devices at its first mates, Add another first mate's chips focused for the first.
 
 Focus lands on the shown one; the arrows walk the items, Return or Space picks, and Escape closes the menu and returns focus to the line.
 Picking another starts the window over on it, as joining does; picking the shown one only closes the menu.
 Command search lists each as "Show your first mate on MacBook Pro" under the group "First mates", the shown one marked off with "It is shown now".
-While another first mate is shown, this computer's own first mate's new cards are notifications, with the window in front too, and a click shows it and opens the card.
+Every first mate not shown, this computer's own included, posts its new cards as notifications under its own Notifications switch, with the window in front too, each with its first mate's name as the subtitle; a click shows that first mate and opens the card.
 The window never switches by itself.
 
 **Live, catching up or out of reach.**

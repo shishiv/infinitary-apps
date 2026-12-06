@@ -92,8 +92,15 @@ export async function otherMac(
   const returns: unknown[] = [];
   /** What each Mac's window said of its work half, by the Mac the connection named. */
   const workSetups: { view: string | undefined; report: unknown }[] = [];
+  /** What each computer's window said of itself, newest last: whether it is in front and whether someone is there. */
+  const windowSaid: { channel: "inf:window:front" | "inf:window:someone-here"; said: unknown }[] =
+    [];
   const dispatch = (async (channel, args, actor, viewer) => {
     asked.push(channel);
+    if (channel === "inf:window:front" || channel === "inf:window:someone-here") {
+      windowSaid.push({ channel, said: (args as unknown[])[0] });
+      return { ok: true };
+    }
     if (channel === "inf:devices:work-setup") {
       workSetups.push({
         view: actor?.kind === "captain" ? actor.view : undefined,
@@ -167,6 +174,10 @@ export async function otherMac(
     pages,
     returns,
     workSetups,
+    windowSaid,
+    /** The newest word a window said on `channel`, or undefined while none has. */
+    lastSaid: (channel: "inf:window:front" | "inf:window:someone-here") =>
+      windowSaid.filter((each) => each.channel === channel).at(-1)?.said,
     events,
     pairing,
     at,

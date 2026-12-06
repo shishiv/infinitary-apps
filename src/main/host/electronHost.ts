@@ -18,6 +18,7 @@ import { openExternalOnLinux } from "./linuxOpenExternal";
 import { createLinuxSecretClipboard } from "./linuxSecretClipboard";
 import { macUpdateStandIn } from "./macUpdateStandIn";
 import { createMacUpdateDriver } from "./macUpdates";
+import type { NotificationParts, PostedNotification } from "./notificationCenterStandIn";
 import { captureDockedPanel } from "./panelCapture";
 import { createPanelProcessSpawner } from "./panelProcess";
 import { createProgramProcessSpawner } from "./programProcess";
@@ -36,6 +37,11 @@ const defaultOpenExternal = shell.openExternal;
  */
 
 export type ElectronHostOptions = {
+  /**
+   * Posts a notification where a development or test run stands in the
+   * Notification Center (./notificationCenterStandIn.ts); Electron's own when absent.
+   */
+  notificationCenter?: (parts: NotificationParts) => PostedNotification;
   /** The frame realm's library this build made (`HostCapabilities.frameLib`). */
   frameLib?: HostCapabilities["frameLib"];
   /** Settle running work before Squirrel replaces and restarts this app. */
@@ -176,7 +182,7 @@ function platformSecretClipboard(): SecretClipboard | undefined {
 }
 
 /** The notifications on screen, the newest for each card, held so each still hears its click. */
-const shownNotifications = new Map<string, Notification>();
+const shownNotifications = new Map<string, PostedNotification>();
 
 export function createElectronHost(options: ElectronHostOptions = {}): HostCapabilities {
   const {
@@ -260,10 +266,19 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
       else app.quit();
     },
     notifications: {
-      supported: () => !isolatedUserDataDir && Notification.isSupported(),
+      supported: () =>
+        options.notificationCenter !== undefined ||
+        (!isolatedUserDataDir && Notification.isSupported()),
       focused: () => appWindows().some((win) => win.isFocused()),
-      show: ({ title, body, cardId, opening }) => {
-        const notification = new Notification({ title, body, silent: true });
+      show: ({ title, subtitle, body, cardId, opening }) => {
+        // Only macOS draws a subtitle; elsewhere the name leads the body.
+        const parts: NotificationParts =
+          subtitle && hostPlatform() !== "darwin"
+            ? { title, body: `${subtitle}\n${body}`, silent: true }
+            : { title, ...(subtitle ? { subtitle } : {}), body, silent: true };
+        const notification: PostedNotification = options.notificationCenter
+          ? options.notificationCenter(parts)
+          : new Notification(parts);
         if (cardId) noteNoticedCard(cardId);
         // Held until it goes, the newest for each card: a notification the
         // collector took hears no click (Windows' among them).

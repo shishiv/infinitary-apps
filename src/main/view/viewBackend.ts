@@ -325,6 +325,13 @@ export type ViewBackendOptions = {
   wordsLeft?: () => boolean;
   /** The first mate there said the captain acted on a phone (`inf:window:captain-on-phone`). */
   phoneActed?: () => void;
+  /**
+   * A link kept to a first mate the window does not show (docs/view.md,
+   * "Several first mates"): until `showing(true)` it opens no page, catches
+   * no sign-in's return, follows no version and answers no ask about the
+   * window, since the window is another first mate's. Its cards still notify.
+   */
+  background?: boolean;
 };
 
 /** What this Mac's window found of its work half, told to its home (`work-setup.md`). */
@@ -405,10 +412,13 @@ export class ViewBackend {
   private workThere: { inReach: boolean; workSetup?: DeviceWorkSetup } | null = null;
   /** This app catching up with the other Mac's version (docs/view.md, "Following the home's version"). */
   private readonly follows: AppFollowsHome;
+  /** The window shows another first mate (`ViewBackendOptions.background`). */
+  private background: boolean;
 
   constructor(private readonly options: ViewBackendOptions) {
     this.joined = options.joined;
     this.record = options.record;
+    this.background = options.background ?? false;
     this.look = new ViewLook(
       options.lookStore ?? options.joined,
       (value) => options.broadcast("inf:shell:preferences", value),
@@ -547,8 +557,8 @@ export class ViewBackend {
           if (ask.success && ask.data.deviceId === options.record.grant.deviceId)
             options.onSetUpWork?.();
         }
-        // A Settings change the first mate there asked of this Mac's own window.
-        if (channel === WINDOW_ASK_LIVE)
+        // A Settings change the first mate there asked of this Mac's own window, while it shows that first mate.
+        if (channel === WINDOW_ASK_LIVE && !this.background)
           void answerWindowAsk(
             payload,
             options.record.grant.deviceId,
@@ -594,8 +604,8 @@ export class ViewBackend {
         // A new connection: the other Mac forgot every watch with the last one.
         this.browsers.again();
         options.onConnected?.();
-        // A home on a newer version has this app follow it.
-        this.follows.connected();
+        // A home on a newer version has this app follow it, while the window shows it.
+        if (!this.background) this.follows.connected();
         // Read again whole - at the start too - what the other Mac holds is
         // old news here, as restored cards are there. A replay needs
         // nothing: the missed pushes follow, and a card that became ready
@@ -996,6 +1006,18 @@ export class ViewBackend {
   }
 
   /**
+   * The window shows this first mate now, or another (docs/view.md, "Several
+   * first mates"): only the shown one's link follows its version, so a first
+   * mate kept in the background never starts this app over.
+   */
+  showing(shown: boolean): void {
+    if (this.background !== shown || this.disposed) return;
+    this.background = !shown;
+    if (!shown) this.follows.lost();
+    else if (this.link.state().contact === "in-reach") this.follows.connected();
+  }
+
+  /**
    * Who uses this app may have changed, such as a window's words sent: a
    * version waiting for nobody to use it starts now if nobody does.
    */
@@ -1121,7 +1143,7 @@ export class ViewBackend {
    * a welcome sent again after a drop is old news and is not opened.
    */
   private openPage(payload: unknown, replayed: boolean): void {
-    if (replayed || !this.options.openPage) return;
+    if (replayed || !this.options.openPage || this.background) return;
     const page = openPageSchema.safeParse(payload);
     if (!page.success) return;
     void this.options.openPage(page.data.url).catch(() => {
@@ -1138,7 +1160,7 @@ export class ViewBackend {
    * here, Settings asks for the address the browser ended on instead.
    */
   private async openSignInPage(payload: unknown, replayed: boolean): Promise<void> {
-    if (replayed || !this.options.openPage || this.disposed) return;
+    if (replayed || !this.options.openPage || this.disposed || this.background) return;
     const page = signInPageSchema.safeParse(payload);
     if (!page.success) return;
     this.endSignInReturn();

@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "6611076f89277d62"
   "#keep-several-first-mates":
-    "806b71a65ad40229"
+    "decff17a7e449bcd"
   "#rename-a-computer":
     "b1feef273d5da84f"
   "#a-computer-that-runs-work":
@@ -114,7 +114,7 @@ Un ordinateur qui a son propre second, ou qui exécute le travail d'un second, n
 
 Avec plus d'un, le coin supérieur gauche de la fenêtre nomme le second montré.
 Cliquez dessus, ou appuyez sur ⌘I (Ctrl+I sous Linux et Windows), pour changer : le menu liste chaque second et s'il répond d'ici, puis **Ajouter un autre second** et **Gérer les seconds**.
-Pendant qu'un autre second est montré, celui de cet ordinateur envoie ses cartes en notifications ; cliquez sur l'une d'elles pour montrer ce second.
+Chaque second que vous gardez et qui n'est pas montré envoie ses cartes ici en notifications, chacune à son nom ; cliquez sur l'une d'elles pour montrer ce second et sa carte.
 
 **Quitter** agit sur le second montré, et la fenêtre montre ensuite celui que vous montriez avant.
 

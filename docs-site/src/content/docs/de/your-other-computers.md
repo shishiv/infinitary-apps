@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "6611076f89277d62"
   "#keep-several-first-mates":
-    "806b71a65ad40229"
+    "decff17a7e449bcd"
   "#rename-a-computer":
     "b1feef273d5da84f"
   "#a-computer-that-runs-work":
@@ -114,7 +114,7 @@ Ein Computer, der einen eigenen ersten Offizier hat oder Arbeit für einen ausf�
 
 Bei mehr als einem nennt die obere linke Ecke des Fensters den gezeigten ersten Offizier.
 Drück darauf oder auf ⌘I (Strg+I unter Linux und Windows), um zu wechseln: Das Menü listet jeden ersten Offizier und ob er von hier antwortet, dann **Weiteren ersten Offizier hinzufügen** und **Erste Offiziere verwalten**.
-Während ein anderer erster Offizier gezeigt wird, schickt der auf diesem Computer seine Karten als Mitteilungen; klick auf eine, um diesen ersten Offizier zu zeigen.
+Jeder erste Offizier, den du behältst und der gerade nicht gezeigt wird, schickt seine Karten hierher als Mitteilungen, jede mit seinem Namen; klick auf eine, um diesen ersten Offizier und seine Karte zu zeigen.
 
 **Verlassen** gilt für den gezeigten ersten Offizier, und das Fenster zeigt danach den, den du davor gezeigt hast.
 

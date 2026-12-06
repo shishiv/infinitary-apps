@@ -1,11 +1,16 @@
 import { type ElectronApplication, expect, type Page, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import {
+  STOOD_IN_NOTIFICATIONS,
+  type StoodInNotification,
+} from "../../src/main/host/notificationCenterStandIn";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
+import { say } from "./claudeSeat";
 import { openDevices } from "./deviceFixtures";
 import { launchApp } from "./launch";
-import { startMockProvider } from "./mockProvider";
+import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE, startMockProvider } from "./mockProvider";
 import { shownCard } from "./stack";
 import { pressWindowKey, untilWindowCommands } from "./windowKeys";
 
@@ -13,7 +18,9 @@ import { pressWindowKey, untilWindowCommands } from "./windowKeys";
  * The several first mates plan (docs/view.md, "Several first mates"): a
  * desktop whose own first mate was used joins another computer's first mate
  * beside it, switches between the two from the top line by its key, and
- * Leave acts on the shown one alone.
+ * Leave acts on the shown one alone. The plan's piece 2: the first mate not
+ * shown keeps its link, so its cards post here and a click shows it, and its
+ * removal there forgets it alone.
  */
 
 /** A card on a first mate's stage, so its window is told apart and its first mate counts as used. */
@@ -31,6 +38,33 @@ function seedCard(dir: string, title: string) {
     actions: [],
   });
   db.close();
+}
+
+/** What the app posted to its stood-in Notification Center (src/main/host/notificationCenterStandIn.ts). */
+function posted(app: ElectronApplication) {
+  return app.evaluate(
+    (_electron, key) =>
+      (
+        (globalThis as Record<symbol, unknown>)[Symbol.for(key)] as
+          | Omit<StoodInNotification, "click">[]
+          | undefined
+      )?.map(({ title, subtitle, body }) => ({ title, subtitle, body })) ?? [],
+    STOOD_IN_NOTIFICATIONS.description ?? "",
+  );
+}
+
+/** Clicks the newest notification from the first mate named, as a click in Notification Center does. */
+function clickFrom(app: ElectronApplication, name: string) {
+  return app.evaluate(
+    (_electron, [key, from]) => {
+      const all = (globalThis as Record<symbol, unknown>)[Symbol.for(key)] as StoodInNotification[];
+      all
+        .filter((each) => each.subtitle === from)
+        .at(-1)
+        ?.click();
+    },
+    [STOOD_IN_NOTIFICATIONS.description ?? "", name] as const,
+  );
 }
 
 /** Opens the top line's menu by its key and shows the first mate named, from the keyboard alone. */
@@ -53,7 +87,7 @@ async function pick(app: ElectronApplication, page: Page, name: string) {
 }
 
 test("keeps its own first mate beside another computer's, switches by the top line's key, and leaves one", async () => {
-  test.setTimeout(240_000);
+  test.setTimeout(360_000);
   const homePro = scratchDir("several-first-mates-pro-");
   seedCard(homePro, "Chart the harbour");
   const homeMini = scratchDir("several-first-mates-mini-");
@@ -67,7 +101,7 @@ test("keeps its own first mate beside another computer's, switches by the top li
   const mini = await launchApp({
     userDataDir: homeMini,
     reuseMockProvider: provider,
-    env: { INFINITARY_DEVICE_NAME: "Mac mini" },
+    env: { INFINITARY_DEVICE_NAME: "Mac mini", INFINITARY_NOTIFICATIONS_STAND_IN: "1" },
   });
   try {
     const { page } = mini;
@@ -106,6 +140,39 @@ test("keeps its own first mate beside another computer's, switches by the top li
       await expect(shownCard(page, "Chart the harbour")).toBeVisible({ timeout: 30_000 });
     });
 
+    await test.step("hears the first mate not shown and opens its card from a notification", async () => {
+      await pick(mini.app, page, "Mac mini");
+      await expect(shownCard(page, "Paint the boathouse")).toBeVisible({ timeout: 30_000 });
+      // Its link stays open in the background: the menu reads that it answers from here.
+      await untilWindowCommands(page, 30_000);
+      await pressWindowKey(mini.app, "i", ["meta"]);
+      const menu = page.getByRole("menu", { name: m.devicesFirstMatesMenu() });
+      await expect(menu.getByRole("menuitemradio", { name: /^MacBook Pro/ })).toContainText(
+        m.devicesFirstMatesAnswers(),
+      );
+      await page.keyboard.press("Escape");
+      // MacBook Pro's first mate answers with a card while Mac mini's window shows its own.
+      await say(pro.page, `${ANSWER_PROMPT_MARKER} is the harbour charted?`);
+      await expect
+        .poll(
+          async () => (await posted(mini.app)).some((each) => each.subtitle === "MacBook Pro"),
+          {
+            timeout: 60_000,
+          },
+        )
+        .toBe(true);
+      await expect(shownCard(page, MOCK_ANSWER_TITLE)).toHaveCount(0);
+      await clickFrom(mini.app, "MacBook Pro");
+      await expect(page.locator("[data-remote-control]")).toHaveAttribute(
+        "data-remote-control",
+        "in-reach",
+        { timeout: 30_000 },
+      );
+      // MacBook Pro's first mate is the one shown, with the card the notification named in front.
+      await expect(page.locator("[data-first-mate-own]")).toHaveCount(0);
+      await expect(shownCard(page, MOCK_ANSWER_TITLE)).toBeVisible({ timeout: 30_000 });
+    });
+
     await test.step("Leave acts on the shown first mate and shows its own again", async () => {
       await openDevices(page);
       const rows = page.locator("[data-first-mate-row]");
@@ -122,6 +189,24 @@ test("keeps its own first mate beside another computer's, switches by the top li
       await expect
         .poll(() => pro.page.evaluate(() => window.infinitary.devices.list()))
         .toEqual([]);
+    });
+
+    await test.step("forgets the first mate not shown when it removes this computer", async () => {
+      const invite = await pro.page.evaluate(() =>
+        window.infinitary.devices.invite({ kind: "mac" }),
+      );
+      await page.evaluate((link) => {
+        void window.infinitary.devices.join(link);
+      }, invite.link);
+      await expect(page.locator("[data-first-mate-switcher]")).toBeVisible({ timeout: 60_000 });
+      await pick(mini.app, page, "Mac mini");
+      await expect(page.locator("[data-first-mate-own]")).toBeVisible({ timeout: 30_000 });
+      const [device] = await pro.page.evaluate(() => window.infinitary.devices.list());
+      expect(device?.name).toBe("Mac mini");
+      await pro.page.evaluate((id) => window.infinitary.devices.remove(id), device?.id ?? "");
+      // Mac mini forgets MacBook Pro alone and keeps showing its own first mate.
+      await expect(page.locator("[data-first-mate-switcher]")).toHaveCount(0, { timeout: 30_000 });
+      await expect(shownCard(page, "Paint the boathouse")).toBeVisible();
     });
   } finally {
     await mini.close();

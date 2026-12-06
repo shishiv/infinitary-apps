@@ -75,6 +75,8 @@ export type HostNotifications = {
    */
   show: (notification: {
     title: string;
+    /** Which first mate it is from, while this computer keeps more than one (docs/view.md, "Notifications"). */
+    subtitle?: string;
     body: string;
     cardId?: string;
     opening?: () => Promise<boolean>;

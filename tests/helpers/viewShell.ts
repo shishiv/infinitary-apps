@@ -96,7 +96,8 @@ export function viewShell(
     },
     restartWindows,
     relaunch,
-    view: {
+    // A test may stand in its own links to the first mates it keeps.
+    view: more.view ?? {
       link: (options) =>
         new HomeLink({
           ...options,

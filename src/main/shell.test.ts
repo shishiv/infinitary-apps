@@ -5,6 +5,8 @@ import { join } from "node:path";
 import type { BrowserViewer } from "@core/browser/browserViews";
 import { CONTRACT_CHANGES } from "@core/connection/contractChanges";
 import { claimLink } from "@core/devices/dial";
+import { FirstMates } from "@core/devices/firstMates";
+import { createKeyIdentity } from "@core/devices/identity";
 import { JoinedHome } from "@core/devices/joinedHome";
 import { lockFolder } from "@core/helper/lock";
 import type { HomeHandOver } from "@core/homeMove/outgoing";
@@ -13,8 +15,8 @@ import { upgradeCommandFor } from "@core/update/updateChannels";
 import type { CardDraft } from "@shared/cardDrafts";
 import type { Card } from "@shared/cards";
 import { HERE } from "@shared/deviceNames";
-import type { ThisMac } from "@shared/devices";
-import { OWN_FIRST_MATE } from "@shared/firstMates";
+import { deviceGrantSchema, type ThisMac } from "@shared/devices";
+import { type FirstMatesView, OWN_FIRST_MATE } from "@shared/firstMates";
 import * as m from "@shared/i18n/messages.generated";
 import { PROTOCOL_MAJORS_BEHIND, PROTOCOL_VERSION } from "@shared/ipc";
 import { DEFAULT_SAVED_KEYMAP, presetKeymap } from "@shared/keymap";
@@ -1446,5 +1448,261 @@ describe("several first mates on one computer", () => {
     await air.shell.checkWork();
     expect(background).not.toHaveBeenCalled();
     expect(new JoinedHome(dataDir).read()).toBeNull();
+  });
+
+  // The plan's piece 2, "Hear every kept first mate's cards on a computer": "a background link to
+  // each kept first mate not shown. Each says its window is not in front, and says truthfully
+  // whether someone is here." and "showing a connected one needs no new dial".
+  it("keeps a link to the first mate not shown, from the start, which hears the window is not in front and whether someone is here, and shows it with no new dial", async () => {
+    const pro = await otherMac();
+    const air = used();
+    await air.shell.start();
+    await air.shell.join(await pro.link("mac"));
+    await air.until(() => air.view().contact === "in-reach");
+    const proId = air.shell.firstMatesView().shown;
+    // Shown, it hears the window come to the front, and someone here with it (a computer that cannot tell).
+    air.shell.windowFront(true);
+    await air.until(() => pro.lastSaid("inf:window:front") === true);
+    await air.until(() => pro.lastSaid("inf:window:someone-here") === true);
+    const dials = air.sockets.length;
+
+    await air.shell.show(OWN_FIRST_MATE);
+    // In the background its link stays open, and it hears the window is not its own.
+    await air.until(() => pro.lastSaid("inf:window:front") === false);
+    expect(air.sockets).toHaveLength(dials);
+    expect(air.shell.firstMatesView().rows.find((row) => row.id === proId)?.reach).toBe("answers");
+    const fronts = pro.windowSaid.filter(({ channel }) => channel === "inf:window:front").length;
+    // The window coming to the front again is this computer's own first mate's: the other hears nothing of it.
+    air.shell.windowFront(false);
+    air.shell.windowFront(true);
+    await air.until(
+      () =>
+        pro.windowSaid.filter(({ channel }) => channel === "inf:window:someone-here").at(-1)
+          ?.said === true &&
+        pro.windowSaid.filter(({ channel }) => channel === "inf:window:someone-here").length >= 3,
+    );
+    expect(pro.windowSaid.filter(({ channel }) => channel === "inf:window:front")).toHaveLength(
+      fronts,
+    );
+    // Whether someone is here, it hears each change of, shown or not.
+    air.shell.windowFront(false);
+    await air.until(() => pro.lastSaid("inf:window:someone-here") === false);
+    air.shell.windowFront(true);
+    await air.until(() => pro.lastSaid("inf:window:someone-here") === true);
+    expect(pro.lastSaid("inf:window:front")).toBe(false);
+
+    // Shown again over the link already open: no new dial, and it hears the window is in front.
+    await air.shell.show(proId);
+    await air.until(() => pro.lastSaid("inf:window:front") === true);
+    expect(air.sockets).toHaveLength(dials);
+    expect(air.view()).toMatchObject({ contact: "in-reach", name: "MacBook Pro" });
+
+    // At the app's next start, showing its own first mate, it opens the link to it unshown.
+    await air.shell.show(OWN_FIRST_MATE);
+    await air.shell.dispose();
+    const again = shell(air.joined.folder());
+    await again.shell.start();
+    expect(again.shell.firstMatesView().shown).toBe(OWN_FIRST_MATE);
+    await again.until(
+      () => again.shell.firstMatesView().rows.find((row) => row.id === proId)?.reach === "answers",
+    );
+    expect(again.sockets).toHaveLength(1);
+  });
+
+  // Formal verification, bounded check, of the plan's piece 2: "a background link to each kept
+  // first mate not shown. Each says its window is not in front". Rule: after any order of the
+  // window coming to the front or leaving it and switches between the first mates kept, each
+  // kept first mate's last word heard is that the window is in front exactly when it is the one
+  // shown and the window is in front. Every order of four such steps, checked after each step,
+  // so every shorter order is checked too, on the real shell and links over stand-in connections.
+  it("tells only the shown first mate the window is in front, after every order of up to four front changes and switches", async () => {
+    const steps = ["front", "back", OWN_FIRST_MATE, "pro", "studio"] as const;
+    const orders: (typeof steps)[number][][] = [[]];
+    for (let depth = 0; depth < 4; depth++)
+      orders.splice(
+        0,
+        orders.length,
+        ...orders.flatMap((order) => steps.map((step) => [...order, step])),
+      );
+    expect(orders).toHaveLength(625);
+    // Grants as a pairing claim saves them, each from a home of its own, never dialed here.
+    const device = createKeyIdentity("MacBook Air");
+    const grant = (deviceId: string, n: number) =>
+      deviceGrantSchema.parse({
+        at: `192.168.1.${10 + n}:47615`,
+        homeKey: createKeyIdentity(`Home ${n}`).pin,
+        deviceId,
+        kind: "view",
+        key: device.key,
+        cert: device.cert,
+      });
+    const grants = { pro: grant("pro", 1), studio: grant("studio", 2) };
+    for (const order of orders) {
+      // What each kept first mate heard of the window's front, by its device's id on that first mate.
+      const heardFront = new Map<string, boolean>();
+      const dir = join(scratchDir("infinitary-shell-front-"), "joined");
+      const list = new FirstMates(dir);
+      const ids = {
+        pro: list.add(grants.pro, 1, "MacBook Pro"),
+        studio: list.add(grants.studio, 2, "Studio"),
+      };
+      list.show(OWN_FIRST_MATE, 3);
+      const air = shell(dir, undefined, {
+        view: {
+          link: (options) => ({
+            start: () => {},
+            state: () => ({
+              contact: "in-reach",
+              access: "full",
+              homeVersion: PROTOCOL_VERSION,
+              homeChanges: [...CONTRACT_CHANGES.names],
+              name: null,
+              takesWork: null,
+              onHomeMac: null,
+              heardAt: null,
+              removed: false,
+            }),
+            invoke: (async (channel: string, args: unknown[]) => {
+              if (channel === "inf:window:front")
+                heardFront.set(options.grant.deviceId, args[0] === true);
+              if (channel === "inf:cards:list") return [];
+              return { ok: true };
+            }) as never,
+            leave: async () => true,
+            close: () => {},
+          }),
+        },
+      });
+      await air.shell.start();
+      let inFront = false;
+      let shownNow: string = OWN_FIRST_MATE;
+      for (const step of order) {
+        if (step === "front" || step === "back") {
+          inFront = step === "front";
+          air.shell.windowFront(inFront);
+        } else {
+          shownNow = step === OWN_FIRST_MATE ? step : ids[step];
+          await air.shell.show(shownNow);
+        }
+        for (const [name, id] of Object.entries(ids))
+          expect(heardFront.get(name) ?? false, `${order.join(" ")}: ${name} after ${step}`).toBe(
+            id === shownNow && inFront,
+          );
+      }
+      await air.shell.dispose();
+    }
+  }, 120_000);
+
+  // The plan's piece 2: "Reach marks come from the live links".
+  it("reads whether a first mate not shown answers from its live link", async () => {
+    const pro = await otherMac();
+    const air = used();
+    await air.shell.start();
+    await air.shell.join(await pro.link("mac"));
+    await air.until(() => air.view().contact === "in-reach");
+    const proId = air.shell.firstMatesView().shown;
+    await air.shell.show(OWN_FIRST_MATE);
+    const reach = () => air.shell.firstMatesView().rows.find((row) => row.id === proId)?.reach;
+    await air.until(() => reach() === "answers");
+    await pro.quit();
+    await air.until(() => reach() === "not-answering");
+    // Each change reaches the window's list as a push.
+    expect(
+      air.pushes
+        .filter(({ channel }) => channel === "inf:devices:first-mates")
+        .map(
+          ({ payload }) => (payload as FirstMatesView).rows.find((row) => row.id === proId)?.reach,
+        )
+        .at(-1),
+    ).toBe("not-answering");
+    pro.restart();
+    await air.until(() => reach() === "answers");
+  });
+
+  // The plan's piece 2: "Its cards post here under that first mate's own Notifications switch,
+  // its name as the subtitle while more than one is kept. A click shows that first mate, then
+  // opens its card at the front."
+  it("posts the first mate not shown's new card here under its own switch, named, and a click shows it", async () => {
+    const pro = await otherMac();
+    const old = shown("old", { title: "Already there" });
+    pro.show([old]);
+    const air = used();
+    await air.shell.start();
+    await air.shell.join(await pro.link("mac"));
+    await air.until(() => air.view().contact === "in-reach");
+    const proId = air.shell.firstMatesView().shown;
+    await air.shell.show(OWN_FIRST_MATE);
+    // The window is in front, showing this computer's own first mate.
+    air.window.focused = true;
+    const restarts = air.restartWindows.mock.calls.length;
+
+    pro.show([old, shown("report", { title: "Tests fixed", body: "<p>All green.</p>" })]);
+    await air.until(() => air.notified.length === 1);
+    expect(air.notified[0]).toMatchObject({
+      title: m.uiCardKindNote(),
+      subtitle: "MacBook Pro",
+      body: "Tests fixed\nAll green.",
+      cardId: "report",
+    });
+    // Nothing of its stage reaches the window, which shows another first mate.
+    expect(
+      air.pushes.filter(
+        ({ channel, payload }) =>
+          channel === "inf:cards" &&
+          Array.isArray(payload) &&
+          payload.some((card: Card) => card.id === "report"),
+      ),
+    ).toEqual([]);
+
+    // Its switch off, it posts nothing here.
+    pro.stage.notifications = false;
+    pro.show([...pro.stage.cards, shown("quiet", { title: "Not now" })]);
+    await air.until(
+      () => pro.asked.filter((asked) => asked === "inf:settings:notifications:get").length >= 2,
+    );
+    await air.shell.dispatch("inf:app:healthcheck", []);
+    expect(air.notified).toHaveLength(1);
+
+    // A click shows that first mate, and the windows start over to take its card.
+    const posted = air.notified[0] as { opening?: () => Promise<boolean> };
+    await expect(posted.opening?.()).resolves.toBe(true);
+    expect(air.shell.firstMatesView().shown).toBe(proId);
+    expect(air.restartWindows.mock.calls.length).toBeGreaterThan(restarts);
+    expect(air.view()).toMatchObject({ name: "MacBook Pro" });
+  });
+
+  // The plan's piece 2: "A removal heard on a background link forgets that one alone."
+  it("forgets a first mate not shown that removed this computer, and keeps every other", async () => {
+    const pro = await otherMac();
+    const studio = await otherMac();
+    const air = used();
+    await air.shell.start();
+    await air.shell.join(await pro.link("mac"));
+    await air.until(() => air.view().contact === "in-reach");
+    const proId = air.shell.firstMatesView().shown;
+    await air.shell.join(await studio.link("mac"));
+    await air.until(() => air.shell.firstMatesView().shown !== proId);
+    await air.until(() => air.view().contact === "in-reach");
+    const studioId = air.shell.firstMatesView().shown;
+    const studioGrant = air.shell.firstMates.store(studioId).read();
+    await air.until(
+      () => air.shell.firstMatesView().rows.find((row) => row.id === proId)?.reach === "answers",
+    );
+    const restarts = air.restartWindows.mock.calls.length;
+
+    // MacBook Pro takes this computer off its list while the window shows Studio.
+    const [device] = pro.pairing.list();
+    expect(device).toBeDefined();
+    pro.pairing.remove(device?.id ?? "");
+    await air.until(() => air.shell.firstMatesView().rows.every((row) => row.id !== proId));
+    expect(air.shell.firstMatesView()).toMatchObject({
+      shown: studioId,
+      rows: [{ id: OWN_FIRST_MATE }, { id: studioId }],
+    });
+    // Studio's grant and link stay as they were, and the window did not start over.
+    expect(air.shell.firstMates.store(studioId).read()).toEqual(studioGrant);
+    expect(air.view()).toMatchObject({ contact: "in-reach" });
+    expect(air.restartWindows.mock.calls.length).toBe(restarts);
+    expect(studio.pairing.list().map((each) => each.name)).toEqual(["MacBook Air"]);
   });
 });

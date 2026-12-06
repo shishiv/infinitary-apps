@@ -9,7 +9,7 @@ source:
   "#control-your-first-mate-from-another-computer":
     "6611076f89277d62"
   "#keep-several-first-mates":
-    "806b71a65ad40229"
+    "decff17a7e449bcd"
   "#rename-a-computer":
     "b1feef273d5da84f"
   "#a-computer-that-runs-work":
@@ -114,7 +114,7 @@ Um computador que tem seu próprio imediato, ou executa trabalho para um, só co
 
 Com mais de um, o canto superior esquerdo da janela mostra o nome do imediato exibido.
 Clique nele, ou use ⌘I (Ctrl+I no Linux e no Windows), para trocar: o menu lista cada imediato e se ele responde daqui, depois **Adicionar outro imediato** e **Gerenciar imediatos**.
-Enquanto outro imediato é exibido, o deste computador envia seus cartões como notificações; clique em um para exibir esse imediato.
+Cada imediato que você mantém e não está exibido envia seus cartões para cá como notificações, cada uma com o nome dele; clique em uma para exibir esse imediato e o cartão.
 
 **Sair** age sobre o imediato exibido, e a janela então mostra o que você exibia antes.
 
