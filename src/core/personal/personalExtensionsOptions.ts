@@ -7,6 +7,7 @@ import type { PanelAskLine, PanelCaller, PanelIntegrationsReach } from "../integ
 import type { PanelRuntimes } from "../panels/panelRuntimes";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { InstalledRoot } from "./framedPanels";
+import type { PanelKeptFiles } from "./panelKeptFiles";
 import type { PanelMountsHolder } from "./panelMounts";
 import type { PanelFailingReadsOptions } from "./panelReadCounting";
 import type { PersonalStore } from "./personalStore";
@@ -84,6 +85,11 @@ export type PersonalExtensionsOptions = {
     askAgain: (panel: string, integration: string, action: string) => boolean;
     subscribe: (listener: () => void) => () => void;
   };
+  /**
+   * The files the captain's own panels keep for their pages to show
+   * (docs/personal-panels.md, "Files a panel shows"); absent, a keep is refused.
+   */
+  keptFiles?: PanelKeptFiles;
   /** The reads of the captain's own panels that keep failing; absent, nothing is counted. */
   failingReads?: PanelFailingReadsOptions;
 };

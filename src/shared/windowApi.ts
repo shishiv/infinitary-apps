@@ -1400,6 +1400,15 @@ export type FirstmateApi = {
       action: string,
       value: Record<string, unknown>,
     ) => Promise<{ ok: true } | { ok: false; text: string }>;
+    /**
+     * A panel page's Show on a file its server kept (`PanelProps.files.show`,
+     * docs/personal-panels.md "Files a panel shows"): opens it in the app's
+     * own viewer, judged by its own first bytes, or says why it opened none.
+     * Its pieces and Close are the card viewer's (`cards.viewPiece`, `cards.closeView`).
+     */
+    viewKeptFile: (extensionId: string, fileId: string) => Promise<FileViewAnswer>;
+    /** The viewer's Save to Downloads on a panel's kept file, never over another file. */
+    saveKeptFile: (extensionId: string, fileId: string) => Promise<CardFileSaved>;
     invoke: (
       extensionId: string,
       action: string,

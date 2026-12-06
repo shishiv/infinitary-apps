@@ -84,6 +84,41 @@ Retry, and it stays stopped through restarts and through your next save until th
 presses Retry. Its store stays as it was. A slow `await` (a fetch, a command) is never
 stopped. When you fix a stopped panel, say so in your report: the captain's Retry starts it.
 
+## A PDF or a video the panel shows
+
+To show the captain a PDF, a video, a picture or a sound, keep it in `server.ts` and show it
+from the panel. `await context.files.keep(path, { name })` copies the file at an absolute
+path into the panel's own kept files and answers `{ id, name, size, kind }`, `kind` one of
+`pdf`, `video`, `picture` or `sound`; `name` is what the viewer shows, the file's own name
+when left out. Store the answer, and in the panel call `props.files.show(id)` from a button's
+`onClick`: the app's own viewer opens over the window, with page and zoom for a PDF, play on
+the captain's press for a recording, Save and Close. It opens only on the captain's own click
+or key in the panel, so never call it from an effect or a timer; it answers `false` when it
+showed nothing. The panel never loads the file itself, so do not put a path or a file in an
+`<img>`, `<video>` or link.
+
+`keep` refuses, in words starting `Not kept:`, a relative path, a link, a folder, an empty
+file, the app's own sign-ins and keys, a file over 1 GB, a PDF over 256 MB, and a file whose
+own first bytes are not a PDF, an MP4, MOV, M4V or WebM video, a PNG, JPEG, WebP or GIF, or
+an MP3, M4A or WAV; its name never decides. Keeping the same bytes again keeps one copy. A
+panel keeps at most 2 GB, and a keep past it lets its oldest files go first, so keep what the
+captain will look at, not an archive. The copies go when the panel is removed.
+
+```ts
+// server.ts
+export const actions = {
+  fetchReport: async (_input, context) => {
+    const kept = await context.files.keep("/path/to/report.pdf", { name: "Boiler report.pdf" });
+    await context.db.set("report", kept);
+  },
+};
+```
+
+```tsx
+// panel.tsx
+<Button onClick={() => void files.show(report.id)}>Show report</Button>
+```
+
 ## Services outside the captain's projects: integrations
 
 A panel reaches GitHub, a calendar or any other service outside the captain's projects the

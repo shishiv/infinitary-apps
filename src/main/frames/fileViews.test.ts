@@ -100,6 +100,30 @@ describe("opening a view", () => {
   });
 });
 
+// Outside issue #623's plan, part 2: a file a panel's server kept opens in
+// the same viewer, read only through the panel's own kept-file read.
+describe("opening a view of a file a panel kept", () => {
+  it("reads it through the panel's kept-file read alone, judged by its own bytes", async () => {
+    const cards = cardFiles({});
+    const kept = cardFiles({ "report-id": REPORT, "note-id": NOTE });
+    const views = new FileViews(cards.read, () => PINS, minted(), kept.read);
+    expect(await views.openKept("reports", "report-id")).toMatchObject({
+      kind: "pdf",
+      name: "report-id",
+      bytes: REPORT.length,
+    });
+    expect(await views.openKept("reports", "note-id")).toEqual({ refused: "not-viewable" });
+    expect(await views.openKept("reports", "gone-id")).toEqual({ refused: "unreadable" });
+    expect(cards.reads).toEqual([]);
+    expect(kept.reads.map(([file]) => file)).toEqual(["report-id", "note-id", "gone-id"]);
+  });
+
+  it("opens nothing where the window has no kept-file read", async () => {
+    const views = new FileViews(cardFiles({ "report-id": REPORT }).read, () => PINS, minted());
+    expect(await views.openKept("reports", "report-id")).toEqual({ refused: "unreadable" });
+  });
+});
+
 describe("the viewer's document", () => {
   it("runs only the viewer's pinned scripts and reaches only its one file", async () => {
     const views = new FileViews(

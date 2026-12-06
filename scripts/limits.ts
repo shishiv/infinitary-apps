@@ -469,6 +469,19 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     PANEL_FILE_CAP: physical("mount refused in words that do not name the bound"),
     PANEL_BYTES_CAP: physical("mount refused in words that do not name the bound"),
   },
+  // The captain approved the plan that proposed 2 GB a panel (outside issue #623's plan, part 2).
+  "src/core/personal/panelKeptFiles.ts": {
+    PANEL_KEPT_FILES_MAX_BYTES: {
+      rests: "consent",
+      way: "the panel's oldest kept files go first, as context.files.keep's own words say; nothing is refused",
+    },
+    PANEL_KEPT_FILE_MAX_BYTES: physical(
+      "matches HANDOVER_FILE_BYTES (1 GB); the keep is refused in words naming 1 GB, and the panel shows a smaller file",
+    ),
+    NAME_MAX: physical(
+      "a card file's name holds at most 255 characters, as the Downloads a saved copy lands in do; refused in words naming the bound",
+    ),
+  },
   "src/core/personal/sequencesSkill.ts": {
     SEQUENCES_MAX_BYTES: physical("the built-in text serves; a feed line says the file is over 16 KB"),
   },

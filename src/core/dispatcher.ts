@@ -1434,6 +1434,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       const snapshot = services.personal.snapshot();
       return askedFromAView() ? { extensions: snapshot.extensions } : snapshot;
     },
+    "inf:plugins:kept-file": (panelId, fileId, offset) =>
+      services.personal.keptFilePiece(panelId, fileId, offset),
     "inf:plugins:files": async (request) => {
       if (request.draft && askedFromAView()) return null;
       const dir = services.personal.framePanelDir(

@@ -314,6 +314,30 @@ A `server.ts` runs only when its manifest says `"api": 2`.
 One written for the store that answered at once is refused before any of it runs, with the line saying what to change (`olderServerApiLine`), and its panel still draws.
 Nothing transforms saved data and nothing runs older code in the app's process: the captain's existing panels are updated by personal-workspace tasks.
 
+## Files a panel shows
+
+Outside issue #623 asks that a panel of the captain's own show a PDF or a video, such as a report its background work fetched, without leaving the app.
+A `server.ts` keeps a file with `context.files.keep(path, { name })`, and the panel's rail page or one of its cards shows it with `props.files.show(id)` in the app's own file viewer (`docs/live-prototype-security.md`, "The file viewer's frame").
+
+**Keeping.**
+`keep` answers `{ id, name, size, kind }` (`PanelKeptFile`, `src/shared/personal/contracts.ts`), or refuses in words that start `Not kept:` and say why.
+`PanelKeptFiles` (`src/core/personal/panelKeptFiles.ts`) is the one writer of every panel's kept files, in a folder of its own per panel under `panel-files/` in the app's data folder.
+It refuses a relative path, a link, a folder, an empty file, the app's own sign-ins and keys (`isProtectedFile`, `src/core/files/fileReach.ts`), a file over 1 GB, a file whose own first bytes say no kind the viewer shows, and a PDF over the viewer's 256 MB.
+It opens the file it looked at without following a link and copies from that open file, so a link swapped in after the look is refused, and a file rewritten while it copies is refused too.
+Each copy is named by its SHA-256 and its id is that hash's first 32 hex characters, so keeping the same bytes again keeps one copy, under the newest name, and makes it the newest.
+One panel keeps at most 2 GB (`PANEL_KEPT_FILES_MAX_BYTES`): a keep past it lets that panel's oldest files go first.
+The ask travels its own lane, `files`, so a long copy never holds a store write behind it.
+A crewmate's draft keeps into a slice of its own that no page shows, cleared when the draft ends and when the app starts.
+
+**Showing.**
+`files.show(id)` is the page's `files.show` frame action, declared only on a page of the captain's own panel with a `server.ts`, never on a draft's or an added panel's page, where it rejects.
+It opens the viewer only on the captain's own click or key while the panel's frame holds the window's focus (`frameHoldsFocus`), and answers `true` once it shows the file, `false` otherwise: a call from the page's script alone, or an id the panel does not keep, shows nothing.
+The window opens the view before anything shows (`PanelFileViewer`), and the viewer reads the file's pieces through the core's `inf:plugins:kept-file`, which answers only a file in that panel's own index; the panel's frame never loads the file and keeps `FRAME_CSP`.
+The viewer has Save, which copies the file into Downloads (`inf:plugins:save-kept-file`), and Close, which gives focus back to the frame that asked.
+
+**Letting go.**
+A panel's copies go when the captain removes it, with the Settings purge, and when a draft ends.
+
 ## A paused panel
 
 A `server.ts` written for a panel API this version no longer serves (`SERVED_PANEL_APIS`) is paused, not stopped (INF-2470).

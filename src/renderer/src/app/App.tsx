@@ -5,6 +5,7 @@ import { markShellPainted } from "../design/reveals";
 import { CommandStoppedNotice } from "../devices/CommandStopped";
 import { ViewPill } from "../devices/RemoteControl";
 import { PanelDrafts } from "../personal/PanelDrafts";
+import { PanelFileViewer } from "../personal/PanelFileViewer";
 import { guardFrameActivation } from "../plugins/frames/frameActivation";
 import { giveHandedFocusBack, guardFrameFocus } from "../plugins/frames/frameFocus";
 import { placeSidePanels, pluginHost, useContributions } from "../plugins/host";
@@ -245,6 +246,8 @@ export function App() {
       <KeyReminder />
       {/* The keys that may finish a two-key shortcut, home or Settings, under search. */}
       <NextKeysHint />
+      {/* A file a panel's server kept, over the window on the captain's press in that panel. */}
+      <PanelFileViewer />
       {/* Over everything, home or Settings: the window's commands by name. */}
       <CommandSearch />
     </div>

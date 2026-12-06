@@ -645,6 +645,14 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
     "Opens a card's file in the file viewer of the window the captain pressed View in",
   ],
   "inf:cards:view-close": ["window", "Closes the file viewer of the window the captain is at"],
+  "inf:plugins:view-kept-file": [
+    "window",
+    "Opens a file a panel kept in the file viewer of the window whose panel the captain pressed",
+  ],
+  "inf:plugins:save-kept-file": [
+    "window",
+    "Saves a file a panel kept into Downloads on the computer whose window asked",
+  ],
   "inf:cards:save-files": [
     "window",
     "Saves a card's files into one new folder in Downloads on the computer whose window asked",

@@ -402,6 +402,19 @@ export function registerIpc(options: IpcOptions): void {
     fileViews.close(viewId);
     return { ok: true as const };
   });
+  // A file a panel's server kept, on the captain's press in that panel's page
+  // (docs/personal-panels.md, "Files a panel shows"): viewed and saved as a
+  // card's file is, each byte through `inf:plugins:kept-file`.
+  handleInvoke("inf:plugins:view-kept-file", rendererSource, (_event, panelId, fileId) =>
+    fileViews.openKept(panelId, fileId),
+  );
+  handleInvoke("inf:plugins:save-kept-file", rendererSource, (_event, panelId, fileId) =>
+    saveIntoDownloads({
+      folder: app.getPath("downloads"),
+      read: (offset) => shell.dispatch("inf:plugins:kept-file", [panelId, fileId, offset]),
+      mark: markDownload,
+    }),
+  );
   // Save all: every file of the card into one new folder in Downloads, named for the task.
   handleInvoke("inf:cards:save-files", rendererSource, async (_event, cardId, fileIds, name) => {
     const files: Parameters<SavedCardFileStore["remember"]>[1] = [];

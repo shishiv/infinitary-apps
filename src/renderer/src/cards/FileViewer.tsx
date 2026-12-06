@@ -1,6 +1,7 @@
-import { CARD_FILE_PIECE_BYTES, type CardFile } from "@shared/cardFiles";
+import { CARD_FILE_PIECE_BYTES } from "@shared/cardFiles";
 import {
   type FileView,
+  type FileViewAnswer,
   type FileViewFromFrame,
   type FileViewRefusal,
   fileViewFromFrameSchema,
@@ -67,8 +68,13 @@ type Pages = Extract<FileViewFromFrame, { type: "pages" }>;
 type Media = Extract<FileViewFromFrame, { type: "media" }>;
 
 export type FileViewerProps = {
-  cardId: string;
-  file: CardFile;
+  /** The file's name, as the viewer's heading shows it; empty, the name the view answers. */
+  name: string;
+  /**
+   * Opens the view, once, when the viewer opens: a card's file through
+   * `cards.viewFile`, a panel's kept file through `plugins.viewKeptFile`.
+   */
+  open: () => Promise<FileViewAnswer>;
   /** The row's own Save, which never writes over a file. */
   onSave: () => void;
   /** Whether the row's Save is running. */
@@ -78,7 +84,14 @@ export type FileViewerProps = {
   onClose: () => void;
 };
 
-export function FileViewer({ cardId, file, onSave, saving, saveLine, onClose }: FileViewerProps) {
+export function FileViewer({
+  name: named,
+  open: openView,
+  onSave,
+  saving,
+  saveLine,
+  onClose,
+}: FileViewerProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const playRef = useRef<HTMLButtonElement>(null);
@@ -89,12 +102,14 @@ export function FileViewer({ cardId, file, onSave, saving, saveLine, onClose }: 
   const [media, setMedia] = useState<Media | null>(null);
   const [picture, setPicture] = useState<{ width: number; height: number } | null>(null);
   const { shown, leaving, open, close } = useViewerFade(dialogRef, onClose);
+  const name = named || view?.name || "";
 
   // The view opens on the press and is forgotten when the viewer goes.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: one view per viewer: its owner keys it by the file
   useEffect(() => {
     let live = true;
     let opened: string | undefined;
-    window.infinitary.cards.viewFile(cardId, file.id).then(
+    openView().then(
       (answer) => {
         if ("refused" in answer) {
           if (live) setRefused(answer.refused);
@@ -112,7 +127,7 @@ export function FileViewer({ cardId, file, onSave, saving, saveLine, onClose }: 
       live = false;
       if (opened) void window.infinitary.cards.closeView(opened);
     };
-  }, [cardId, file.id]);
+  }, []);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: focus and fade once, when it opens
   useEffect(() => {
@@ -125,7 +140,7 @@ export function FileViewer({ cardId, file, onSave, saving, saveLine, onClose }: 
     frameRef.current?.contentWindow?.postMessage(message, "*", transfer);
   }, []);
   const command = useCallback(
-    (name: FileViewCommand) => post({ type: "command", command: name }),
+    (asked: FileViewCommand) => post({ type: "command", command: asked }),
     [post],
   );
 
@@ -296,13 +311,13 @@ export function FileViewer({ cardId, file, onSave, saving, saveLine, onClose }: 
   return (
     <ViewerShell
       dialogRef={dialogRef}
-      label={file.name}
+      label={name}
       marker="data-file-viewer"
       shown={shown}
       leaving={leaving}
       heading={
         <span data-file-viewer-name="" style={{ ...HEADING_STYLE, fontFamily: "var(--font-mono)" }}>
-          {file.name}
+          {name}
         </span>
       }
       meta={
@@ -367,7 +382,7 @@ export function FileViewer({ cardId, file, onSave, saving, saveLine, onClose }: 
             src={view.url}
             sandbox={FRAME_SANDBOX}
             allow={FRAME_ALLOW}
-            title={file.name}
+            title={name}
             // The window's chrome holds the keys; the frame takes focus only on the captain's click.
             tabIndex={-1}
             style={

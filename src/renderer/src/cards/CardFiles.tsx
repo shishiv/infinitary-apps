@@ -251,8 +251,8 @@ export function useFileViewing(
     viewing && file ? (
       <FileViewer
         key={file.id}
-        cardId={cardId}
-        file={file}
+        name={file.name}
+        open={() => window.infinitary.cards.viewFile(cardId, file.id)}
         saving={saves.pending?.id === file.id && saves.pending.saving}
         saveLine={
           saves.notices[file.id] ||

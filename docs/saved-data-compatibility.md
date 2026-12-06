@@ -317,6 +317,13 @@ An older build reads a card's files with `origin` as unreadable, because its sch
 An older build refuses to show or republish a saved story with `files` for the same reason, so a change prepared with files waits for a build that knows the field, or for a new story revision without them.
 The format revision therefore stays at 1.
 
+## Files a panel kept
+
+A panel's kept files live in `panel-files/` in the app's data folder, a folder per panel holding each copy as `<sha256>.file` and one `kept.json` index (`docs/personal-panels.md`, "Files a panel shows").
+They are new files, so no migration adds them; an older build never reads them, and leaves them in place until the panel is removed by a build that knows them or the Settings purge removes the data folder.
+An index that does not parse reads as empty, and the next keep rewrites it and lets go of every copy it does not name.
+The format revision therefore stays at 1.
+
 ## What a card file is
 
 A card file may carry an optional `kind`, what its own first bytes said when the host kept it: `pdf`, `video`, `picture`, `sound` or `other` (`src/shared/contract-changes/card-file-kind.md`).

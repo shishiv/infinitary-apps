@@ -1321,6 +1321,52 @@ export type PanelIntegrations = {
   ) => () => void;
 };
 
+// --- files a panel shows -------------------------------------------------------
+
+/**
+ * The kinds of file the app's own viewer shows, as a file's own first bytes
+ * say: a PDF, a video (MP4, MOV, M4V, WebM), a picture (PNG, JPEG, WebP,
+ * GIF) or a sound (MP3, M4A, WAV).
+ */
+export type PanelKeptFileKind = "pdf" | "video" | "picture" | "sound";
+
+/** One file a panel's `server.ts` kept (`context.files.keep`), for its pages to show. */
+export type PanelKeptFile = {
+  /** What `props.files.show` takes: 32 hex, the same for the same bytes. */
+  id: string;
+  /** The name the viewer shows and Save to Downloads gives it. */
+  name: string;
+  /** Its size in bytes. */
+  size: number;
+  kind: PanelKeptFileKind;
+};
+
+/**
+ * Keeping a file for the panel's pages to show (docs/personal-panels.md,
+ * "Files a panel shows"). `keep` copies the file at an absolute path on
+ * this computer into the panel's own kept files and answers what to show
+ * it by. It rejects with words saying why for a link, a folder, the app's
+ * own sign-ins or keys, an empty file, a file over 1 GB, a PDF over 256 MB
+ * or a kind the viewer does not show, judged by the file's own bytes,
+ * never its name. A panel keeps at most 2 GB: a keep past that lets its
+ * oldest files go first. Keeping the same bytes again names them anew and
+ * makes them the newest. The copies go when the panel is removed.
+ */
+export type ServerFiles = {
+  keep: (path: string, options?: { name?: string }) => Promise<PanelKeptFile>;
+};
+
+/**
+ * Showing a kept file (`PanelProps.files`): `show` opens it in the app's own
+ * viewer over the window, only from the captain's own click or key in this
+ * page, and answers whether it opened. A call made while the captain is
+ * elsewhere opens nothing and answers false. It rejects for an id this
+ * panel's server never kept, and in a panel with no `server.ts`.
+ */
+export type PanelShownFiles = {
+  show: (id: string) => Promise<boolean>;
+};
+
 /** What the host hands a panel component on every render. */
 export type PanelProps = {
   /** The extension's id: its directory name in the personal workspace. */
@@ -1336,6 +1382,8 @@ export type PanelProps = {
   reads: PanelReads;
   /** The integrations the manifest names (`integrations`), under each action's own rule. */
   integrations: PanelIntegrations;
+  /** Showing a file its `server.ts` kept in the app's own viewer, on the captain's press. */
+  files: PanelShownFiles;
   /** The shell's theme; the design tokens already follow it. */
   theme: PanelTheme;
   /** The cards this panel puts up on the main card stack (emitCard). */
@@ -1393,6 +1441,8 @@ export type ServerContext = {
   sql: (sql: string, params?: SqlParam[]) => Promise<SqlAnswer>;
   /** The integrations `manifest.json` `integrations` names, the same verbs the drawing gets. */
   integrations: PanelIntegrations;
+  /** Keeping a file for the panel's pages to show in the app's own viewer. */
+  files: ServerFiles;
 };
 
 export type ServerAction = (input: unknown, context: ServerContext) => unknown;

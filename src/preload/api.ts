@@ -990,6 +990,10 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         invoke("inf:plugins:integrations", extensionId, request, options),
       changeSetting: (extensionId, action, value) =>
         invoke("inf:plugins:settings:change", extensionId, action, value),
+      viewKeptFile: (extensionId, fileId) =>
+        invoke("inf:plugins:view-kept-file", extensionId, fileId),
+      saveKeptFile: (extensionId, fileId) =>
+        invoke("inf:plugins:save-kept-file", extensionId, fileId),
       invoke: (extensionId, action, input, options) =>
         invoke("inf:plugins:invoke", extensionId, action, input, options),
       db: {
