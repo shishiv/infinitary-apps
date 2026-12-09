@@ -456,6 +456,8 @@ export const QUOTA_TO_PI_PROVIDER: Readonly<Record<string, string>> = {
   copilot: "github-copilot",
   // Its own name in both worlds: "opencode" is Pi's id for OpenCode Zen.
   "opencode-go": "opencode-go",
+  // Its own name in both worlds too: Kiro runs on its own client, not Pi.
+  kiro: "kiro",
   antigravity: "google-antigravity",
 };
 
@@ -511,7 +513,7 @@ export function restoredPins(routing: RoutingSettings): RoutingSettings {
 
 /**
  * Whether Infinitary reads an allowance for this provider id. Sensed providers
- * (Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go) get a pending "reading…" row until the first
+ * (Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, Kiro) get a pending "reading…" row until the first
  * sensor pass lands; everyone else (OpenRouter today) keeps the no-reader
  * sentence. Matches the sensor's own catalog (`QUOTA_PROVIDERS` in core).
  */

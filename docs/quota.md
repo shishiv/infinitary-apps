@@ -57,6 +57,12 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
     An answer with nothing metered is `not_measured` with `COPILOT_NO_WINDOW_DETAIL`; one without `quota_snapshots` is `schema_unrecognized`.
     No typed cut-off is read from Copilot's refusals yet: the meter's reset is the only hold.
     `INFINITARY_COPILOT_USAGE_URL` is its dev/e2e endpoint override, gated like the others.
+  - **Kiro** is METERED: `providers/kiro.ts` reads the credits meter the Kiro client reads, `getUsageLimits` on `codewhisperer.us-east-1.amazonaws.com` (UNDOCUMENTED), with the bearer and an Accept header only.
+    The access token and the profile the request names come from the account's own data folder, which kiro-cli alone writes: `kiro-cli/data.sqlite3` under the folder `KiroAccountBackend.binding` names, opened read-only (`readKiroStore` in `src/core/kiro/kiroStore.ts`), and nothing saves or logs the token.
+    The meter refuses a token it does not take with a 403, which renews nothing, so a Kiro sign-in is renewed by its saved expiry: a saved access with less than a minute left is renewed first through `AccountVault.renew`, whose `KiroAccountBackend.renew` runs `kiro-cli whoami` in that folder and counts only a saved expiry that moved forward as renewed.
+    Only an unexpired access is sent; one the renewal left expired is `unavailable` with that renewal's `renewal_*` reason, and Infinitary never renews a Kiro sign-in itself.
+    The `CREDIT` meter's share left of `usageLimitWithPrecision` is the `monthly` window, its cycle the month before `nextDateReset`, as Copilot's is, and `subscriptionInfo.subscriptionTitle` names the plan.
+    An answer with no credits meter is `not_measured` with `no_window_read`, and any other shape is `schema_unrecognized`.
 - Quota math (dogfood fix 2026-09-01): `src/shared/quotaSignals.ts` is the ONE home of derived quota math - pace/reserve/burnMultiple, runway projection, spendPriority, per-provider scope bounding.
   `quotaSignals.test.ts` pins constructed readings whose expected values are worked out by hand from those formulas.
   Signals are recomputed from a snapshot's cycle evidence (`resetsAtMs`/`windowSeconds` on windows) at read time, never persisted.

@@ -76,6 +76,21 @@ export function buildWindow(input: {
   };
 }
 
+/**
+ * The start of a monthly cycle that ends at `ms`: the same day and time a
+ * month before, in UTC.
+ */
+export function monthBefore(ms: number): number {
+  const date = new Date(ms);
+  return Date.UTC(
+    date.getUTCFullYear(),
+    date.getUTCMonth() - 1,
+    date.getUTCDate(),
+    date.getUTCHours(),
+    date.getUTCMinutes(),
+  );
+}
+
 export function resetsAtFromRemainingSeconds(
   remainingSeconds: unknown,
   now: number,

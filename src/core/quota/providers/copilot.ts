@@ -9,7 +9,7 @@ import {
   type ProviderOutcome,
   succeeded,
 } from "../outcome";
-import { buildWindow, parseTimestamp } from "../pace";
+import { buildWindow, monthBefore, parseTimestamp } from "../pace";
 
 /**
  * GitHub Copilot's allowance, read from the user endpoint VS Code's Copilot
@@ -109,17 +109,6 @@ function meteredPercent(value: unknown): number | undefined {
     return clampPercent((remaining / entitlement) * 100);
   }
   return undefined;
-}
-
-function monthBefore(ms: number): number {
-  const date = new Date(ms);
-  return Date.UTC(
-    date.getUTCFullYear(),
-    date.getUTCMonth() - 1,
-    date.getUTCDate(),
-    date.getUTCHours(),
-    date.getUTCMinutes(),
-  );
 }
 
 export async function fetchCopilotQuota(

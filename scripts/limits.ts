@@ -395,6 +395,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     SYNC_CAP_MS: record("the command goes on as a background job; its exit wakes the owner"),
     OUTPUT_CAP: physical("tail kept; the rest spills to a file the output names"),
   },
+  "src/core/kiro/kiroAccountBackend.ts": {
+    RENEW_TIME_LIMIT_MS: physical(
+      "a stalled kiro-cli whoami is stopped and the renewal reads as failed; the account's credits are read again on the next tick",
+    ),
+  },
   "src/core/knowledge/access.ts": {
     KNOWLEDGE_LIMITS: physical("pages carry a cursor; a write past 16 KB is refused: split it"),
   },

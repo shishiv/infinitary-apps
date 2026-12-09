@@ -16,6 +16,8 @@ import { AntigravityHome } from "../antigravity/antigravityHome";
 import type { ClaudeAccess } from "../claude/claudeAccess";
 import { claudeCredentialStamp, clearKeychainLock, readClaudeStore } from "../claude/claudeQuota";
 import type { HostKeychain } from "../host";
+import { KIRO_PROVIDER_ID } from "../kiro/kiroAccountBackend";
+import { resolveKiroQuotaAuth } from "../kiro/kiroStore";
 import {
   type AccountStore,
   type AccountStoreOptions,
@@ -289,9 +291,10 @@ export function ownAllowance(
   const creditsWatch = new CreditsWatch((accountId) => vault.keepsGoingOnCredits(accountId));
 
   // A Claude account's usage credential is the login in its own config
-  // folder, read by that folder's exact Keychain name (`keychainServiceFor`).
+  // folder, read by that folder's exact Keychain name (`keychainServiceFor`),
+  // and a Kiro account's the sign-in kiro-cli keeps in its own data folder.
   // Every other sensed account resolves through its Pi runtime. Infinitary
-  // never mints Anthropic OAuth.
+  // never mints Anthropic OAuth, and never renews a Kiro sign-in itself.
   const resolve = async (
     accountId: string,
     asked?: { allowPrompt?: boolean },
@@ -304,6 +307,17 @@ export function ownAllowance(
         readerOutcome(await readerRead(accountId, custom, asked?.allowPrompt === true)),
       );
       return undefined;
+    }
+    const kiroRoot = kiroRootOf(vault, accountId);
+    if (kiroRoot !== undefined) {
+      const kiro = await resolveKiroQuotaAuth(
+        kiroRoot,
+        () => vault.renew(accountId, "proactive"),
+        now,
+      );
+      if (kiro.unresolved) unread.set(accountId, kiro.unresolved);
+      else unread.delete(accountId);
+      return kiro.managed;
     }
     const dir = claudeFolderOf(vault, accountId, claude.configDir);
     if (dir === undefined) return vault.resolveForQuota(accountId);
@@ -553,6 +567,16 @@ function customReaderOf(vault: AccountVault, accountId: string): string | undefi
   return providerId && isCustomApiProvider(providerId)
     ? vault.allowanceReader(accountId)
     : undefined;
+}
+
+/**
+ * The data folder kiro-cli keeps a Kiro account's sign-in in, as its backend
+ * binds it, or nothing for another provider. A location, never a credential.
+ */
+function kiroRootOf(vault: AccountVault, accountId: string): string | undefined {
+  if (vault.get(accountId)?.providerId !== KIRO_PROVIDER_ID) return undefined;
+  const binding = vault.binding(accountId);
+  return binding.via === "kiro-root" ? binding.rootDir : undefined;
 }
 
 /** The row's line when an allowance reader gave no reading this time, by why. */

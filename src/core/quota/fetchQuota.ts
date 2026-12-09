@@ -22,6 +22,7 @@ import { fetchCodexQuota } from "./providers/codex";
 import { fetchCopilotQuota } from "./providers/copilot";
 import { fetchGrokQuota } from "./providers/grok";
 import { fetchKimiQuota } from "./providers/kimi";
+import { fetchKiroQuota } from "./providers/kiro";
 import { fetchOpenCodeGoQuota } from "./providers/opencodeGo";
 
 /** Anthropic's usage service is asked at most this often per account. */
@@ -489,5 +490,7 @@ async function dispatch(
       return fetchCopilotQuota(http, auth, now, options.endpoints?.copilotUsageUrl);
     case "opencode-go":
       return fetchOpenCodeGoQuota(http, auth, now, options.endpoints?.openCodeGoUsageUrl);
+    case "kiro":
+      return fetchKiroQuota(http, auth, now);
   }
 }

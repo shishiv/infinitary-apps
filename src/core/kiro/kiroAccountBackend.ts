@@ -12,12 +12,22 @@ import type {
 import { statusFromHealth } from "../accounts/accountBackend";
 import type { CredentialHealth, RenewalOutcome, RenewReason } from "../accounts/credentialHealth";
 import { hostEnv } from "../hostEnv";
+import { readKiroStore } from "./kiroStore";
 
 const execFileAsync = promisify(execFile);
 export const KIRO_PROVIDER_ID = "kiro";
+/**
+ * A renewal goes over the network; one that stalls past this is stopped, so
+ * it never holds up the allowance reading of every other account.
+ */
+const RENEW_TIME_LIMIT_MS = 60_000;
 
 export type KiroModel = { id: string; name?: string };
-export type KiroCommand = (args: readonly string[], root: string) => Promise<string>;
+export type KiroCommand = (
+  args: readonly string[],
+  root: string,
+  timeoutMs?: number,
+) => Promise<string>;
 
 export type KiroAccountBackendOptions = {
   command?: string;
@@ -29,9 +39,10 @@ type KiroIdentity = { label?: string; plan?: string; organization?: string };
 type KiroProbe = { identity?: KiroIdentity; models?: KiroModel[]; expiresAt?: number };
 
 /**
- * Runs Kiro with an account-specific vendor data root. The backend only keeps
- * the root location and parses public command results; credential files remain
- * owned and read by Kiro.
+ * Runs Kiro with an account-specific vendor data root. The backend keeps the
+ * root location and parses public command results; credential files remain
+ * owned and written by Kiro, and a renewal compares only their saved expiry
+ * before and after (kiroStore.ts).
  */
 export class KiroAccountBackend implements AccountBackend {
   readonly id = "kiro" as const;
@@ -43,7 +54,7 @@ export class KiroAccountBackend implements AccountBackend {
   constructor(options: KiroAccountBackendOptions = {}) {
     this.command = options.command ?? "kiro-cli";
     this.env = options.env ?? (() => hostEnv());
-    this.runCommand = options.run ?? ((args, root) => this.run(args, root));
+    this.runCommand = options.run ?? ((args, root, timeoutMs) => this.run(args, root, timeoutMs));
   }
 
   authTypes(providerId: string): ("oauth" | "api_key")[] {
@@ -87,13 +98,21 @@ export class KiroAccountBackend implements AccountBackend {
   }
 
   async renew(account: AccountRef, _reason: RenewReason): Promise<RenewalOutcome> {
-    try {
-      const output = await this.runCommand(["auth", "renew", "--json"], account.dir);
-      this.probes.set(account.accountId, parseProbe(output));
-      return { outcome: "renewed" };
-    } catch (error) {
-      return isUnsigned(error) ? { outcome: "no_credential" } : { outcome: "failed" };
-    }
+    const before = readKiroStore(account.dir);
+    if (before.state === "absent") return { outcome: "no_credential" };
+    if (before.state === "unreadable") return { outcome: "unreadable" };
+    // `whoami` answers from the saved sign-in, and kiro-cli renews an expired
+    // access before it does; only the saved expiry moving forward is a
+    // renewal, whatever the command printed.
+    const answered = await this.runCommand(["whoami"], account.dir, RENEW_TIME_LIMIT_MS).then(
+      () => true,
+      () => false,
+    );
+    const after = readKiroStore(account.dir);
+    if (after.state === "absent") return { outcome: "no_credential" };
+    if (after.state === "unreadable") return { outcome: "unreadable" };
+    if ((after.expiresAt ?? 0) > (before.expiresAt ?? 0)) return { outcome: "renewed" };
+    return { outcome: answered ? "unchanged" : "failed" };
   }
 
   async status(account: AccountRef): Promise<AccountStatus> {
@@ -124,10 +143,11 @@ export class KiroAccountBackend implements AccountBackend {
     this.probes.delete(accountId);
   }
 
-  private async run(args: readonly string[], root: string): Promise<string> {
+  private async run(args: readonly string[], root: string, timeoutMs?: number): Promise<string> {
     const { stdout } = await execFileAsync(this.command, [...args], {
       env: { ...this.env(), XDG_DATA_HOME: root },
       maxBuffer: 256 * 1024,
+      ...(timeoutMs !== undefined ? { timeout: timeoutMs } : {}),
     });
     return stdout;
   }

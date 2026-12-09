@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "kiro-credits",
+      "kind": "feature",
+      "title": "See the Kiro credits each account has left",
+      "body": "Each Kiro account on the Subscriptions tab now shows how much of its month's credits is left and when they renew, the way other subscriptions show their allowance.",
+      "area": "subscriptions",
+      "noDocsSite": "The docs site does not yet document Kiro accounts or their Subscriptions rows.",
+      "noPicture": "A Kiro row draws its reading with the monthly meter every subscription row already uses; the pair waits for a machine that can build and launch the app, which this change's machines could not.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

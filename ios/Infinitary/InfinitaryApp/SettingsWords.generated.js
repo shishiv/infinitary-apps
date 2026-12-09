@@ -16523,7 +16523,7 @@ ${events}` : prompt;
     /** Set when this sign-in flow offered Pi's headless device_code method. */
     deviceCodeOption: boolean().optional()
   });
-  _enum(["pi", "claude", "antigravity"]);
+  _enum(["pi", "claude", "antigravity", "kiro"]);
   const CLAUDE_PROVIDER_ID = "anthropic-claude";
   const BEDROCK_PROVIDER_ID = "amazon-bedrock";
   const OPENCODE_GO_PROVIDER_ID = "opencode-go";
@@ -16590,6 +16590,15 @@ ${events}` : prompt;
       accountMode: "spread",
       keySignIn: { site: "OpenCode Console" }
       // i18n-exempt: a product's own page name
+    },
+    {
+      id: "kiro",
+      name: "Kiro",
+      // i18n-exempt: a product's own name
+      tier: "subscription",
+      backend: "kiro",
+      roles: ["firstmate", "crewmate"],
+      accountMode: "spread"
     },
     {
       // Google's own installed Antigravity program, in its mode for other
@@ -16894,6 +16903,8 @@ ${events}` : prompt;
     copilot: "github-copilot",
     // Its own name in both worlds: "opencode" is Pi's id for OpenCode Zen.
     "opencode-go": "opencode-go",
+    // Its own name in both worlds too: Kiro runs on its own client, not Pi.
+    kiro: "kiro",
     antigravity: "google-antigravity"
   };
   function allowanceProviderOf(provider) {
