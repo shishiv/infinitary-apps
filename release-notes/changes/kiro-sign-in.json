@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "kiro-sign-in",
+      "kind": "fix",
+      "title": "Sign in to Kiro accounts, here and on computers that run work",
+      "body": "Kiro now shows on the Subscriptions tab and signs in with an AWS Builder ID or your organization's IAM Identity Center: enter the code Kiro shows on the page it opens. Each account's health and its own model list now read correctly, and a computer that runs work keeps Kiro accounts too.",
+      "area": "subscriptions",
+      "noDocsSite": "The docs site does not yet document Kiro accounts or the Kiro command-line client.",
+      "noPicture": "The sign-in uses the choice, text and code steps every sign-in already draws; the pair waits for a machine that can build and launch the app, which this change's machines could not.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

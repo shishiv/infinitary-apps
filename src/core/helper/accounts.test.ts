@@ -2,6 +2,7 @@ import { join } from "node:path";
 import { expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { KiroCommand } from "../kiro/kiroAccountBackend";
+import { catalogRefreshesSettled } from "../pi/modelRuntime";
 import { startComputerAccounts } from "./accounts";
 
 // The captain's ask (11/12/2026): a computer that runs work keeps Kiro
@@ -43,6 +44,10 @@ it("lists Kiro on a computer that runs work, and signs a Kiro account in into it
     const rootDir = binding.via === "kiro-root" ? binding.rootDir : "";
     expect(rootDir.startsWith(join(dataDir, "accounts"))).toBe(true);
     expect(new Set(roots)).toEqual(new Set([rootDir]));
+    // The reads a sign-in starts write to the store; they settle before it is removed.
+    await accounts.readModels?.(account.id);
+    await accounts.readAllowance("test");
+    await catalogRefreshesSettled();
   } finally {
     accounts.close();
   }
