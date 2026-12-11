@@ -1289,7 +1289,8 @@ export async function createServices(
     ticker,
   });
   // Before boot recovery: its cut-off sweep reads accounts through it.
-  const providerViews = () => providerViewsOf(vault, auth, [claudeBackend, kiroBackend, antigravity.backend]);
+  const providerViews = () =>
+    providerViewsOf(vault, auth, [claudeBackend, kiroBackend, antigravity.backend]);
   const computerPort = computerPortOf(
     {
       providers: providerViews,

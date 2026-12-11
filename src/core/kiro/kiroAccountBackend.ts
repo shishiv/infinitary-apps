@@ -289,11 +289,13 @@ export class KiroAccountBackend implements AccountBackend {
           ...(run.timeoutMs !== undefined ? { timeout: run.timeoutMs } : {}),
           ...(run.signal ? { signal: run.signal } : {}),
         },
-        (error, stdout) => (error ? reject(error) : resolve(stdout)),
+        (error, stdout, stderr) =>
+          error ? reject(Object.assign(error, { stdout, stderr })) : resolve(stdout),
       );
       // A sign-in waits on the person; nothing is typed into it.
       child.stdin?.end();
-      if (run.onStdout) child.stdout?.on("data", (chunk: Buffer | string) => run.onStdout?.(String(chunk)));
+      if (run.onStdout)
+        child.stdout?.on("data", (chunk: Buffer | string) => run.onStdout?.(String(chunk)));
     });
   }
 }

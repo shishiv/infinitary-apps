@@ -1,3 +1,5 @@
+import { chmodSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
 import type { AuthNotice, AuthPromptView } from "@shared/providers";
 import { describe, expect, it } from "vitest";
@@ -153,7 +155,12 @@ describe("KiroAccountBackend", () => {
         return args[0] === "whoami" ? WHOAMI_SIGNED_IN : "";
       },
     });
-    await backend.login({ ...ref(dir), type: "oauth", bridge: bridge(["free"]).bridge, again: true });
+    await backend.login({
+      ...ref(dir),
+      type: "oauth",
+      bridge: bridge(["free"]).bridge,
+      again: true,
+    });
     expect(seen.slice(0, 2)).toEqual([
       ["logout"],
       ["login", "--use-device-flow", "--license", "free"],
@@ -218,6 +225,20 @@ describe("KiroAccountBackend", () => {
     await expect(backend.renew(ref(dir), "proactive")).resolves.toEqual({
       outcome: "no_credential",
     });
+  });
+
+  // The real command path: kiro-cli's own answer in a folder with no sign-in,
+  // printed on stdout before it exits 1, reaches the reading.
+  it("reads the signed-out answer a kiro-cli program prints as unsigned, in the account's own data folder", async () => {
+    const dir = scratchDir("kiro-account-");
+    const program = join(scratchDir("kiro-program-"), "kiro-cli");
+    writeFileSync(
+      program,
+      `#!/bin/sh\n[ "$XDG_DATA_HOME" = "${dir}" ] || exit 9\necho '{"account":null}'\nexit 1\n`,
+    );
+    chmodSync(program, 0o755);
+    const backend = new KiroAccountBackend({ command: program, env: () => ({}) });
+    await expect(backend.health(ref(dir))).resolves.toEqual({ state: "unsigned" });
   });
 
   it("keeps the last model list when a later read fails", async () => {
