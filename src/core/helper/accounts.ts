@@ -13,6 +13,7 @@ import { ClaudeAuthBackend } from "../claude/claudeAuth";
 import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { servedLists } from "../computers/signInsReport";
 import { absentKeychain, type HostKeychain } from "../host";
+import { KiroAccountBackend } from "../kiro/kiroAccountBackend";
 import { type AccountStoreOptions, CATALOG_REFRESH_EVERY_MS } from "../models/accountStore";
 import { appPathsFor } from "../paths";
 import type { AccountVault } from "../pi/accountVault";
@@ -115,6 +116,8 @@ export type ComputerAccountsOptions = {
   http?: QuotaHttp;
   /** A stand-in Claude client check, for tests; production looks at this Mac. */
   claude?: ConstructorParameters<typeof ClaudeAuthBackend>[0];
+  /** A stand-in kiro-cli, for tests; production runs the one on this computer's search path. */
+  kiro?: ConstructorParameters<typeof KiroAccountBackend>[0];
   /** A stand-in for the model list Claude's client here answers, for tests (`AccountStoreOptions.claudeList`). */
   claudeList?: AccountStoreOptions["claudeList"];
   /** Whether it runs from a packaged app; the dev and test list addresses are read only off one. */
@@ -157,6 +160,9 @@ export async function startComputerAccounts(
     ...options.claude,
     pasteCode: true,
   });
+  // Each Kiro account signs in into a data folder of its own in the store,
+  // with the code kiro-cli prints entered at the home or anywhere else.
+  const kiro = new KiroAccountBackend(options.kiro);
   const claudeDir = options.claude?.configDir ?? (() => defaultClaudeConfigDir());
   const pi = new PiAccountBackend({
     modelsPath: join(baseDir, "models.json"),
@@ -182,7 +188,7 @@ export async function startComputerAccounts(
     ...(options.antigravity ? { antigravity: options.antigravity } : {}),
     store: {
       pi,
-      backends: [claude],
+      backends: [claude, kiro],
       packaged: options.packaged ?? false,
       claudeConfigDir: claudeDir,
       ...(options.claudeList ? { claudeList: options.claudeList } : {}),
@@ -205,7 +211,7 @@ export async function startComputerAccounts(
     allowance: sensor,
     antigravity,
   } = own;
-  const providers = () => providerViewsOf(vault, base, [claude, antigravity.backend]);
+  const providers = () => providerViewsOf(vault, base, [claude, kiro, antigravity.backend]);
   const pushed = new PushedQuotaStore();
   const fetch = sensor.reading(
     sensor.sensor({
