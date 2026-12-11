@@ -48,9 +48,8 @@ export type KiroAccountBackendOptions = {
   env?: () => NodeJS.ProcessEnv;
 };
 
-type KiroIdentity = { label?: string; plan?: string; organization?: string };
 /** `kiro-cli whoami --format json` (3.10.2), an IAM Identity Center sign-in naming where it signs in. */
-type KiroWhoami = { identity?: KiroIdentity; startUrl?: string; region?: string };
+type KiroWhoami = { identity?: { label: string }; startUrl?: string; region?: string };
 type KiroSignIn = { license: "free" } | { license: "pro"; startUrl: string; region: string };
 
 const REGION = /^[a-z]{2}(?:-[a-z]+)+-\d+$/;
@@ -66,7 +65,6 @@ export class KiroAccountBackend implements AccountBackend {
   private readonly command: string;
   private readonly runCommand: KiroCommand;
   private readonly env: () => NodeJS.ProcessEnv;
-  private readonly identities = new Map<string, KiroIdentity>();
   private readonly lists = new Map<string, KiroModel[]>();
 
   constructor(options: KiroAccountBackendOptions = {}) {
@@ -91,11 +89,11 @@ export class KiroAccountBackend implements AccountBackend {
     const { bridge } = request;
     const signIn = await this.askSignIn(request);
     mkdirSync(request.dir, { recursive: true, mode: 0o700 });
-    if (readKiroStore(request.dir).state !== "absent")
-      await this.runCommand(["logout"], request.dir);
     let output = "";
     let shown = false;
     try {
+      if (readKiroStore(request.dir).state !== "absent")
+        await this.runCommand(["logout"], request.dir);
       await this.runCommand(loginArgs(signIn), request.dir, {
         timeoutMs: LOGIN_TIME_LIMIT_MS,
         ...(bridge.signal ? { signal: bridge.signal } : {}),
@@ -145,7 +143,6 @@ export class KiroAccountBackend implements AccountBackend {
       if (isUnsigned(error)) return { state: "unsigned" };
       return { state: "degraded", reason: "unavailable" };
     }
-    if (whoami.identity) this.identities.set(account.accountId, whoami.identity);
     const store = readKiroStore(account.dir);
     const expiresAt = store.state === "present" ? store.expiresAt : undefined;
     return {
@@ -202,7 +199,6 @@ export class KiroAccountBackend implements AccountBackend {
   }
 
   forget(accountId: string): void {
-    this.identities.delete(accountId);
     this.lists.delete(accountId);
   }
 
@@ -329,11 +325,8 @@ function isHttpsAddress(text: string): boolean {
 function parseWhoami(output: string): KiroWhoami {
   const value = firstJson(output);
   const record = value && typeof value === "object" ? (value as Record<string, unknown>) : {};
-  const identity = {
-    ...(typeof record.email === "string" ? { label: record.email } : {}),
-  };
   return {
-    ...(Object.keys(identity).length ? { identity } : {}),
+    ...(typeof record.email === "string" ? { identity: { label: record.email } } : {}),
     ...(typeof record.startUrl === "string" ? { startUrl: record.startUrl } : {}),
     ...(typeof record.region === "string" ? { region: record.region } : {}),
   };
