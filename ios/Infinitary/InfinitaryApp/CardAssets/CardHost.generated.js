@@ -63915,6 +63915,238 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Cannot merge yet: ${place} did not give a clear answer. Your merge is kept and the app tries again shortly.`;
   }
+  function kiroSignInChoose() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر طريقة تسجيل دخول حساب Kiro هذا.`;
+      case "de":
+        return `Wähle, wie sich dieses Kiro-Konto anmeldet.`;
+      case "es":
+        return `Elige cómo inicia sesión esta cuenta de Kiro.`;
+      case "fr":
+        return `Choisissez comment ce compte Kiro se connecte.`;
+      case "ja":
+        return `この Kiro アカウントのサインイン方法を選んでください。`;
+      case "ko":
+        return `이 Kiro 계정의 로그인 방법을 고르세요.`;
+      case "pt-BR":
+        return `Escolha como esta conta do Kiro faz login.`;
+      case "vi":
+        return `Chọn cách tài khoản Kiro này đăng nhập.`;
+      case "zh-Hans":
+        return `请选择这个 Kiro 账户的登录方式。`;
+      case "zh-Hant":
+        return `請選擇這個 Kiro 帳號的登入方式。`;
+      case "en-XA":
+        return `[Çĥööšé ĥöŵ ţĥîš Ķîŕö áççöûñţ šîĝñš îñ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Choose how this Kiro account signs in.‬`;
+    }
+    return `Choose how this Kiro account signs in.`;
+  }
+  function kiroSignInCode() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدخل هذا الرمز في الصفحة التي تُفتح، ثم عُد إلى هنا.`;
+      case "de":
+        return `Gib diesen Code auf der Seite ein, die sich öffnet, und komm dann hierher zurück.`;
+      case "es":
+        return `Escribe este código en la página que se abre y luego vuelve aquí.`;
+      case "fr":
+        return `Saisissez ce code sur la page qui s’ouvre, puis revenez ici.`;
+      case "ja":
+        return `開いたページでこのコードを入力し、ここに戻ってきてください。`;
+      case "ko":
+        return `열리는 페이지에 이 코드를 입력한 다음 여기로 돌아오세요.`;
+      case "pt-BR":
+        return `Digite este código na página que abrir e depois volte aqui.`;
+      case "vi":
+        return `Nhập mã này trên trang vừa mở, rồi quay lại đây.`;
+      case "zh-Hans":
+        return `在打开的页面上输入这个代码，然后回到这里。`;
+      case "zh-Hant":
+        return `在開啟的頁面上輸入這個代碼，然後回到這裡。`;
+      case "en-XA":
+        return `[Éñţéŕ ţĥîš çöðé öñ ţĥé þáĝé ţĥáţ öþéñš, ţĥéñ çöɱé ƀáçķ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Enter this code on the page that opens, then come back here.‬`;
+    }
+    return `Enter this code on the page that opens, then come back here.`;
+  }
+  function kiroSignInHow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كيف يسجّل حساب Kiro هذا الدخول؟`;
+      case "de":
+        return `Wie meldet sich dieses Kiro-Konto an?`;
+      case "es":
+        return `¿Cómo inicia sesión esta cuenta de Kiro?`;
+      case "fr":
+        return `Comment ce compte Kiro se connecte-t-il ?`;
+      case "ja":
+        return `この Kiro アカウントはどの方法でサインインしますか？`;
+      case "ko":
+        return `이 Kiro 계정은 어떻게 로그인하나요?`;
+      case "pt-BR":
+        return `Como esta conta do Kiro faz login?`;
+      case "vi":
+        return `Tài khoản Kiro này đăng nhập bằng cách nào?`;
+      case "zh-Hans":
+        return `这个 Kiro 账户用什么方式登录？`;
+      case "zh-Hant":
+        return `這個 Kiro 帳號用什麼方式登入？`;
+      case "en-XA":
+        return `[Ĥöŵ ðöéš ţĥîš Ķîŕö áççöûñţ šîĝñ îñ? ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How does this Kiro account sign in?‬`;
+    }
+    return `How does this Kiro account sign in?`;
+  }
+  function kiroSignInRegion() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في أي منطقة من AWS يوجد IAM Identity Center الخاص بك؟`;
+      case "de":
+        return `In welcher AWS-Region liegt dein IAM Identity Center?`;
+      case "es":
+        return `¿En qué región de AWS está tu IAM Identity Center?`;
+      case "fr":
+        return `Dans quelle région AWS se trouve votre IAM Identity Center ?`;
+      case "ja":
+        return `IAM Identity Center はどの AWS リージョンにありますか？`;
+      case "ko":
+        return `IAM Identity Center는 어느 AWS 리전에 있나요?`;
+      case "pt-BR":
+        return `Em qual região da AWS está o seu IAM Identity Center?`;
+      case "vi":
+        return `IAM Identity Center của bạn nằm ở vùng AWS nào?`;
+      case "zh-Hans":
+        return `你的 IAM Identity Center 位于哪个 AWS 区域？`;
+      case "zh-Hant":
+        return `你的 IAM Identity Center 位於哪個 AWS 區域？`;
+      case "en-XA":
+        return `[Ŵĥîçĥ ÅŴŠ ŕéĝîöñ îš ýöûŕ ÎÅṀ Îðéñţîţý Çéñţéŕ îñ? ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Which AWS region is your IAM Identity Center in?‬`;
+    }
+    return `Which AWS region is your IAM Identity Center in?`;
+  }
+  function kiroSignInRegionInvalid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدخل منطقة AWS مثل us-east-1.`;
+      case "de":
+        return `Gib eine AWS-Region wie us-east-1 ein.`;
+      case "es":
+        return `Escribe una región de AWS, como us-east-1.`;
+      case "fr":
+        return `Saisissez une région AWS, par exemple us-east-1.`;
+      case "ja":
+        return `us-east-1 のような AWS リージョンを入力してください。`;
+      case "ko":
+        return `us-east-1 같은 AWS 리전을 입력하세요.`;
+      case "pt-BR":
+        return `Digite uma região da AWS, como us-east-1.`;
+      case "vi":
+        return `Nhập một vùng AWS, chẳng hạn us-east-1.`;
+      case "zh-Hans":
+        return `请输入 AWS 区域，例如 us-east-1。`;
+      case "zh-Hant":
+        return `請輸入 AWS 區域，例如 us-east-1。`;
+      case "en-XA":
+        return `[Éñţéŕ áñ ÅŴŠ ŕéĝîöñ šûçĥ áš ûš-éášţ-1. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Enter an AWS region such as us-east-1.‬`;
+    }
+    return `Enter an AWS region such as us-east-1.`;
+  }
+  function kiroSignInStartUrl() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدخل عنوان URL للبدء الخاص بـ IAM Identity Center.`;
+      case "de":
+        return `Gib die Start-URL deines IAM Identity Center ein.`;
+      case "es":
+        return `Escribe la URL de inicio de tu IAM Identity Center.`;
+      case "fr":
+        return `Saisissez l’URL de démarrage de votre IAM Identity Center.`;
+      case "ja":
+        return `IAM Identity Center の開始 URL を入力してください。`;
+      case "ko":
+        return `IAM Identity Center 시작 URL을 입력하세요.`;
+      case "pt-BR":
+        return `Digite o URL de início do seu IAM Identity Center.`;
+      case "vi":
+        return `Nhập URL bắt đầu của IAM Identity Center của bạn.`;
+      case "zh-Hans":
+        return `输入你的 IAM Identity Center 起始 URL。`;
+      case "zh-Hant":
+        return `輸入你的 IAM Identity Center 起始 URL。`;
+      case "en-XA":
+        return `[Éñţéŕ ýöûŕ ÎÅṀ Îðéñţîţý Çéñţéŕ šţáŕţ ÛŔĻ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Enter your IAM Identity Center start URL.‬`;
+    }
+    return `Enter your IAM Identity Center start URL.`;
+  }
+  function kiroSignInStartUrlInvalid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدخل عنوان URL للبدء يبدأ بـ https://.`;
+      case "de":
+        return `Gib eine Start-URL ein, die mit https:// beginnt.`;
+      case "es":
+        return `Escribe una URL de inicio que empiece por https://.`;
+      case "fr":
+        return `Saisissez une URL de démarrage qui commence par https://.`;
+      case "ja":
+        return `https:// で始まる開始 URL を入力してください。`;
+      case "ko":
+        return `https://로 시작하는 시작 URL을 입력하세요.`;
+      case "pt-BR":
+        return `Digite um URL de início que comece com https://.`;
+      case "vi":
+        return `Nhập một URL bắt đầu bằng https://.`;
+      case "zh-Hans":
+        return `请输入以 https:// 开头的起始 URL。`;
+      case "zh-Hant":
+        return `請輸入以 https:// 開頭的起始 URL。`;
+      case "en-XA":
+        return `[Éñţéŕ á šţáŕţ ÛŔĻ ţĥáţ ƀéĝîñš ŵîţĥ ĥţţþš://. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Enter a start URL that begins with https://.‬`;
+    }
+    return `Enter a start URL that begins with https://.`;
+  }
+  function kiroSignInUnfinished() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُكمل Kiro تسجيل الدخول. حاول مرة أخرى.`;
+      case "de":
+        return `Kiro hat die Anmeldung nicht abgeschlossen. Versuch es noch einmal.`;
+      case "es":
+        return `Kiro no terminó de iniciar sesión. Inténtalo de nuevo.`;
+      case "fr":
+        return `Kiro n’a pas fini de se connecter. Réessayez.`;
+      case "ja":
+        return `Kiro のサインインが完了しませんでした。もう一度お試しください。`;
+      case "ko":
+        return `Kiro 로그인이 끝나지 않았습니다. 다시 시도하세요.`;
+      case "pt-BR":
+        return `O Kiro não terminou o login. Tente de novo.`;
+      case "vi":
+        return `Kiro chưa đăng nhập xong. Hãy thử lại.`;
+      case "zh-Hans":
+        return `Kiro 没有完成登录。请再试一次。`;
+      case "zh-Hant":
+        return `Kiro 沒有完成登入。請再試一次。`;
+      case "en-XA":
+        return `[Ķîŕö ðîð ñöţ ƒîñîšĥ šîĝñîñĝ îñ. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Kiro did not finish signing in. Try again.‬`;
+    }
+    return `Kiro did not finish signing in. Try again.`;
+  }
   function knowledgeDirectionActivityNoLongerHeard() {
     switch (currentLanguage()) {
       case "ar":
@@ -165050,6 +165282,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     keptReviewUnnamed,
     keptSignIn,
     keptUnclear,
+    kiroSignInChoose,
+    kiroSignInCode,
+    kiroSignInHow,
+    kiroSignInRegion,
+    kiroSignInRegionInvalid,
+    kiroSignInStartUrl,
+    kiroSignInStartUrlInvalid,
+    kiroSignInUnfinished,
     knowledgeDirectionActivityNoLongerHeard,
     knowledgeDirectionActivityNotHeard,
     knowledgeDirectionActivityNowHeard,
@@ -170030,6 +170270,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "keptReviewUnnamed": ["place"],
     "keptSignIn": ["place"],
     "keptUnclear": ["place"],
+    "kiroSignInChoose": [],
+    "kiroSignInCode": [],
+    "kiroSignInHow": [],
+    "kiroSignInRegion": [],
+    "kiroSignInRegionInvalid": [],
+    "kiroSignInStartUrl": [],
+    "kiroSignInStartUrlInvalid": [],
+    "kiroSignInUnfinished": [],
     "knowledgeDirectionActivityNoLongerHeard": [],
     "knowledgeDirectionActivityNotHeard": [],
     "knowledgeDirectionActivityNowHeard": [],
