@@ -1950,6 +1950,14 @@ public enum PhoneMessages {
     public static func `keptReviewUnnamed`(`place`: String) -> String { PhoneWords.format("keptReviewUnnamed", [`place`]) }
     public static func `keptSignIn`(`place`: String) -> String { PhoneWords.format("keptSignIn", [`place`]) }
     public static func `keptUnclear`(`place`: String) -> String { PhoneWords.format("keptUnclear", [`place`]) }
+    public static func `kiroSignInChoose`() -> String { PhoneWords.format("kiroSignInChoose", []) }
+    public static func `kiroSignInCode`() -> String { PhoneWords.format("kiroSignInCode", []) }
+    public static func `kiroSignInHow`() -> String { PhoneWords.format("kiroSignInHow", []) }
+    public static func `kiroSignInRegion`() -> String { PhoneWords.format("kiroSignInRegion", []) }
+    public static func `kiroSignInRegionInvalid`() -> String { PhoneWords.format("kiroSignInRegionInvalid", []) }
+    public static func `kiroSignInStartUrl`() -> String { PhoneWords.format("kiroSignInStartUrl", []) }
+    public static func `kiroSignInStartUrlInvalid`() -> String { PhoneWords.format("kiroSignInStartUrlInvalid", []) }
+    public static func `kiroSignInUnfinished`() -> String { PhoneWords.format("kiroSignInUnfinished", []) }
     public static func `knowledgeDirectionActivityNoLongerHeard`() -> String { PhoneWords.format("knowledgeDirectionActivityNoLongerHeard", []) }
     public static func `knowledgeDirectionActivityNotHeard`() -> String { PhoneWords.format("knowledgeDirectionActivityNotHeard", []) }
     public static func `knowledgeDirectionActivityNowHeard`() -> String { PhoneWords.format("knowledgeDirectionActivityNowHeard", []) }
@@ -8167,6 +8175,14 @@ extension PhoneWords {
         "keptReviewUnnamed": ["place"],
         "keptSignIn": ["place"],
         "keptUnclear": ["place"],
+        "kiroSignInChoose": [],
+        "kiroSignInCode": [],
+        "kiroSignInHow": [],
+        "kiroSignInRegion": [],
+        "kiroSignInRegionInvalid": [],
+        "kiroSignInStartUrl": [],
+        "kiroSignInStartUrlInvalid": [],
+        "kiroSignInUnfinished": [],
         "knowledgeDirectionActivityNoLongerHeard": [],
         "knowledgeDirectionActivityNotHeard": [],
         "knowledgeDirectionActivityNowHeard": [],

@@ -1,0 +1,10 @@
+{
+  "kiroSignInChoose": "この Kiro アカウントのサインイン方法を選んでください。",
+  "kiroSignInCode": "開いたページでこのコードを入力し、ここに戻ってきてください。",
+  "kiroSignInHow": "この Kiro アカウントはどの方法でサインインしますか？",
+  "kiroSignInRegion": "IAM Identity Center はどの AWS リージョンにありますか？",
+  "kiroSignInRegionInvalid": "us-east-1 のような AWS リージョンを入力してください。",
+  "kiroSignInStartUrl": "IAM Identity Center の開始 URL を入力してください。",
+  "kiroSignInStartUrlInvalid": "https:// で始まる開始 URL を入力してください。",
+  "kiroSignInUnfinished": "Kiro のサインインが完了しませんでした。もう一度お試しください。"
+}

@@ -1,0 +1,10 @@
+{
+  "kiroSignInChoose": "请选择这个 Kiro 账户的登录方式。",
+  "kiroSignInCode": "在打开的页面上输入这个代码，然后回到这里。",
+  "kiroSignInHow": "这个 Kiro 账户用什么方式登录？",
+  "kiroSignInRegion": "你的 IAM Identity Center 位于哪个 AWS 区域？",
+  "kiroSignInRegionInvalid": "请输入 AWS 区域，例如 us-east-1。",
+  "kiroSignInStartUrl": "输入你的 IAM Identity Center 起始 URL。",
+  "kiroSignInStartUrlInvalid": "请输入以 https:// 开头的起始 URL。",
+  "kiroSignInUnfinished": "Kiro 没有完成登录。请再试一次。"
+}

@@ -1873,6 +1873,14 @@
 "keptReviewUnnamed" = "レビュー待ち：必須の承認のため、%1$@ がマージを保留しています。マージの承認はそのまま残り、承認されたら実行されます。";
 "keptSignIn" = "まだマージできません：アプリの %1$@ サインインが必要です。マージの承認はそのまま残り、もう一度サインインすると実行されます。";
 "keptUnclear" = "まだマージできません：%1$@ から明確な応答がありませんでした。マージの承認はそのまま残り、アプリがまもなく再試行します。";
+"kiroSignInChoose" = "この Kiro アカウントのサインイン方法を選んでください。";
+"kiroSignInCode" = "開いたページでこのコードを入力し、ここに戻ってきてください。";
+"kiroSignInHow" = "この Kiro アカウントはどの方法でサインインしますか？";
+"kiroSignInRegion" = "IAM Identity Center はどの AWS リージョンにありますか？";
+"kiroSignInRegionInvalid" = "us-east-1 のような AWS リージョンを入力してください。";
+"kiroSignInStartUrl" = "IAM Identity Center の開始 URL を入力してください。";
+"kiroSignInStartUrlInvalid" = "https:// で始まる開始 URL を入力してください。";
+"kiroSignInUnfinished" = "Kiro のサインインが完了しませんでした。もう一度お試しください。";
 "knowledgeDirectionActivityNoLongerHeard" = "あなたから聞いた状態ではなくなりました";
 "knowledgeDirectionActivityNotHeard" = "あなたから聞いていません";
 "knowledgeDirectionActivityNowHeard" = "あなたから聞いた状態になりました";

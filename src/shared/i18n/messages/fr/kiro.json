@@ -1,0 +1,10 @@
+{
+  "kiroSignInChoose": "Choisissez comment ce compte Kiro se connecte.",
+  "kiroSignInCode": "Saisissez ce code sur la page qui s’ouvre, puis revenez ici.",
+  "kiroSignInHow": "Comment ce compte Kiro se connecte-t-il ?",
+  "kiroSignInRegion": "Dans quelle région AWS se trouve votre IAM Identity Center ?",
+  "kiroSignInRegionInvalid": "Saisissez une région AWS, par exemple us-east-1.",
+  "kiroSignInStartUrl": "Saisissez l’URL de démarrage de votre IAM Identity Center.",
+  "kiroSignInStartUrlInvalid": "Saisissez une URL de démarrage qui commence par https://.",
+  "kiroSignInUnfinished": "Kiro n’a pas fini de se connecter. Réessayez."
+}

@@ -396,6 +396,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     OUTPUT_CAP: physical("tail kept; the rest spills to a file the output names"),
   },
   "src/core/kiro/kiroAccountBackend.ts": {
+    LOGIN_TIME_LIMIT_MS: physical(
+      "a sign-in nobody finished in ten minutes is stopped and says it did not finish; Sign in starts a new one",
+    ),
     RENEW_TIME_LIMIT_MS: physical(
       "a stalled kiro-cli whoami is stopped and the renewal reads as failed; the account's credits are read again on the next tick",
     ),

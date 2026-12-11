@@ -1873,6 +1873,14 @@
 "keptReviewUnnamed" = "Wartet auf Review: %1$@ hält das Zusammenführen für eine erforderliche Genehmigung zurück. Dein Zusammenführen bleibt vorgemerkt und läuft nach der Genehmigung.";
 "keptSignIn" = "Noch kein Zusammenführen möglich: Die App braucht ihre Anmeldung bei %1$@. Dein Zusammenführen bleibt vorgemerkt und läuft, sobald du dich erneut anmeldest.";
 "keptUnclear" = "Noch kein Zusammenführen möglich: %1$@ hat keine eindeutige Antwort gegeben. Dein Zusammenführen bleibt vorgemerkt, und die App versucht es gleich noch einmal.";
+"kiroSignInChoose" = "Wähle, wie sich dieses Kiro-Konto anmeldet.";
+"kiroSignInCode" = "Gib diesen Code auf der Seite ein, die sich öffnet, und komm dann hierher zurück.";
+"kiroSignInHow" = "Wie meldet sich dieses Kiro-Konto an?";
+"kiroSignInRegion" = "In welcher AWS-Region liegt dein IAM Identity Center?";
+"kiroSignInRegionInvalid" = "Gib eine AWS-Region wie us-east-1 ein.";
+"kiroSignInStartUrl" = "Gib die Start-URL deines IAM Identity Center ein.";
+"kiroSignInStartUrlInvalid" = "Gib eine Start-URL ein, die mit https:// beginnt.";
+"kiroSignInUnfinished" = "Kiro hat die Anmeldung nicht abgeschlossen. Versuch es noch einmal.";
 "knowledgeDirectionActivityNoLongerHeard" = "nicht mehr von dir gehört";
 "knowledgeDirectionActivityNotHeard" = "nicht von dir gehört";
 "knowledgeDirectionActivityNowHeard" = "jetzt von dir gehört";
